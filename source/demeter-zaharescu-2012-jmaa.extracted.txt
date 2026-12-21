@@ -1,0 +1,1121 @@
+J. Math. Anal. Appl. 388 (2012) 151–159
+Contents lists available at SciVerse ScienceDirect
+Journal of Mathematical Analysis and
+Applications
+www.elsevier.com/locate/jmaa
+Proof of the HRT conjecture for (2, 2) configurations
+Ciprian Demeter a,∗,1, Alexandru Zaharescu b,2
+a Department of Mathematics, Indiana University, 831 East 3rd St., Bloomington, IN 47405, United States
+b Department of Mathematics, University of Illinois at Urbana-Champaign, 1409 W. Green Street, Urbana, IL 61801-2975, United States
+article info abstract
+Article history:
+Received 20 June 2010
+Available online 22 November 2011
+Submitted by M.J. Schlosser
+Keywords:
+HRT conjecture
+Trigonometric polynomials
+Time-frequency translates
+Diophantine approximation
+We prove a particular case of the so-called “HRT conjecture”. More precisely, we show that
+given any planar trapezoid with vertices (tj,ξ j)4
+j=1 ∈ R2 and given any nontrivial L2(R)
+function f , there is no linear dependence between the time-frequency translates f (x +
+tj)e2πiξ j x. Our methods are mostly number theoretical.
+© 2011 Elsevier Inc. All rights reserved.
+1. Introduction
+A Gabor system is a collection of modulations and translations of a fixed function in L2(Rd). More precisely, given any set
+A ⊆ Rd × Rd and any f ∈ L2(Rd), the associated Gabor system is
+G(f , A) := 
+MyTx f
+
+ (x, y) ∈ A
+
+,
+where My and Tx denote, respectively, the unitary operators of modulation and translation on L2(Rd) given by
+My f (t) := e2πiy·t f (t), Tx f (t) := f (t − x).
+Here one should view Rd × Rd ∼= Rd × R
+d as the phase space of Rd; accordingly, due to the Fourier transform’s intertwining
+of modulation and translation, one may view G(f , A) as the collection of “phase space translates of f by A” or, inspired
+by the case d = 1, the collection of “time-frequency translates of f by A”. Most of the interest in Gabor systems stems
+from their “basis-like” utility in providing expansions of L2 functions; thus, quite naturally, a significant portion of research
+in the field has focused on investigating completeness and independence properties of these systems. Namely, given input
+data (f , A) in some particular class, one might like to know whether one can deduce that G(f , A) is an orthonormal basis,
+a Schauder basis, a frame, or one of a number of other basis-like objects for L2(Rd) (or more generally for the span of
+G(f , A)).
+Perhaps the most basic independence property one could ask of G(f , A) is that it be finitely linearly independent. The
+following conjecture, known as the HRT conjecture appears in [4]. See also [5] for an extensive discussion on the subject.
+* Corresponding author.
+E-mail addresses: demeterc@indiana.edu (C. Demeter), zaharesc@math.uiuc.edu (A. Zaharescu).
+1 The first author is supported by a Sloan Research Fellowship and by NSF Grants DMS-0742740 and 0901208.
+2 The second author is supported by NSF Grant DMS-0901621.
+0022-247X/$ – see front matter © 2011 Elsevier Inc. All rights reserved.
+doi:10.1016/j.jmaa.2011.11.030
+152 C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159
+Conjecture 1.1. Let (tj,ξ j)
+n
+j=1 be n  2 distinct points in the plane. Then there is no nontrivial L2 function f : R → C satisfying a
+nontrivial linear dependence
+n
+j=1
+di f (x − tj)e2πiξ j x = 0,
+for a.e. x ∈ R.
+The conjecture follows trivially when the points (tj,ξ j)
+n
+j=1 are collinear. The conjecture was proved by Linnell in the case
+when (ti,ξi)
+n
+i=1 sit on a lattice [6], using von Neumann algebras techniques. See also [1,3], for more elementary alternative
+arguments. In particular, this is the case with any three time-frequency shifts. But the question whether the conjecture
+holds for arbitrary four shifts is open. Progress on that has been made by the first author in [2] using a number theoretical
+approach, and we briefly discuss it below.
+Define [x], {x}, x to be the integer part, the fractional part and the distance to the nearest integer of the real number x.
+Definition 1.2. We will call a (2, 2) configuration, any collection of four distinct points in the plane, such that there exist
+two distinct parallel lines each of which contains exactly two of the four points.
+One of the results in [2] is
+Theorem 1.3. Conjecture 1.1 holds for special (2, 2) configurations of the form (0, 0), (1, 0), (0,α), (1,β)
+(a) if
+lim inf
+n→∞ n logn min
+
+
+
+n
+β
+α
+
+
+
+,
+
+
+
+
+n
+α
+β
+
+
+
+
+	
+< ∞;
+(b) if at least one of α,β is rational.
+In either case, no nontrivial solution f can exist satisfying minimal decay
+lim
+|n|→∞
+n∈Z
+
+ f (x + n)
+
+ = 0, a.e. x.
+In this paper we prove the strongest possible statement about (2, 2) configurations, namely
+Theorem 1.4. Conjecture 1.1 holds for all (2, 2) configurations. Moreover, when the points sit in a special (2, 2) configuration (0, 0),
+(1, 0), (0,α), (1,β), no nontrivial solution f can exist satisfying minimal decay
+lim
+|n|→∞
+n∈Z
+
+ f (x + n)|= 0, a.e. x.
+The general approach for proving this theorem is the one developed in [2]. We first reduce to the case of special config￾urations, by applying metaplectic transformations. Then we turn the hypothetical linear dependence into a recurrence. The
+contribution from the terms containing β is estimated by using the conjugates trick from [2]. The novelty of our approach
+here is in the way we treat the contribution coming from the terms containing α. In particular, we exploit the Diophantine
+behavior of α at more than one scale.
+2. Proof of the main theorem
+For two quantities A, B that vary, we will denote by A  B or A = O(B) the fact that A  CB for some universal
+constant C, independent of A and B. In general, A p B means that the implicit constant is allowed to depend on the
+parameter p. The notation A ∼p B means that A p B and B p A. If no parameter is specified, the implicit constants are
+implicitly understood to depend on the (harmless) fundamental parameters introduced in the proof of Theorem 1.4. For a
+set A ⊂ R, we will denote by |A| its Lebesgue measure, and if the set is finite, |A| will represent its cardinality. Finally, we
+define e(x) := e2πix.
+Let 0 < α < 1 be irrational. For the rest of the paper we let pk
+Nk be the kth convergent of α, so that
+
+
+
+
+α − pk
+Nk
+
+
+
+
+
+1
+NkNk+1
+, (1)
+C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159 153
+and
+pkNk−1 − pk−1Nk = (−1)
+k−1. (2)
+We refer the reader to [7] for details. Since
+Nk  Nk+1,
+there exist an infinite set E ⊂ N and a constant D = D(α) such that for each k ∈ E we have
+Nk
+Nk+1
+ D min
+jk
+N j
+N j+1
+. (3)
+Define 1
+Mk := N2
+k |α − pk
+Nk
+|. Of course, Mk  1 for each k.
+The following proposition is the main new ingredient in this paper.
+Proposition 2.1. Let k ∈ E be odd and large enough so that Nk > 100. Let 0 <δ< 1
+100 . To simplify notation, define N := Nk,p := pk,
+M := Mk. Then, for each x ∈[0, 1] such that
+minx
+N , x − nα,
+
+
+
+
+x − n
+N
+
+
+
+
+:1  n  N
+	
+
+δ
+N (4)
+we have
+
+
+N
+n=1
+
+e(x) − e(αn)
+
+ ∼δ 1. (5)
+Remark 2.2. The key thing in (5) is that the similarity constant does not depend on N.
+Proof of Proposition 2.1. Fix x satisfying (4). We will compare N
+n=1 |e(x) − e(αn)| to
+
+
+N
+n=1
+
+
+
+
+e(x) − e
+np
+N
+
+
+
+ = 
+
+N
+n=1
+
+
+
+
+e(x) − e
+ n
+N
+
+
+
+ = 
+e(Nx) − 1
+
+ ∼δ 1,
+and prove that their ratio is ∼δ 1. This is reasonable to expect, since, due to (1), we have for each 1  n  N
+
+
+
+
+nα − np
+N
+
+
+
+
+
+1
+N . (6)
+First, let 1  n1,n2,...,n200  N be such that
+
+
+
+
+x − ni p
+N
+
+
+
+
+
+100
+N .
+Due to (4) and (6), we get that
+δ3 
+
+200
+i=1
+|e(x) − e(αni)|
+|e(x) − e( ni p
+N )|
+ δ−1. (7)
+Next, we analyze
+
+
+N
+n=1 n
+=ni
+|e(x) − e(αn)|
+|e(x) − e( np
+N )|
+.
+Note that
+|e(x) − e(αn)|
+|e(x) − e( np
+N )|
+=
+
+
+
+
+1 +
+1 − e(αn − np
+N )
+e(x − np
+N ) − 1
+
+
+
+
+,
+and that
+
+
+
+
+1 − e(αn − np
+N )
+e(x − np
+N ) − 1
+
+
+
+
+
+10
+Nx − np
+N  < 1
+2
+.
+154 C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159
+Thus,
+
+N
+n=1 n
+=ni
+x−np
+N δ
+1
+Nx − np
+N   
+NδiN
+1
+i  log
+δ−1
+.
+Using this and the fact that
+1 + x  ex
+, 0 < x < 1,
+e−10x  1 − x, 0 < x < 1/2,
+we get
+
+
+N
+n=1 n
+=ni
+x−np
+N δ
+
+
+
+
+1 +
+1 − e(αn − np
+N )
+e(x − np
+N ) − 1
+
+
+
+ ∼δ 1. (8)
+Denote
+A := 
+1  n  N: n 
+= ni,
+
+
+
+
+x − np
+N
+
+
+
+
+<δ	
+.
+Using the fact that for z ∈ R with |z| < 1
+10
+1/2  |e(z) − 1|
+2π|z| < 2, (9)
+we get for each n ∈ A
+
+
+
+
+1 − e(αn − np
+N )
+e(x − np
+N ) − 1
+
+
+
+ <
+2n
+N2M
+100
+2N
+< 1
+10.
+It is easy to check that for each z ∈ C with |z| < 1
+10 we have
+e−O(|z|
+2) 
+
+
+
+
+1 + z
+ez
+
+
+
+
+ eO(|z|
+2)
+.
+Apply this inequality to each zn := 1−e(αn− np
+N )
+e(x−np
+N )−1 with n ∈ A. To do that, note first that (9) gives
+|zn| 
+4n
+MN2
+x − np
+N   1
+Nx − np
+N 
+.
+This combined with the fact that the numbers { np
+N } are all distinct (when 1  n  N) and at distance at least 100
+N from x,
+gives
+
+n∈A
+|zn|
+2  1
+N2
+
+N
+i=1
+N2
+i2  1.
+It follows that
+
+
+n∈A
+
+
+
+
+1 +
+1 − e(αn − np
+N )
+e(x − np
+N ) − 1
+
+
+
+ ∼
+
+
+
+e
+
+n∈A
+1−e(αn− np
+N )
+e(x− np
+N )−1
+
+
+.
+Let α − p
+N := t
+N2 , so M|t|= 1. Note that since x  δ, it follows that
+
+
+
+
+x −
+np
+N
+	
+
+
+ < 1
+2 (10)
+for each n ∈ A. By invoking Taylor expansions, (10), and using that
+
+
+
+
+1
+e(y) − 1 − 1
+2πiy
+
+
+
+
+ 1
+C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159 155
+for |y| < 1
+2 , we get that
+
+n∈A
+1 − e(αn − np
+N )
+e(x − np
+N ) − 1 =−
+n∈A
+tn
+N2(x −{ np
+N })
++ O(1).
+We rewrite
+
+n∈A
+tn
+N2(x −{ np
+N })
+= t
+
+N
+n=1
+δ|x− n
+N | 100
+N
+n∗
+N
+(Nx − n)
+,
+where n∗ := p−1n mod N, and p−1 is the inverse of p mod N. Our next goal is to prove that
+1
+M
+
+
+
+
+
+
+N
+n=1
+δ|x− n
+N | 100
+N
+n∗
+N
+(Nx − n)
+
+
+
+
+
+= O(1). (11)
+Since k is odd, it follows from (2) that p−1 = Nk−1. Let
+α =a0,a1,... := a0 +
+1
+a1 +···
+be the continued fraction expansion of α. See [7] for details. We have for each i  2
+pi = ai pi−1 + pi−2,
+Ni = aiNi−1 + Ni−2, N0 = 1, N1 = a1.
+Due to (3) we have ai  DM for each i  k + 1.
+Note that ρi := Ni/Ni−1 satisfies
+ρi = ai +
+1
+ρi−1
+, ρ1 = a1.
+Thus,
+N/p−1 = Nk/Nk−1 =ak,ak−1,...,a1.
+The thing that matters is that all ai are O(M). Thus, from the recurrence above, the convergents of N/p−1, denote them by
+Ml/cl, have the property that
+Ml+1  MMl (12)
+for each l  k (and similarly for cl, but this will be irrelevant).
+It is known that the lth convergent of p−1/N will equal cl−1
+Ml−1 , and that the last convergent will equal p−1/N. Choose l0
+such that Nδ
+M3/2  M3/2
+l0 < Nδ. This is possible due to (12). Reasoning as before, we get
+1
+M
+
+
+
+
+
+
+N
+n=1
+|x− n
+N | M3/2
+l
+0
+N
+n∗
+N
+(Nx − n)
+
+
+
+
+
+ 1
+M
+
+NiM3/2
+l
+0
+1
+i  log M + log(δ−1)
+M δ 1.
+Next, we observe that the remaining part of the sum can be written as
+1
+M
+
+| j|<M3/2
+l
+0
+{u + Nk−1 j
+N }
+j + O(1),
+where u is a number whose value is completely irrelevant.
+Note that if, say, M5 > N then the sum above is trivially bounded by 1
+M
+
+| j|<M5 1
+| j| = O(1), and we are fine. Otherwise,
+we can choose l1 < l0 such that M4  Ml1 < M5. The sum above restricted to | j|  M3/2
+l1 is trivially O(1).
+For l1  l  l0 − 1 and M3/2
+l  | j|  M3/2
+l+1, we use that
+
+
+
+
+Nk−1
+N − cl
+Ml
+
+
+
+
+
+1
+MlMl+1
+,
+156 C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159
+and thus by (12)
+
+
+
+
+Nk−1 j
+N − cl j
+Ml
+
+
+
+
+
+M3/2
+l+1
+MlMl+1
+ M1/2M−1/2
+l .
+Define
+Cl := 
+M3/2
+l  | j|  M3/2
+l+1:
+
+
+
+
+u +
+cl j
+Ml
+
+
+
+
+ M1/2M−1/2
+l
+	
+.
+It follows that
+
+
+
+M3/2
+l  | j|  M3/2
+l+1
+
+\ Cl
+
+ 
+
+
+
+
+
+| j|  M3/2
+l+1:
+
+
+
+
+u +
+cl j
+Ml
+
+
+
+
+ M1/2M−1/2
+l
+	
+
+
+
+ M3/2
+l+1M1/2M−1/2
+l ,
+and that for each j ∈ Cl
+
+
+
+
+
+u +
+Nk−1 j
+N
+	
+−
+
+u +
+cl j
+Ml
+	
+
+
+
+ M1/2M−1/2
+l .
+So we have the following estimate for the error term corresponding to some l
+
+
+
+
+
+M3/2
+l <| j|<M3/2
+l+1
+{u + Nk−1 j
+N }
+j − 
+M3/2
+l <| j|<M3/2
+l+1
+{u + cl j
+Ml
+}
+j
+
+
+
+
+ M1/2M−1/2
+l
+
+j∈Cl
+1
+| j|
++ 
+M3/2
+l | j|M3/2
+l+1
+j∈/Cl
+1
+| j|
+ M2M−1/2
+l .
+Since for each i
+Mi  Mi−1 + Mi−2  2Mi−2, (13)
+and since Ml1  M4 it follows that the sum of all error terms is bounded by
+
+l1l
+M2
+M1/2
+l
+ 1
+as desired. But
+
+M3/2
+l <| j|<M3/2
+l+1
+{u + cl j
+Ml
+}
+j =
+Ml
+r=1
+
+u +
+clr
+Ml
+	 
+M3/2
+l <| j|<M3/2
+l+1
+j=r mod Ml
+1
+j
+,
+and this is O( 1
+M1/2
+l
+), since actually
+sup
+P>M3/2
+l
+
+
+
+
+
+M3/2
+l <| j|P
+j=r mod Ml
+1
+j
+
+
+
+ = O
+ 1
+M3/2
+l
+
+for each r. Summing over l  l1 we get using (13)
+
+l0−1ll1
+
+
+
+
+
+M3/2
+l <|k|<M3/2
+l+1
+{u + clk
+Ml
+}
+k
+
+
+
+
+ 1.
+By putting everything together we conclude that (11) holds. ✷
+An immediate consequence which only requires trivial modifications to the previous argument is the following.
+Corollary 2.3. Let A, B ∈ C with |A|=|B|= 1. Let also α and N be as in Proposition 2.1. Define
+P(x) = A + Be(αx).
+C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159 157
+Then for each 0 <  < 1 there exist c1(, A, B,α), c2(, A, B,α)> 0 and a set P(A, B, ,α, N) ⊂[0, 1] with measure at least 1 − 
+such that for each y ∈ P(A, B, ,α, N)
+c2(, A, B,α)  
+−1
+n=−N
+
+P(y + n)
+
+  c1(, A, B,α),
+c2(, A, B,α) 
+N
+
+−1
+n=0
+
+P(y + n)
+
+  c1(, A, B,α).
+The relevance of this result for later applications is that while the sets P are allowed to depend on N, the constants
+c1, c2 do not depend on N.
+We can now begin the proof of Theorem 1.4. By applying the area preserving affine transformations of the plane it
+suffices to rule out minimal decay (15) for special configurations of the form (0, 0), (1, 0), (0,α), (1,β). See Section 2 in [4]
+for a discussion on this.
+Assume for contradiction that there exist a measurable function f : R → C, some d ∈ (0,∞) and some S ⊂[0, 1] with
+positive measure such that
+d < 
+ f (x)
+
+ < ∞ for each x ∈ S, (14)
+lim
+|n|→∞
+n∈Z
+f (x + n) = 0, (15)
+and
+f (x + 1)
+
+A + Be(αx)
+
+= f (x)
+
+E + Fe(βx)
+
+,
+for a.e. x, for some fixed A, B, E, F ∈ C, α,β ∈ R, none of them zero. We can also assume α and β to be irrational, since
+the rational case was treated in [2]. The same area preserving transforms allow us to assume 0 < α < 1. By re-normalizing,
+we can trivially assume E = 1. Let
+P(x) = A + Be(αx), Q (x) = 1 + Fe(βx).
+Also, the argument from [2] shows that the worst case scenario (and the only one that needs to be considered here) is
+when |B|=|A|. Equivalently, P will have zeros. We comment on this in the end of the argument.
+By making S a bit smaller, we can also assume that S + Z contains no zeros of P and Q .
+Note that by Egoroff’s Theorem, (15) will allow us to assume (by making S a bit smaller if necessary) that
+lim
+|n|→∞
+n∈Z
+f (x + n) = 0, (16)
+uniformly on S.
+The parameters D, α, β, A, B, F , 1, 2, 3, c1, c2, d, m, γ (some of which are introduced below) will be referred to as
+fundamental parameters. They will stay fixed throughout the argument, and in particular will not vary with N.
+Let us first see how to deal with the contribution coming from the polynomials Q . This is done via the conjugates trick
+introduced in [2]. More precisely, let F = e(θ ). Since S has positive measure, it follows that 1S ∗ 1S is continuous and that
+there exist an interval I ⊂[0, 2] and 1 > 0 such that
+1S ∗ 1S (w)> 1 (17)
+for each w ∈ I. We can assume without any loss of generality that I ⊂[0, 1]. There exists n ∈ N large enough such that
+m := [−2θ
+β + n
+β−1] > 0 and γ := {−2θ
+β + n
+β−1}∈ I. It follows from (17) that the set S := {x ∈ S: γ − x ∈ S} has measure
+at least 1. The point of this selection is that for each n ∈ Z, and each y := −x − 2θ
+β + n
+β−1, the numbers 1 + Fe(β y − nβ)
+and 1 + Fe(βx + nβ) are complex conjugates and thus, for each L  1, and each x ∈ R
+
+−1
+n=−L
+
+Q (γ − x + n)
+
+ =
+L+
+
+m+1
+n=m+1
+
+Q (x + n)
+
+. (18)
+Let S be a subset of S of measure at least 1/2, and let 2 > 0 depending only on the fundamental parameters β, F and m
+such that
+
+m
+n=0
+
+Q (x + n)
+
+  2 (19)
+158 C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159
+for each x ∈ S. Let N be as in Corollary 2.3. Let 3 > 0 be small enough (depending only on 1, in particular not depending
+on N) such that the set
+S(N) := S ∩ 
+x ∈ P(A, B, 3,α, N)
+
+∩ 
+x: γ − x ∈ P(A, B, 3,α, N)
+
+has positive measure, and thus is non-empty. For each N as above, choose a point xN ∈ S(N). Let zN := γ − xN . The
+recurrence along the orbits of xN and zN implies that
+
+ f (xN + N + m + 2)
+
+ = 
+ f (xN )
+
+
+N+m+1
+n=0 |Q (xN + n)|
+N+m+1
+n=0 |P(xN + n)|
+,
+
+ f (zN − N)
+
+ = 
+ f (zN )
+
+
+n=−1
+−N |P(zN + n)|
+n=−1
+−N |Q (zN + n)|
+.
+Multiply these equalities. Using the fact that xN , zN are in S, (14), (18) with x := xN and L := N, (19) with x := xN , Corol￾lary 2.3 and the fact that
+N+
+
+m+1
+n=N
+
+P(xN + n)
+
+  
+2|A|
+m+2
+,
+it follows that
+
+ f (xN + N + m + 2)
+
+
+
+ f (zN − N)
+
+ 
+d22c1(3, A, B,α)
+(2|A|)m+2c2(3, A, B,α)
+.
+The important thing is that the constant on the right depends only on the fundamental parameters, and not on N. By letting
+N →∞, this will contradict the uniformity assumption (16). This ends the proof of Theorem 1.4, under the assumption that
+|A|=|B|.
+If |A| 
+= |B|, then things are much easier, and have already been addressed in [2]. We briefly recap the argument. By
+invoking Riemann sums and the fact that the derivative of φ(x) := ln |A + Be(x)| satisfies
+inf
+x∈[0,1]
+
+φ
+(x)
+
+ A,B 1,
+we get that
+
+
+
+
+
+N
+−1
+n=0
+ln
+
+P(x + n)
+
+ − N
+
+1
+0
+φ
+
+
+
+
+
+A,B 1
+and
+
+
+
+
+
+−1
+n=−N
+ln
+
+P(x + n)
+
+ − N
+
+1
+0
+φ
+
+
+
+
+
+A,B 1,
+for each x ∈[0, 1] and each N such that
+NNα  1.
+In particular,
+
+
+
+
+
+N
+−1
+n=0
+ln
+
+P(xN + n)
+
+ − −1
+n=−N
+ln
+
+P(zN + n)
+
+
+
+
+
+
+
+A,B 1
+and thus
+n=−1
+−N |P(zN + n)|
+N−1
+n=0 |P(xN + n)|
+∼A,B 1.
+This will replace Corollary 2.3 in the argument above. Everything else will be the same.
+C. Demeter, A. Zaharescu / J. Math. Anal. Appl. 388 (2012) 151–159 159
+References
+[1] Marcin Bownik, Darrin Speegle, Linear independence of Parseval wavelets, preprint, 2009.
+[2] Ciprian Demeter, Linear independence of time frequency translates for special configurations, Math. Res. Lett. 17 (4) (2010) 761–779.
+[3] Ciprian Demeter, Zubin Gautam, On the finite linear independence of lattice Gabor systems, Proc. Amer. Math. Soc., in press.
+[4] Christopher Heil, Jayakumar Ramanathan, Pankaj Topiwala, Linear independence of time-frequency translates, Proc. Amer. Math. Soc. 124 (9) (1996)
+2787–2795.
+[5] Christopher Heil, Linear independence of finite Gabor systems, in: Harmonic Analysis and Applications, in: Appl. Numer. Harmon. Anal., Birkhäuser
+Boston, Boston, MA, 2006, pp. 171–206.
+[6] Peter A. Linnell, von Neumann algebras and linear independence of translates, Proc. Amer. Math. Soc. 127 (11) (1999) 3269–3277.
+[7] Ivan Niven, Herbert S. Zuckerman, An Introduction to the Theory of Numbers, second edition, John Wiley & Sons, 1966.
