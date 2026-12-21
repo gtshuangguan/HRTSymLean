@@ -29,7 +29,7 @@ theorem thmC_dimH_le_one_of_marstrand (hBes : BesicovitchCompactSubsets)
     (hΛ : Λ₃.card = 3) :
     dimH (extensionFailureSet g Λ₃) ≤ 1 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.thmC_dimH_le_one_of_marstrand hBes hMar g hg Λ₃ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

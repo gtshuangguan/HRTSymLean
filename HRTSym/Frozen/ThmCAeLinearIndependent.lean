@@ -26,7 +26,7 @@ Lebesgue measure `Measure.pi`). -/
 theorem thmC_ae_linearIndependent (g : L2R) (hg : g ≠ 0) :
     ∀ᵐ μ : Fin 4 → ℝ × ℝ ∂volume, LinearIndependent ℂ (fun i => tfShift (μ i) g) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.thmC_ae_linearIndependent g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

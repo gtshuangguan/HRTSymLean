@@ -27,7 +27,7 @@ theorem corB (g : L2R) (hg : g ≠ 0) (hreal : ∀ᵐ t ∂volume, (g t).im = 0)
       (fun z : ↥({(0, 0), (0, 1), (s, 0), (a, b)} : Finset (ℝ × ℝ)) =>
         tfShift (z : ℝ × ℝ) g) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.corB g hg hreal s a b habs
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

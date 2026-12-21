@@ -1,0 +1,15 @@
+# Seal audit: HRTSym.dz_prop21 (commit 1fc713e)
+## Verdict: PASS (one informational note)
+## Findings
+1. [info] Diff 5c5c08c..1fc713e on HRTSym/Frozen/DZProp21.lean changes only `by sorry` -> `by exact HRTSym.Provider.dz_prop21 α hα hα0 hα1 E D hE δ hδ0 hδ1`. check_frozen_anchors.py: "FROZEN-ANCHOR GUARD OK".
+2. [info] Statement fidelity: ∃ c₁ c₂ precedes ∀ k, x, so constants are independent of k and x (depend on α,E,D,δ; D is the hE constant, as DZ (3)). Separation hypothesis matches DZ (4) and the Revision.tex L501-505 form (⟨x⟩/N ≥ δ/N, ⟨x-nα⟩ ≥ δ/N, ⟨x-n/N⟩ ≥ δ/N, n=1..N). Conclusion is two-sided (c₂ ≤ ∏ ≤ c₁, both positive, ∏ over n=1..N of ‖e x - e(αn)‖) = DZ (5). Hypotheses are satisfiable (no contradictory hyps: δ<1/100 leaves room for x; hE is trivially true for j=k when D≥1). Conclusion not trivial. e and distInt come from frozen Defs (e x = exp(2πi x), distInt = |x - round x|); no redefinitions in Infra/DZ or provider. The upper bound doesn't use the separation of x from grid only trivially: both bounds are genuine.
+   Note: the DZ source restricts to k odd and N_k>100, matched. The Lean statement is stronger-looking than needed only in E's D being a free real (if D<1 and E nonempty, hE is false for j=k, so vacuous only for that D; harmless).
+3. [pass] #print axioms HRTSym.dz_prop21 and HRTSym.Provider.dz_prop21: [propext, Classical.choice, Quot.sound].
+4. [pass] grep of sorry|axiom|native_decide|maxHeartbeats|admit|unsafe|implemented_by|extern|opaque|set_option over HRTSym/Infra/DZ/*.lean and HRTSym/Provider/DZProp21.lean: no matches (the build emits only an unused-variable linter warning for hα1 in the frozen file).
+5. [pass] `lake env leanchecker HRTSym.Frozen.DZProp21` exit 0. `tools/lean-gate.sh build HRTSym.Frozen.DZProp21`: Build completed successfully (18514 jobs).
+6. [pass] Provider binders textually identical to frozen statement (checked by diff of the theorem headers; the `exact` elaborates with no coercion). 
+7. [pass] Spot checks: dz_assembly takes hypotheses hK (the multiscale bound, K·μ), Bezout/convergent facts, separation, and returns explicit constants in terms of K; it does not assume the product bound. hK is discharged in the provider from dz_multiscale (explicit K = 24+4C+12832C²; C=max 1 (D+q₁+1)) applied to the reversed-CF data from dz_reversed_data, whose growth hypothesis q_{l+1} ≤ C μ q_l is derived from hE. dz_multiscale hypotheses are all genuine CF-structure facts (monotone, doubling, coprime, approximation), not the conclusion.
+8. [pass] Imports: Infra/DZ and Provider import only Mathlib, HRTSym.Frozen.Defs.E/DistInt, and other Infra.DZ modules; no DRAFT_SORRY anchor (Defs E/DistInt are frozen definitions; transitive closure has no other HRTSym import). Axiom check (no sorryAx) corroborates.
+## Notes
+- Item 2 sentence about "upper bound ... trivially" is imprecise; I found no vacuity. I did not line-by-line read all ~4400 helper lines; honesty rests on axioms + kernel recheck + spot checks.
+- Working tree has untracked docs/audits/2026-12-21-dz-prop21/ only (not edited by me).

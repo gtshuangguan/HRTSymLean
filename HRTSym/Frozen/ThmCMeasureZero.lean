@@ -25,7 +25,7 @@ theorem thmC_measure_zero (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ × ℝ))
     (hΛ : Λ₃.card = 3) :
     volume (extensionFailureSet g Λ₃) = 0 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.thmC_measure_zero g hg Λ₃ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

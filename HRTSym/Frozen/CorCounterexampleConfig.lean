@@ -30,7 +30,7 @@ theorem corCounterexampleConfig (α β : ℝ) (hα : α ≠ 0) (hβ : β ≠ 0) 
           Finset (ℝ × ℝ)) =>
         tfShift (z : ℝ × ℝ) g) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.corCounterexampleConfig α β hα hβ g hg hreal
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

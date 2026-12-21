@@ -26,7 +26,7 @@ theorem thm31 (a b : ℝ) (hab : a * b ≠ 0) (g : L2R) (hg : g ≠ 0) :
       (fun z : ↥({(0, 0), (0, 1), (0, -1), (a, b), (a, -b)} : Finset (ℝ × ℝ)) =>
         tfShift (z : ℝ × ℝ) g) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.thm31 a b hab g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

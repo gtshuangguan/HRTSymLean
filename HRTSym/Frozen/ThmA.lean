@@ -27,7 +27,7 @@ theorem thmA (F : Finset ℤ) (hF : F.Nonempty) (a : ℝ) (ha : a ≠ 0) (b₁ b
       (fun z : ↥(F.image (fun k : ℤ => ((0 : ℝ), (k : ℝ))) ∪ {(a, b₁), (a, b₂)}) =>
         tfShift (z : ℝ × ℝ) g) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.thmA F hF a ha b₁ b₂ hb g hg
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

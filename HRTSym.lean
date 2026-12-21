@@ -32,3 +32,15 @@ public import HRTSym.Frozen.Defs.MarstrandSlicing
 public import HRTSym.Frozen.Defs.Modulation
 public import HRTSym.Frozen.Defs.TfShift
 public import HRTSym.Frozen.Defs.Translation
+public import HRTSym.Frozen.ThmA
+public import HRTSym.Frozen.Thm31
+public import HRTSym.Frozen.CorB
+public import HRTSym.Frozen.CorCounterexampleConfig
+public import HRTSym.Frozen.ThmCMeasureZero
+public import HRTSym.Frozen.ThmCDimH
+public import HRTSym.Frozen.ThmCTotallyDisconnected
+public import HRTSym.Frozen.ThmCAeLinearIndependent
+public import HRTSym.Infra.ThmARat
+public import HRTSym.Infra.ThmAIrr
+public import HRTSym.Infra.ThmAIrr2
+public import HRTSym.Infra.ThmAIrr3

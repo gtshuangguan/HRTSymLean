@@ -25,7 +25,7 @@ theorem thmC_totallyDisconnected (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ �
     (hΛ : Λ₃.card = 3) :
     IsTotallyDisconnected (extensionFailureSet g Λ₃) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.thmC_totallyDisconnected g hg Λ₃ hΛ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
