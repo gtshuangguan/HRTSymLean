@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import HRTSym.Frozen.Defs.TfShift
 public import HRTSym.Infra.EBasic
+public import HRTSym.Infra.TfShiftBasic
 
 /-!
 # Unitary covariance operators on `L²(ℝ)`
@@ -17,27 +18,6 @@ noncomputable section
 open MeasureTheory
 
 namespace HRTSym
-
-theorem w4_e_add (x y : ℝ) : e (x + y) = e x * e y := by
-  unfold e
-  rw [show 2 * Real.pi * Complex.I * ((x + y : ℝ) : ℂ) =
-      (2 * Real.pi * Complex.I * (x : ℂ)) + (2 * Real.pi * Complex.I * (y : ℂ)) by
-        push_cast; ring, Complex.exp_add]
-
-theorem w4_translation_apply_ae (a : ℝ) (f : L2R) :
-    (translation a f : ℝ → ℂ) =ᵐ[volume] fun t => f (t - a) :=
-  Lp.coeFn_compMeasurePreserving f (measurePreserving_sub_right volume a)
-
-theorem w4_modulation_apply_ae (b : ℝ) (f : L2R) :
-    (modulation b f : ℝ → ℂ) =ᵐ[volume] fun t => e (b * t) * f t :=
-  (memLp_e_mul b f).coeFn_toLp
-
-theorem w4_tfShift_apply_ae (z : ℝ × ℝ) (f : L2R) :
-    (tfShift z f : ℝ → ℂ) =ᵐ[volume] fun t => e (z.2 * t) * f (t - z.1) := by
-  change (modulation z.2 (translation z.1 f) : ℝ → ℂ) =ᵐ[volume] _
-  filter_upwards [w4_modulation_apply_ae z.2 (translation z.1 f),
-    w4_translation_apply_ae z.1 f] with t hm ht
-  rw [hm, ht]
 
 theorem w4_mul_memLp (m : ℝ → ℂ) (hm : AEStronglyMeasurable m volume)
     (hn : ∀ t, ‖m t‖ = 1) (f : L2R) : MemLp (fun t => m t * f t) 2 volume :=
@@ -183,8 +163,8 @@ theorem dilation_tfShift (c : ℝ) (hc : 0 < c) (a b : ℝ) (f : L2R) :
   apply Lp.ext
   filter_upwards [dilationLI_apply_ae c hc (tfShift (a, b) f),
     (w4_dilation_quasiMeasurePreserving c hc).ae_eq_comp
-      (w4_tfShift_apply_ae (a, b) f),
-    w4_tfShift_apply_ae (a / c, c * b) (dilationLI c hc f),
+      (tfShift_apply_ae (a, b) f),
+    tfShift_apply_ae (a / c, c * b) (dilationLI c hc f),
     (measurePreserving_sub_right volume (a / c)).quasiMeasurePreserving.ae_eq_comp
       (dilationLI_apply_ae c hc f)] with t h₁ h₂ h₃ h₄
   simp only [Function.comp_apply] at h₂ h₄
@@ -220,7 +200,7 @@ theorem chirpLI_surjective (z : ℝ) : Function.Surjective (chirpLI z) := by
   filter_upwards [w4_chirp_apply_ae z (chirpLI (-z) f),
     w4_chirp_apply_ae (-z) f] with t h₁ h₂
   rw [h₁, h₂]
-  rw [← mul_assoc, ← w4_e_add]
+  rw [← mul_assoc, ← w1_e_add]
   have hphase : z * t ^ 2 / 2 + (-z) * t ^ 2 / 2 = 0 := by ring
   rw [hphase]
   simp [e]
@@ -259,8 +239,8 @@ theorem reflection_tfShift (a b : ℝ) (f : L2R) :
   apply Lp.ext
   filter_upwards [reflectionLI_apply_ae (tfShift (a, b) f),
     (Measure.measurePreserving_neg volume).quasiMeasurePreserving.ae_eq_comp
-      (w4_tfShift_apply_ae (a, b) f),
-    w4_tfShift_apply_ae (-a, -b) (reflectionLI f),
+      (tfShift_apply_ae (a, b) f),
+    tfShift_apply_ae (-a, -b) (reflectionLI f),
     (measurePreserving_sub_right volume (-a)).quasiMeasurePreserving.ae_eq_comp
       (reflectionLI_apply_ae f)] with t h₁ h₂ h₃ h₄
   simp only [Function.comp_apply] at h₂ h₄
@@ -273,15 +253,15 @@ theorem chirp_tfShift (z a b : ℝ) (f : L2R) :
   change chirpLI z (tfShift (a, b) f) =
     e (-(z * a ^ 2 / 2)) • tfShift (a, b + z * a) (chirpLI z f)
   apply Lp.ext
-  filter_upwards [w4_chirp_apply_ae z (tfShift (a, b) f), w4_tfShift_apply_ae (a, b) f,
-    w4_tfShift_apply_ae (a, b + z * a) (chirpLI z f), w4_chirp_apply_ae z f,
+  filter_upwards [w4_chirp_apply_ae z (tfShift (a, b) f), tfShift_apply_ae (a, b) f,
+    tfShift_apply_ae (a, b + z * a) (chirpLI z f), w4_chirp_apply_ae z f,
     (measurePreserving_sub_right volume a).quasiMeasurePreserving.ae_eq_comp
       (w4_chirp_apply_ae z f),
     Lp.coeFn_smul (e (-(z * a ^ 2 / 2))) (tfShift (a, b + z * a) (chirpLI z f))]
     with t h₁ h₂ h₃ h₄ h₅ h₆
   simp only [Function.comp_apply] at h₅
   rw [h₁, h₂, h₆, Pi.smul_apply, smul_eq_mul, h₃, h₅]
-  simp only [← mul_assoc, ← w4_e_add]
+  simp only [← mul_assoc, ← w1_e_add]
   congr 2
   ring
 

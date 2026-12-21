@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import HRTSym.Frozen.Defs.ExtensionFailureSet
+public import HRTSym.Frozen.Defs.TfShift
 public import HRTSym.Infra.TfShiftBasic
 public import HRTSym.Infra.ExpPoly
 
@@ -151,10 +151,7 @@ theorem w8_ae_step (g : L2R) (hg : g ≠ 0) (n : ℕ)
     exact hx ⟨hy, hxs⟩
   exact measure_eq_zero_iff_ae_notMem.mp this |>.mono fun μ hμ => by simpa [w8DependenceSet] using hμ
 
-theorem thmC_ae_linearIndependent_of_measure_zero
-    (hC2 : ∀ (g : L2R), g ≠ 0 → ∀ (Λ₃ : Finset (ℝ × ℝ)), Λ₃.card = 3 →
-      volume (extensionFailureSet g Λ₃) = 0)
-    (g : L2R) (hg : g ≠ 0) :
+theorem thmC_ae_linearIndependent_of_vertical (g : L2R) (hg : g ≠ 0) :
     ∀ᵐ μ : Fin 4 → ℝ × ℝ ∂volume, LinearIndependent ℂ (fun i => tfShift (μ i) g) := by
   have h0 : ∀ᵐ y : Fin 0 → ℝ × ℝ ∂volume, LinearIndependent ℂ (fun i => tfShift (y i) g) :=
     Filter.Eventually.of_forall fun y => linearIndependent_empty_type

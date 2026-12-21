@@ -3,16 +3,11 @@ module
 public import Mathlib
 public import HRTSym.Frozen.Defs.E
 public import HRTSym.Frozen.Defs.DistInt
+public import HRTSym.Infra.EBasic
 
 public section
 noncomputable section
 namespace HRTSym
-
-lemma dz_norm_e (x : ℝ) : ‖e x‖ = 1 := by
-  unfold e
-  rw [show (2 * Real.pi * Complex.I * (x : ℂ)) =
-    ((2 * Real.pi * x : ℝ) : ℂ) * Complex.I by push_cast; ring]
-  exact Complex.norm_exp_ofReal_mul_I _
 
 lemma dz_e_sub (x y : ℝ) : e (x - y) = e x / e y := by
   unfold e
@@ -27,8 +22,12 @@ lemma dz_e_int (m : ℤ) : e (m : ℝ) = 1 := by
 lemma dz_e_sub_int (x : ℝ) (m : ℤ) : e (x - m) = e x := by
   rw [dz_e_sub, dz_e_int, div_one]
 
+lemma dz_e_add_int (y : ℝ) (m : ℤ) : e (y + m) = e y := by
+  have := dz_e_sub_int y (-m)
+  simpa using this
+
 lemma dz_chord (x y : ℝ) : ‖e x - e y‖ = ‖e (x - y) - 1‖ := by
-  rw [dz_e_sub, div_sub_one (show e y ≠ 0 from Complex.exp_ne_zero _), norm_div, dz_norm_e, div_one]
+  rw [dz_e_sub, div_sub_one (show e y ≠ 0 from Complex.exp_ne_zero _), norm_div, norm_e, div_one]
 
 lemma dz_chord_lower (x y : ℝ) : 4 * distInt (x - y) ≤ ‖e x - e y‖ := by
   rw [dz_chord, ← dz_e_sub_int (x - y) (round (x - y))]
@@ -57,7 +56,7 @@ lemma dz_chord_lower (x y : ℝ) : 4 * distInt (x - y) ≤ ‖e x - e y‖ := by
 lemma dz_chord_upper (x y : ℝ) : ‖e x - e y‖ ≤ 2 := by
   calc
     ‖e x - e y‖ ≤ ‖e x‖ + ‖e y‖ := norm_sub_le _ _
-    _ = 2 := by rw [dz_norm_e, dz_norm_e]; norm_num
+    _ = 2 := by rw [norm_e, norm_e]; norm_num
 
 /-- Uniform bounds when the number of factors is bounded. In particular this
 handles the source's exceptional regime `100 < N < 200` without selecting

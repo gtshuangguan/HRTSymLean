@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import HRTSym.Infra.DZ.Continuants
 
 public section
 
@@ -20,18 +21,11 @@ theorem w3_convergent_eq_convs (α : ℝ) (k : ℕ) :
   symm
   exact Real.convs_eq_convergent α k
 
-theorem w3_not_terminated_of_irrational {α : ℝ} (hα : Irrational α) (k : ℕ) :
-    ¬ (GenContFract.of α).TerminatedAt k := by
-  intro hk
-  have hterm : (GenContFract.of α).Terminates := ⟨k, hk⟩
-  obtain ⟨q, hq⟩ := (GenContFract.terminates_iff_rat α).mp hterm
-  exact hα ⟨q, hq.symm⟩
-
 theorem w3_abs_sub_convergent_le {α : ℝ} (hα : Irrational α) (k : ℕ) :
     |α - (α.convergent k : ℝ)| ≤
       1 / ((GenContFract.of α).dens k * (GenContFract.of α).dens (k + 1)) := by
   rw [w3_convergent_eq_convs α k]
-  exact GenContFract.abs_sub_convs_le (w3_not_terminated_of_irrational hα k)
+  exact GenContFract.abs_sub_convs_le (dz_cf_not_terminated _ hα k)
 
 theorem w3_dens_monotone (α : ℝ) (k : ℕ) :
     (GenContFract.of α).dens k ≤ (GenContFract.of α).dens (k + 1) :=
@@ -134,10 +128,6 @@ theorem w3_dens_recurrence {α : ℝ} (hα : Irrational α) (k : ℕ) :
     rw [show k + 2 - 1 = k + 1 by omega, hpart]
     exact hb1
 
-theorem w3_dens_mono (α : ℝ) (k : ℕ) :
-    (GenContFract.of α).dens k ≤ (GenContFract.of α).dens (k + 1) :=
-  GenContFract.of_den_mono
-
 theorem w3_dens_strict_mono_from_one {α : ℝ} (hα : Irrational α) {k : ℕ} (hk : 1 ≤ k) :
     (GenContFract.of α).dens k < (GenContFract.of α).dens (k + 1) := by
   obtain ⟨hrec, ha⟩ := w3_dens_recurrence hα (k - 1)
@@ -156,7 +146,7 @@ theorem w3_dens_strict_mono_from_one {α : ℝ} (hα : Irrational α) {k : ℕ} 
   have hm : 0 ≤ (w3_partialQuotient α (k + 1) - 1) *
       (GenContFract.of α).dens k :=
     mul_nonneg (sub_nonneg.mpr ha)
-      (le_trans hpos.le (by simpa [hidx] using w3_dens_mono α (k - 1)))
+      (le_trans hpos.le (by simpa [hidx] using w3_dens_monotone α (k - 1)))
   have hy : 0 < (GenContFract.of α).dens (k - 1) := hpos
   nlinarith
 
@@ -165,7 +155,7 @@ theorem w3_conts_int {α : ℝ} (hα : Irrational α) (k : ℕ) :
       ((GenContFract.of α).conts k).b = (b : ℝ) := by
   let g := GenContFract.of α
   have hget (n : ℕ) : ∃ gp, g.s.get? n = some gp := by
-    have hnot : ¬ g.TerminatedAt n := w3_not_terminated_of_irrational hα n
+    have hnot : ¬ g.TerminatedAt n := dz_cf_not_terminated _ hα n
     have hsne : g.s.get? n ≠ none := by
       intro he
       exact hnot ((GenContFract.terminatedAt_iff_s_none).2 he)
@@ -214,7 +204,7 @@ theorem w3_N_eq_dens {α : ℝ} (hα : Irrational α) (k : ℕ) :
     obtain ⟨a, b, ha, hb⟩ := w3_conts_int hα k
     obtain ⟨a₀, b₀, ha₀, hb₀⟩ := w3_conts_int hα (k - 1)
     have hdetR := SimpContFract.determinant (s := SimpContFract.of α) (n := k - 1)
-      (w3_not_terminated_of_irrational hα (k - 1))
+      (dz_cf_not_terminated _ hα (k - 1))
     change (GenContFract.of α).nums (k - 1) * (GenContFract.of α).dens ((k - 1) + 1) -
       (GenContFract.of α).dens (k - 1) * (GenContFract.of α).nums ((k - 1) + 1) =
         (-1 : ℝ) ^ ((k - 1) + 1) at hdetR
@@ -322,7 +312,7 @@ theorem w3_N_tendsto_atTop {α : ℝ} (hα : Irrational α) :
     Filter.eventually_ge_atTop 1] with k hk hk1
   have hbound : (Nat.fib (k + 1) : ℝ) ≤ (GenContFract.of α).dens k :=
     GenContFract.succ_nth_fib_le_of_nth_den (n := k) (Or.inr
-      (w3_not_terminated_of_irrational hα (k - 1)))
+      (dz_cf_not_terminated _ hα (k - 1)))
   rw [w3_N_eq_dens hα k]
   exact hk.trans hbound
 
@@ -330,7 +320,7 @@ theorem w3_determinant {α : ℝ} (hα : Irrational α) {k : ℕ} (hk : 1 ≤ k)
     p α k * (N α (k - 1) : ℤ) - p α (k - 1) * (N α k : ℤ) =
       (-1 : ℤ) ^ (k - 1) := by
   have hdet := SimpContFract.determinant (s := SimpContFract.of α) (n := k - 1)
-    (w3_not_terminated_of_irrational hα (k - 1))
+    (dz_cf_not_terminated _ hα (k - 1))
   change (GenContFract.of α).nums (k - 1) *
       (GenContFract.of α).dens ((k - 1) + 1) -
     (GenContFract.of α).dens (k - 1) *

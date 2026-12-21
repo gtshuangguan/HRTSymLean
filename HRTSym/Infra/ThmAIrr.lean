@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import HRTSym.Frozen.Defs.E
 public import HRTSym.Infra.EBasic
+public import HRTSym.Infra.DZ.Elementary
 public import HRTSym.Infra.ExpPoly
 public import HRTSym.Infra.Orbit
 public import HRTSym.Infra.ContFrac
@@ -23,16 +24,6 @@ noncomputable section
 open MeasureTheory Set Filter
 
 namespace HRTSym
-
-lemma ta1_e_add (x y : ℝ) : e (x + y) = e x * e y := by
-  unfold e
-  rw [← Complex.exp_add]; congr 1; push_cast; ring
-
-lemma ta1_e_int (n : ℤ) : e (n : ℝ) = 1 := by
-  unfold e
-  have : (2 * Real.pi * Complex.I * ((n : ℝ) : ℂ)) = n * (2 * Real.pi * Complex.I) := by
-    push_cast; ring
-  rw [this, Complex.exp_int_mul_two_pi_mul_I]
 
 lemma ta1_expsum {ι : Type*} [DecidableEq ι] (I : Finset ι) (ν : ι → ℝ)
     (hν : Function.Injective ν) (b : ι → ℂ) (i₀ : ι) (hi₀ : i₀ ∈ I) (hb : b i₀ ≠ 0) :
@@ -82,32 +73,12 @@ lemma ta1_Q_facts (v : ℝ) (hv : 0 < v) (d₁ d₂ : ℂ) (hd₁ : d₁ ≠ 0) 
     (fun b => if b then d₁ else d₂) true (by simp) (by simpa using hd₁)
   simpa [Fintype.sum_bool, neg_mul] using this
 
-lemma ta1_prod_bwd (f : ℤ → ℝ) (N : ℕ) :
-    ∏ m ∈ Finset.Icc (-(N : ℤ)) (-1), f m = ∏ j ∈ Finset.range N, f (-1 - (j : ℤ)) := by
-  refine Finset.prod_nbij' (fun m => (-1 - m).toNat) (fun j => -1 - (j : ℤ)) ?_ ?_ ?_ ?_ ?_
-  · intro m hm; simp only [Finset.mem_Icc, Finset.mem_range] at hm ⊢; omega
-  · intro j hj; simp only [Finset.mem_Icc, Finset.mem_range] at hj ⊢; omega
-  · intro m hm; simp only [Finset.mem_Icc] at hm; simp; omega
-  · intro j hj; simp
-  · intro m hm; simp only [Finset.mem_Icc] at hm
-    congr 1; omega
-
-lemma ta1_prod_fwd (f : ℤ → ℝ) (N : ℕ) :
-    ∏ m ∈ Finset.Icc (1 : ℤ) N, f m = ∏ j ∈ Finset.range N, f ((j : ℤ) + 1) := by
-  refine Finset.prod_nbij' (fun m => (m - 1).toNat) (fun j => (j : ℤ) + 1) ?_ ?_ ?_ ?_ ?_
-  · intro m hm; simp only [Finset.mem_Icc, Finset.mem_range] at hm ⊢; omega
-  · intro j hj; simp only [Finset.mem_Icc, Finset.mem_range] at hj ⊢; omega
-  · intro m hm; simp only [Finset.mem_Icc] at hm; simp; omega
-  · intro j hj; simp
-  · intro m hm; simp only [Finset.mem_Icc] at hm
-    congr 1; omega
-
 lemma ta1_ratio_conv (Pn : ℝ → ℝ) (t₀ t₁ : ℝ) (N : ℕ) :
     (∏ m ∈ Finset.Icc (-(N : ℤ)) (-1), Pn (t₁ + (m : ℝ))) /
         (∏ m ∈ Finset.Icc (1 : ℤ) N, Pn (t₀ + (m : ℝ))) =
       (∏ j ∈ Finset.range N, Pn (t₁ - 1 - (j : ℝ))) /
         (∏ j ∈ Finset.range N, Pn (t₀ + ((j : ℝ) + 1))) := by
-  rw [ta1_prod_bwd (fun m => Pn (t₁ + (m : ℝ))), ta1_prod_fwd (fun m => Pn (t₀ + (m : ℝ)))]
+  rw [w6_prod_Icc_neg (fun m => Pn (t₁ + (m : ℝ))), w6_prod_Icc_pos (fun m => Pn (t₀ + (m : ℝ)))]
   congr 1
   · refine Finset.prod_congr rfl (fun j _ => ?_)
     congr 1; push_cast; ring
@@ -263,14 +234,6 @@ lemma ta1_coreB (G Pn Qn : ℝ → ℝ) (t₀ t₁ : ℝ) (m N : ℕ) (hmN : m �
         gcongr
     _ = _ := rfl
 
-lemma ta1_conj_e (x : ℝ) : (starRingEnd ℂ) (e x) = e (-x) := by
-  unfold e
-  rw [← Complex.exp_conj]
-  congr 1
-  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
-  push_cast
-  ring
-
 /-- The conjugation parameters: `τ M = (M - arg(d₁ conj d₂)/π)/(2v)`. -/
 @[expose] def ta1tau (v : ℝ) (d₁ d₂ : ℂ) (M : ℤ) : ℝ :=
   ((M : ℝ) - Complex.arg (d₁ * (starRingEnd ℂ) d₂) / Real.pi) / (2 * v)
@@ -291,7 +254,7 @@ lemma ta1_key_rel (v : ℝ) (hv : 0 < v) (d₁ d₂ : ℂ) (M : ℤ) :
     unfold ta1tau
     field_simp
     ring
-  rw [h2v, ta1_e_add, ta1_e_int, one_mul]
+  rw [h2v, w1_e_add, dz_e_int, one_mul]
   have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   have hexp : e (-(Complex.arg w / Real.pi)) = Complex.exp (-(2 * (Complex.arg w : ℂ) * Complex.I)) := by
     unfold e
@@ -320,18 +283,18 @@ lemma ta1_Q_conj (v : ℝ) (hv : 0 < v) (d₁ d₂ : ℂ) (hd₁ : d₁ ≠ 0) (
   set a := e (v * τ) with ha
   set a' := e (-(v * τ)) with ha'
   have haa : a * a' = 1 := by
-    rw [ha, ha', ← ta1_e_add]; simp [e]
+    rw [ha, ha', ← w1_e_add]; simp [e]
   have h2 : e (2 * v * τ) = a * a := by
-    rw [ha, ← ta1_e_add]; congr 1; ring
+    rw [ha, ← w1_e_add]; congr 1; ring
   rw [h2] at hkey
   have hs' : s' = τ - s := by linarith
   have e1 : e (v * s') = a * e (-(v * s)) := by
-    rw [ha, ← ta1_e_add]; congr 1; rw [hs']; ring
+    rw [ha, ← w1_e_add]; congr 1; rw [hs']; ring
   have e2 : e (-(v * s')) = a' * e (v * s) := by
-    rw [ha', ← ta1_e_add]; congr 1; rw [hs']; ring
-  have c1 : (starRingEnd ℂ) (e (v * s)) = e (-(v * s)) := ta1_conj_e _
+    rw [ha', ← w1_e_add]; congr 1; rw [hs']; ring
+  have c1 : (starRingEnd ℂ) (e (v * s)) = e (-(v * s)) := star_e _
   have c2 : (starRingEnd ℂ) (e (-(v * s))) = e (v * s) := by
-    rw [ta1_conj_e, neg_neg]
+    exact (star_e _).trans (by rw [neg_neg])
   have hcd : (starRingEnd ℂ) (d₁ * (starRingEnd ℂ) d₂) = (starRingEnd ℂ) d₁ * d₂ := by
     simp
   rw [hcd] at hkey
@@ -460,12 +423,6 @@ lemma ta1_inter_lb (S P : Set ℝ) (hS : S ⊆ Set.Icc (0 : ℝ) 1) (hP : P ⊆ 
           congr 1; ring
   exact h1.trans (by gcongr)
 
-lemma ta1_ne_zero_e (x : ℝ) : e x ≠ 0 := by
-  intro h
-  have := norm_e x
-  rw [h] at this
-  simp at this
-
 lemma ta1_setup (α v β : ℝ) (hα : 0 < α) (hv : 0 < v) (F : Finset ℤ) (c : ℤ → ℂ)
     (d₁ d₂ : ℂ) (g : ℝ → ℂ) (hg : MemLp g 2 volume) (hg0 : ¬ (g =ᵐ[volume] 0))
     (hd₁ : d₁ ≠ 0) (hc : ∃ k ∈ F, c k ≠ 0)
@@ -480,7 +437,7 @@ lemma ta1_setup (α v β : ℝ) (hα : 0 < α) (hv : 0 < v) (F : Finset ℤ) (c 
     have := (ta1_P_facts α hα.ne' F c hc).2
     convert this using 2
     ext t
-    simp [ta1P, ta1_ne_zero_e]
+    simp [ta1P, e_ne_zero]
   have hQz : volume {t : ℝ | ta1Q v d₁ d₂ t = 0} = 0 := (ta1_Q_facts v hv d₁ d₂ hd₁).2
   obtain ⟨S, hS1, hSm, hSp, hSr, hSd⟩ := decaySet_exists g (ta1P α β F c) (ta1Q v d₁ d₂) hg hg0
     hPz hQz hrel
@@ -611,11 +568,11 @@ theorem ta1_caseA_rat (α v β : ℝ) (hα : 0 < α) (hv : 0 < v) (hirr : Irrati
   unfold ta1Q
   have h1 : e (v * (t + (r.den : ℝ))) = e (v * t) := by
     rw [show v * (t + (r.den : ℝ)) = v * t + ((r.num : ℤ) : ℝ) by rw [mul_add, hvq],
-      ta1_e_add, ta1_e_int, mul_one]
+      w1_e_add, dz_e_int, mul_one]
   have h2 : e (-(v * (t + (r.den : ℝ)))) = e (-(v * t)) := by
     rw [show -(v * (t + (r.den : ℝ))) = -(v * t) + ((-r.num : ℤ) : ℝ) by
       push_cast; rw [mul_add, hvq]; ring,
-      ta1_e_add, ta1_e_int, mul_one]
+      w1_e_add, dz_e_int, mul_one]
   rw [h1, h2]
 
 end HRTSym

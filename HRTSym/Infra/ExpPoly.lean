@@ -179,19 +179,6 @@ theorem ae_eq_zero_of_mul_expPoly (s : Finset ℝ) (c : ℝ → ℂ)
   · exact (hP hPzero).elim
   · exact hgzero
 
-theorem w2_translation_apply_ae (a : ℝ) (g : L2R) :
-    (translation a g : ℝ → ℂ) =ᵐ[volume] fun t => g (t - a) :=
-  Lp.coeFn_compMeasurePreserving g (measurePreserving_sub_right volume a)
-
-theorem w2_tfShift_apply_ae (a b : ℝ) (g : L2R) :
-    (tfShift (a, b) g : ℝ → ℂ) =ᵐ[volume] fun t => e (b * t) * g (t - a) := by
-  change (modulation b (translation a g) : ℝ → ℂ) =ᵐ[volume] _
-  have hmod : (modulation b (translation a g) : ℝ → ℂ) =ᵐ[volume]
-      fun t => e (b * t) * (translation a g) t :=
-    (memLp_e_mul b (translation a g)).coeFn_toLp
-  filter_upwards [hmod, w2_translation_apply_ae a g] with t hm ht
-  rw [hm, ht]
-
 theorem w2_vertical_coeff_zero (s : Finset ℝ) (a : ℝ) (g : L2R) (hg : g ≠ 0)
     (c : ℝ → ℂ)
     (hlin : ∑ b ∈ s, c b • tfShift (a, b) g = 0) :
@@ -208,7 +195,7 @@ theorem w2_vertical_coeff_zero (s : Finset ℝ) (a : ℝ) (g : L2R) (hg : g ≠ 
     ae_all_iff.2 fun b => Lp.coeFn_smul (c b) (tfShift (a, (b : ℝ)) g)
   have hshiftsSubtype : ∀ᵐ t ∂volume, ∀ b : ↥s,
       (tfShift (a, (b : ℝ)) g : ℝ → ℂ) t = e ((b : ℝ) * t) * g (t - a) :=
-    ae_all_iff.2 fun b => w2_tfShift_apply_ae a b g
+    ae_all_iff.2 fun b => tfShift_apply_ae (a, (b : ℝ)) g
   have hshifts : ∀ᵐ t ∂volume, ∀ b ∈ s,
       (tfShift (a, b) g : ℝ → ℂ) t = e (b * t) * g (t - a) :=
     hshiftsSubtype.mono fun t ht b hb => ht ⟨b, hb⟩
@@ -236,7 +223,7 @@ theorem w2_vertical_coeff_zero (s : Finset ℝ) (a : ℝ) (g : L2R) (hg : g ≠ 
   apply hg
   apply (translation a).injective
   apply Lp.ext
-  filter_upwards [w2_translation_apply_ae a g, hzero] with t ht hz
+  filter_upwards [translation_apply_ae a g, hzero] with t ht hz
   rw [ht, hz]
   simp
 
@@ -249,9 +236,19 @@ theorem linearIndependent_tfShift_vertical (s : Finset ℝ) (a : ℝ) (g : L2R) 
     exact w2_vertical_coeff_zero s a g hg c hlin b hb
   exact hli.linearIndependent_restrict
 
+theorem linearIndependent_tfShift_vertical_of_injective {ι : Type*} (a : ℝ) (b : ι → ℝ)
+    (hb : Function.Injective b) (g : L2R) (hg : g ≠ 0) :
+    LinearIndependent ℂ (fun i => tfShift (a, b i) g) := by
+  classical
+  rw [linearIndependent_iff_linearIndepOn_finset]
+  intro s
+  exact (linearIndependent_tfShift_vertical (s.image b) a g hg).comp
+    (fun i : s => ⟨b i, Finset.mem_image_of_mem b i.2⟩)
+    (fun i j h => Subtype.ext (hb (congrArg Subtype.val h)))
+
 theorem w2_translation_zero (g : L2R) : translation 0 g = g := by
   apply Lp.ext
-  filter_upwards [w2_translation_apply_ae 0 g] with t ht
+  filter_upwards [translation_apply_ae 0 g] with t ht
   simpa using ht
 
 theorem w2_modulation_zero (g : L2R) : modulation 0 g = g := by

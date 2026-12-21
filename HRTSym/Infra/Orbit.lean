@@ -8,6 +8,30 @@ public section
 
 namespace HRTSym
 
+/-! Reindexing of integer intervals by natural ranges. -/
+
+theorem w6_prod_Icc_pos (f : ℤ → ℝ) (N : ℕ) :
+    ∏ m ∈ Finset.Icc (1 : ℤ) N, f m = ∏ j ∈ Finset.range N, f ((j : ℤ) + 1) := by
+  refine Finset.prod_nbij' (fun m : ℤ => (m - 1).toNat) (fun j : ℕ => (j : ℤ) + 1)
+    ?_ ?_ ?_ ?_ ?_
+  · intro m hm; simp only [Finset.mem_Icc] at hm; simp only [Finset.mem_range]; omega
+  · intro j hj; simp only [Finset.mem_Icc]; simp only [Finset.mem_range] at hj; omega
+  · intro m hm; simp only [Finset.mem_Icc] at hm; omega
+  · intro j hj; omega
+  · intro m hm; simp only [Finset.mem_Icc] at hm
+    congr 1; omega
+
+theorem w6_prod_Icc_neg (f : ℤ → ℝ) (N : ℕ) :
+    ∏ m ∈ Finset.Icc (-(N : ℤ)) (-1), f m = ∏ j ∈ Finset.range N, f (-1 - (j : ℤ)) := by
+  refine Finset.prod_nbij' (fun m : ℤ => (-1 - m).toNat) (fun j : ℕ => -1 - (j : ℤ))
+    ?_ ?_ ?_ ?_ ?_
+  · intro m hm; simp only [Finset.mem_Icc] at hm; simp only [Finset.mem_range]; omega
+  · intro j hj; simp only [Finset.mem_Icc]; simp only [Finset.mem_range] at hj; omega
+  · intro m hm; simp only [Finset.mem_Icc] at hm; omega
+  · intro j hj; omega
+  · intro m hm; simp only [Finset.mem_Icc] at hm
+    congr 1; omega
+
 private theorem w6_periodic_nat_shift
     (a : ℤ → ℝ) (q : ℕ)
     (hper : ∀ j : ℤ, a (j + (q : ℤ)) = a j)

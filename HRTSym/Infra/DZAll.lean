@@ -3,20 +3,15 @@ module
 public import Mathlib
 public import HRTSym.Frozen.Defs.E
 public import HRTSym.Frozen.Defs.DistInt
+public import HRTSym.Infra.DZ.Elementary
+public import HRTSym.Infra.DZ.Setup
+public import HRTSym.Infra.DZ.Convergent
+public import HRTSym.Infra.ContFrac
+public import HRTSym.Infra.TfShiftBasic
 
 public section
 noncomputable section
 namespace HRTSym
-
-lemma par_distInt_add_int (x : ℝ) (m : ℤ) :
-    distInt (x + m) = distInt x := by
-  simp only [distInt, round_add_intCast, Int.cast_add]
-  congr 1
-  ring
-
-lemma par_distInt_sub_int (x : ℝ) (m : ℤ) :
-    distInt (x - m) = distInt x := by
-  simpa only [Int.cast_neg, sub_eq_add_neg] using par_distInt_add_int x (-m)
 
 lemma par_distInt_neg (x : ℝ) : distInt (-x) = distInt x := by
   apply le_antisymm
@@ -32,36 +27,16 @@ lemma par_distInt_neg (x : ℝ) : distInt (-x) = distInt x := by
         ring
 
 lemma par_distInt_fract (x : ℝ) : distInt (Int.fract x) = distInt x := by
-  exact par_distInt_sub_int x ⌊x⌋
-
-lemma par_e_add_int (x : ℝ) (m : ℤ) : e (x + m) = e x := by
-  unfold e
-  rw [Complex.ofReal_add, mul_add, Complex.exp_add]
-  have hm : Complex.exp (2 * Real.pi * Complex.I * ((m : ℝ) : ℂ)) = 1 := by
-    rw [show 2 * (Real.pi : ℂ) * Complex.I * ((m : ℝ) : ℂ) =
-      (m : ℂ) * (2 * Real.pi * Complex.I) by push_cast; ring]
-    exact Complex.exp_int_mul_two_pi_mul_I m
-  rw [hm, mul_one]
-
-lemma par_e_sub_int (x : ℝ) (m : ℤ) : e (x - m) = e x := by
-  simpa only [Int.cast_neg, sub_eq_add_neg] using par_e_add_int x (-m)
+  exact dz_distInt_sub_int x ⌊x⌋
 
 lemma par_e_fract (x : ℝ) : e (Int.fract x) = e x :=
-  par_e_sub_int x ⌊x⌋
-
-lemma par_e_neg (x : ℝ) : e (-x) = star (e x) := by
-  unfold e
-  change _ = (starRingEnd ℂ) _
-  rw [← Complex.exp_conj]
-  congr 1
-  simp only [map_mul, map_ofNat, Complex.conj_ofReal, Complex.conj_I, Complex.ofReal_neg]
-  ring
+  dz_e_sub_int x ⌊x⌋
 
 lemma par_e_mul_fract (a : ℝ) (n : ℕ) : e (Int.fract a * n) = e (a * n) := by
   have h : Int.fract a * n = a * n - ((⌊a⌋ * (n : ℤ) : ℤ) : ℝ) := by
     simp only [Int.fract, Int.cast_mul, Int.cast_natCast]
     ring
-  rw [h, par_e_sub_int]
+  rw [h, dz_e_sub_int]
 
 lemma par_distInt_mul_fract (a x : ℝ) (n : ℕ) :
     distInt (x - (n : ℝ) * Int.fract a) = distInt (x - (n : ℝ) * a) := by
@@ -69,7 +44,7 @@ lemma par_distInt_mul_fract (a x : ℝ) (n : ℕ) :
       x - (n : ℝ) * a + (((n : ℤ) * ⌊a⌋ : ℤ) : ℝ) := by
     simp only [Int.fract, Int.cast_mul, Int.cast_natCast]
     ring
-  rw [h, par_distInt_add_int]
+  rw [h, dz_distInt_add_int]
 
 lemma par_reflection_product (a x : ℝ) (N : ℕ) :
     (∏ n ∈ Finset.Icc 1 N, ‖e (Int.fract (-x)) - e ((1 - a) * (n : ℝ))‖) =
@@ -80,7 +55,7 @@ lemma par_reflection_product (a x : ℝ) (N : ℕ) :
   have h : (1 - a) * (n : ℝ) = -(a * (n : ℝ)) + ((n : ℤ) : ℝ) := by
     push_cast
     ring
-  rw [h, par_e_add_int, par_e_neg, par_e_neg, ← star_sub, norm_star]
+  rw [h, dz_e_add_int, ← star_e, ← star_e, ← star_sub, norm_star]
 
 lemma par_reflection_separation (a x δ : ℝ) (N : ℕ) (hN : 0 < N)
     (hsep : δ / (N : ℝ) ≤ distInt x / (N : ℝ) ∧
@@ -96,20 +71,20 @@ lemma par_reflection_separation (a x δ : ℝ) (N : ℕ) (hN : 0 < N)
   intro n hn
   have hfract (t : ℝ) : distInt (Int.fract (-x) - t) = distInt (-x - t) := by
     rw [show Int.fract (-x) - t = -x - t - (⌊-x⌋ : ℝ) by rw [Int.fract]; ring,
-      par_distInt_sub_int]
+      dz_distInt_sub_int]
   constructor
   · rw [hfract]
     rw [show -x - (n : ℝ) * (1-a) = -(x - (n : ℝ)*a) - ((n : ℤ) : ℝ) by
-      push_cast; ring, par_distInt_sub_int, par_distInt_neg]
+      push_cast; ring, dz_distInt_sub_int, par_distInt_neg]
     exact (hsep.2 n hn).1
   · rw [hfract]
     have hNr : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
     by_cases hnN : n = N
     · subst n
-      rw [div_self hNr, ← Int.cast_one, par_distInt_sub_int, par_distInt_neg]
+      rw [div_self hNr, ← Int.cast_one, dz_distInt_sub_int, par_distInt_neg]
       have hs := (hsep.2 N (Finset.mem_Icc.mpr ⟨hN, le_rfl⟩)).2
       rw [div_self hNr] at hs
-      have hi : distInt (x - 1) = distInt x := by simpa using par_distInt_sub_int x 1
+      have hi : distInt (x - 1) = distInt x := by simpa using dz_distInt_sub_int x 1
       rwa [hi] at hs
     · have hn' : N - n ∈ Finset.Icc 1 N := by
         simp only [Finset.mem_Icc] at hn ⊢
@@ -121,26 +96,8 @@ lemma par_reflection_separation (a x δ : ℝ) (N : ℕ) (hN : 0 < N)
         push_cast
         field_simp
         ring
-      rw [heq, par_distInt_sub_int, par_distInt_neg]
+      rw [heq, dz_distInt_sub_int, par_distInt_neg]
       exact hs
-
-lemma par_convergent_nonneg (t : ℝ) (ht : 0 ≤ t) (k : ℕ) :
-    0 ≤ t.convergent k := by
-  induction k generalizing t with
-  | zero => simpa [Real.convergent_zero] using Int.floor_nonneg.mpr ht
-  | succ k ih =>
-      rw [Real.convergent_succ]
-      exact add_nonneg (by exact_mod_cast Int.floor_nonneg.mpr ht)
-        (inv_nonneg.mpr (ih _ (inv_nonneg.mpr (Int.fract_nonneg _))))
-
-lemma par_floor_le_convergent (t : ℝ) (k : ℕ) :
-    (⌊t⌋ : ℚ) ≤ t.convergent k := by
-  cases k with
-  | zero => simp [Real.convergent_zero]
-  | succ k =>
-      rw [Real.convergent_succ]
-      exact le_add_of_nonneg_right (inv_nonneg.mpr
-        (par_convergent_nonneg _ (inv_nonneg.mpr (Int.fract_nonneg _)) _))
 
 lemma par_convergent_sub_int (t : ℝ) (m : ℤ) (k : ℕ) :
     (t - m).convergent k = t.convergent k - (m : ℚ) := by
@@ -151,11 +108,6 @@ lemma par_convergent_sub_int (t : ℝ) (m : ℤ) (k : ℕ) :
         Int.fract_sub_intCast, Int.floor_sub_intCast]
       push_cast
       ring
-
-lemma par_den_fract (a : ℝ) (k : ℕ) :
-    ((Int.fract a).convergent k).den = (a.convergent k).den := by
-  change ((a - (⌊a⌋ : ℝ)).convergent k).den = _
-  rw [par_convergent_sub_int, Rat.sub_intCast_den]
 
 /-- Reflection inserts one continued-fraction digit when `t < 1/2`. -/
 lemma par_convergent_reflect (t : ℝ) (ht0 : 0 < t) (ht : t < 1/2) (k : ℕ) :
@@ -176,7 +128,7 @@ lemma par_convergent_reflect (t : ℝ) (ht0 : 0 < t) (ht : t < 1/2) (k : ℕ) :
   have hvfloor : (2 : ℤ) ≤ ⌊t⁻¹⌋ := Int.le_floor.mpr (by exact hv)
   have hq : (2 : ℚ) ≤ (t⁻¹).convergent k := by
     have hh : (2 : ℚ) ≤ (⌊t⁻¹⌋ : ℚ) := by exact_mod_cast hvfloor
-    exact hh.trans (par_floor_le_convergent _ _)
+    exact hh.trans (dz_convergent_ge_floor _ _)
   have hid : (Int.fract ((1-t)⁻¹))⁻¹ = t⁻¹ - 1 := by
     rw [Int.fract, hu]
     push_cast
@@ -370,7 +322,7 @@ theorem dzAll_of_dz (a : ℝ) (ha : Irrational a) (ha0 : 0 < a)
         ((Int.fract a).convergent (k+1)).den ≤
       D * ((((Int.fract a).convergent j).den : ℝ) /
         ((Int.fract a).convergent (j+1)).den) := by
-    simpa only [par_den_fract] using hE
+    simpa only [w3_convergent_den_fract] using hE
   obtain ⟨u₁, u₂, hu₁, hu₂, hu⟩ :=
     hDZ (Int.fract a) ht ht0 ht1 E D hE' δ hδ0 hδ1
   obtain ⟨v₁, v₂, hv₁, hv₂, hv⟩ :=
@@ -385,15 +337,15 @@ theorem dzAll_of_dz (a : ℝ) (ha : Irrational a) (ha0 : 0 < a)
         δ / ((Int.fract a).convergent k).den ≤ distInt (x - (n : ℝ) * Int.fract a) ∧
         δ / ((Int.fract a).convergent k).den ≤
           distInt (x - (n : ℝ) / (((Int.fract a).convergent k).den : ℝ)) := by
-    simpa only [par_den_fract, par_distInt_mul_fract] using hsep
+    simpa only [w3_convergent_den_fract, par_distInt_mul_fract] using hsep
   have hn' : 100 < ((Int.fract a).convergent k).den := by
-    rwa [par_den_fract]
+    rwa [w3_convergent_den_fract]
   rcases Nat.even_or_odd k with he | ho
   · have hh := hv k hk he hn' x hx hsep'
-    simp only [par_den_fract, par_e_mul_fract] at hh
+    simp only [w3_convergent_den_fract, par_e_mul_fract] at hh
     exact ⟨(min_le_right _ _).trans hh.1, hh.2.trans (le_max_right _ _)⟩
   · have hh := hu k hk ho hn' x hx hsep'
-    simp only [par_den_fract, par_e_mul_fract] at hh
+    simp only [w3_convergent_den_fract, par_e_mul_fract] at hh
     exact ⟨(min_le_left _ _).trans hh.1, hh.2.trans (le_max_left _ _)⟩
 
 end DZ

@@ -4,140 +4,13 @@ public import Mathlib
 public import HRTSym.Frozen.Defs.ExtensionFailureSet
 public import HRTSym.Infra.FourierCov
 public import HRTSym.Infra.TfShiftBasic
+public import HRTSym.Infra.ExpPoly
 public import HRTSym.Infra.LineSets
 import all HRTSym.Infra.LineSets
 
 public section
 noncomputable section
 namespace HRTSym
-
--- Adapted from HRTLean Infra/ExpPoly.lean (one-dimensional characters).
-def s5_charHom (b : ℝ) : Multiplicative ℝ →* ℂ where
-  toFun t := e (b * t.toAdd)
-  map_one' := by simp [e]
-  map_mul' t u := by
-    change e (b * (t.toAdd + u.toAdd)) = e (b*t.toAdd) * e (b*u.toAdd)
-    rw [mul_add, w4_e_add]
-
-theorem s5_charHom_injective : Function.Injective s5_charHom := by
-  intro b c h
-  have key (t : ℝ) : ∃ n : ℤ, (b-c)*t = n := by
-    have he := DFunLike.congr_fun h (Multiplicative.ofAdd t)
-    change e (b*t) = e (c*t) at he
-    obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp he
-    push_cast at hn
-    refine ⟨n, ?_⟩
-    have hne : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
-      simp [Real.pi_ne_zero, Complex.I_ne_zero]
-    have hh : (((b-c)*t : ℝ) : ℂ) * (2*Real.pi*Complex.I) =
-        (n : ℂ)*(2*Real.pi*Complex.I) := by
-      push_cast
-      linear_combination hn
-    exact_mod_cast mul_right_cancel₀ hne hh
-  by_contra hbc
-  obtain ⟨n, hn⟩ := key (1 / (2*(b-c)))
-  have hh : (2*n : ℝ) = 1 := by
-    rw [← hn]
-    field_simp
-  have hh' : (2*n : ℤ) = 1 := by exact_mod_cast hh
-  omega
-
-theorem s5_characters_independent :
-    LinearIndependent ℂ (fun b : ℝ => (s5_charHom b : Multiplicative ℝ → ℂ)) :=
-  (linearIndependent_monoidHom (Multiplicative ℝ) ℂ).comp _ s5_charHom_injective
-
-set_option backward.isDefEq.respectTransparency false in
-theorem s5_analytic_expSum {ι : Type*} (S : Finset ι) (b : ι → ℝ)
-    (c : ι → ℂ) : AnalyticOnNhd ℝ (fun t : ℝ => ∑ i ∈ S, c i * e (b i*t)) Set.univ := by
-  intro t _
-  convert (Finset.analyticAt_sum S (f := fun i t => c i * e (b i*t)) (c := t) (𝕜 := ℝ) (by
-  intro i _
-  have hc : AnalyticAt ℂ (fun u : ℂ => c i * Complex.exp (2*Real.pi*Complex.I*u))
-      ((b i*t : ℝ) : ℂ) := by fun_prop
-  have hr : AnalyticAt ℝ (fun t : ℝ => ((b i*t : ℝ) : ℂ)) t := by
-    exact (Complex.ofRealCLM.comp ((b i) • ContinuousLinearMap.id ℝ ℝ)).analyticAt t
-  exact AnalyticAt.comp (f := fun t : ℝ => ((b i*t : ℝ) : ℂ)) (x := t)
-    (hc.restrictScalars (𝕜 := ℝ)) hr)) using 1
-  ext x
-  simp only [Finset.sum_apply]
-
-set_option backward.isDefEq.respectTransparency false in
-theorem s5_expSum_ae_ne_zero {ι : Type*} (S : Finset ι) (b : ι → ℝ)
-    (hb : Function.Injective b) (c : ι → ℂ) (i : ι) (hi : i ∈ S) (hc : c i ≠ 0) :
-    ∀ᵐ (t : ℝ) ∂(MeasureTheory.volume : MeasureTheory.Measure ℝ), (∑ j ∈ S, c j * e (b j*t)) ≠ 0 := by
-  classical
-  rcases (s5_analytic_expSum S b c).eqOn_zero_or_eventually_ne_zero_of_preconnected
-      isPreconnected_univ with hz | hn
-  · have hl := s5_characters_independent.comp b hb
-    have he : ∑ j ∈ S, c j • (s5_charHom (b j) : Multiplicative ℝ → ℂ) = 0 := by
-      funext t
-      simpa [s5_charHom, Finset.sum_apply, smul_eq_mul] using hz (Set.mem_univ t.toAdd)
-    exact False.elim (hc ((linearIndependent_iff'.mp hl) S c he i hi))
-  · have hh := ae_restrict_le_codiscreteWithin (μ := (MeasureTheory.volume : MeasureTheory.Measure ℝ))
-      MeasurableSet.univ hn
-    rw [MeasureTheory.Measure.restrict_univ] at hh
-    exact hh
-
-open MeasureTheory in
-theorem s5_modulations_independent {ι : Type*} (b : ι → ℝ)
-    (hb : Function.Injective b) (g : L2R) (hg : g ≠ 0) :
-    LinearIndependent ℂ (fun i => modulation (b i) g) := by
-  classical
-  rw [linearIndependent_iff]
-  intro c hc
-  by_contra hcn
-  obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hcn
-  have hi' : c i ≠ 0 := by simpa using hi
-  have hsum : ∀ᵐ t ∂volume, (∑ j ∈ c.support, c j * e (b j*t)) * g t = 0 := by
-    have hh := Lp.coeFn_linearCombination c (fun j => modulation (b j) g)
-    rw [hc] at hh
-    have he : ∀ᵐ t ∂volume, ∀ j ∈ c.support,
-        (modulation (b j) g : ℝ → ℂ) t = e (b j*t) * g t := by
-      exact (Filter.eventually_all_finset c.support).mpr
-        (fun j _ => w4_modulation_apply_ae (b j) g)
-    filter_upwards [hh, he, Lp.coeFn_zero (E := ℂ) (p := 2) (μ := volume)] with t ht he hz
-    rw [Finsupp.linearCombination_apply] at ht
-    have ht' : (∑ j ∈ c.support, c j * (e (b j*t) * g t)) = 0 := by
-      calc
-        _ = ∑ j ∈ c.support, c j * (modulation (b j) g : ℝ → ℂ) t := by
-          apply Finset.sum_congr rfl
-          intro j hj
-          rw [he j hj]
-        _ = 0 := by
-          simpa only [Finsupp.sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-            Pi.zero_apply, hz] using ht.symm
-    simpa only [Finset.sum_mul, mul_assoc] using ht'
-  have hn := s5_expSum_ae_ne_zero c.support b hb c i (Finsupp.mem_support_iff.mpr hi') hi'
-  apply hg
-  apply Lp.ext
-  filter_upwards [hsum, hn, Lp.coeFn_zero (E := ℂ) (p := 2) (μ := volume)] with t ht hn hz
-  rw [hz]
-  exact (mul_eq_zero.mp ht).resolve_left hn
-
-theorem s5_vertical_independent {ι : Type*} (a : ℝ) (b : ι → ℝ)
-    (hb : Function.Injective b) (g : L2R) (hg : g ≠ 0) :
-    LinearIndependent ℂ (fun i => tfShift (a, b i) g) := by
-  apply s5_modulations_independent b hb (translation a g)
-  intro h
-  apply hg
-  exact (translation a).injective (by simpa using h)
-
-theorem s5_transport {ι : Type*} (U : L2R ≃ₗᵢ[ℂ] L2R) (v w : ι → L2R)
-    (c : ι → ℂ) (hc : ∀ i, c i ≠ 0) (he : ∀ i, U (v i) = c i • w i)
-    (hi : LinearIndependent ℂ w) : LinearIndependent ℂ v := by
-  let u : ι → ℂˣ := fun i => Units.mk0 (c i) (hc i)
-  have hh : LinearIndependent ℂ (fun i => c i • w i) :=
-    (LinearIndependent.units_smul_iff w u).mpr hi
-  have heq : (fun i => c i • w i) = U.toLinearMap ∘ v := by
-    funext i
-    exact (he i).symm
-  rw [heq] at hh
-  exact hh.of_comp U.toLinearMap
-
-theorem s5_e_ne_zero (t : ℝ) : e t ≠ 0 := by
-  intro h
-  have := norm_e t
-  simp [h] at this
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Every family of distinct points on a line is independent. -/
@@ -158,7 +31,7 @@ theorem s5_line_independent (p v : ℝ × ℝ) (hv : v ≠ 0)
     have hinj : Function.Injective (fun z : lineThrough p v => z.val.2) := by
       intro z w h
       exact Subtype.ext (Prod.ext ((hfst z).trans (hfst w).symm) h)
-    have hi := s5_vertical_independent p.1 _ hinj g hg
+    have hi := linearIndependent_tfShift_vertical_of_injective p.1 _ hinj g hg
     convert hi using 1
     funext z
     rw [← hfst z]
@@ -169,29 +42,38 @@ theorem s5_line_independent (p v : ℝ × ℝ) (hv : v ≠ 0)
       rw [ht, hu]
       field_simp
       <;> ring
-    have hinj : Function.Injective (fun z : lineThrough p v => -z.val.1) := by
+    let A₁ : ℝ × ℝ → ℝ × ℝ := fun z => (z.1, z.2 + r * z.1)
+    let A₂ : ℝ × ℝ → ℝ × ℝ := fun z => (z.2, -z.1)
+    have hA₁ : Function.Injective A₁ := by
       intro z w h
-      have hx' : z.val.1 = w.val.1 := neg_injective h
-      have h1 := hz z
-      have h2 := hz w
-      apply Subtype.ext
-      apply Prod.ext hx'
-      rw [hx'] at h1
-      linarith
-    refine s5_transport (chirp r) _
-      (fun z : lineThrough p v => tfShift (z.val.1, z.val.2+r*z.val.1) (chirp r g))
-      (fun z => e (-(r*z.val.1^2/2))) (fun _ => s5_e_ne_zero _) ?_ ?_
-    · intro z
-      exact chirp_tfShift r z.val.1 z.val.2 g
-    refine s5_transport fourierLI _
-      (fun z : lineThrough p v => tfShift (p.2+r*p.1, -z.val.1) (fourierLI (chirp r g)))
-      (fun z => e (z.val.1*(z.val.2+r*z.val.1))) (fun _ => s5_e_ne_zero _) ?_ ?_
-    · intro z
-      rw [fourier_tfShift, hz z]
-    apply s5_vertical_independent _ _ hinj
-    intro h
-    apply hg
-    exact (chirp r).injective (fourierLI.injective (by simpa using h))
+      simp only [A₁, Prod.mk.injEq] at h
+      obtain ⟨h1, h2⟩ := h
+      rw [h1] at h2
+      exact Prod.ext h1 (add_right_cancel h2)
+    have hA₂ : Function.Injective A₂ := by
+      intro z w h
+      exact Prod.ext (neg_injective (congrArg Prod.snd h)) (congrArg Prod.fst h :)
+    refine (w4_transport_linearIndependent (Λ := lineThrough p v) (chirp r) g A₁
+      (fun z => e (-(r*z.1^2/2))) (fun z _ => chirp_tfShift r z.1 z.2 g)
+      (fun _ _ => norm_e _) hA₁.injOn).2 ?_
+    refine (w4_transport_linearIndependent (Λ := A₁ '' lineThrough p v) fourierLI (chirp r g) A₂
+      (fun z => e (z.1*z.2)) (fun z _ => fourier_tfShift z.1 z.2 (chirp r g))
+      (fun _ _ => norm_e _) hA₂.injOn).2 ?_
+    have hfst (z : ↥(A₂ '' (A₁ '' lineThrough p v))) : z.val.1 = p.2+r*p.1 := by
+      obtain ⟨_, ⟨x, hx', rfl⟩, h⟩ := z.property
+      rw [← h]
+      exact hz ⟨x, hx'⟩
+    have hinj : Function.Injective (fun z : ↥(A₂ '' (A₁ '' lineThrough p v)) => z.val.2) := by
+      intro z w h
+      exact Subtype.ext (Prod.ext ((hfst z).trans (hfst w).symm) h)
+    have hi := linearIndependent_tfShift_vertical_of_injective (p.2+r*p.1) _ hinj
+      (fourierLI (chirp r g)) (by
+        intro h
+        apply hg
+        exact (chirp r).injective (fourierLI.injective (by simpa using h)))
+    convert hi using 1
+    funext z
+    rw [← hfst z]
 
 /-- An independent finite family in the failure set has no more members than
 the original configuration. -/

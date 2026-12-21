@@ -9,10 +9,6 @@ public section
 noncomputable section
 namespace HRTSym
 
-lemma dz_e_add_int (y : ℝ) (m : ℤ) : e (y + m) = e y := by
-  have := dz_e_sub_int y (-m)
-  simpa using this
-
 section
 variable (N p q : ℕ) (hN : 100 < N) (hpq : (N : ℤ) ∣ (p : ℤ) * q - 1)
   (α t μ : ℝ) (hμ : 1 ≤ μ) (ht : |t| * μ = 1) (hαt : α = p / N + t / N ^ 2)

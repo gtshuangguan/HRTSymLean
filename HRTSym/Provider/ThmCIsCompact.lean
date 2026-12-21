@@ -18,7 +18,7 @@ theorem thmC_isCompact (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ × ℝ))
     Λ₃.finite_toSet.image _
   have : FiniteDimensional ℂ V := FiniteDimensional.span_of_finite ℂ hfin
   have hc : IsClosed (extensionFailureSet g Λ₃) :=
-    V.isClosed_of_finiteDimensional.preimage (s3_continuous_tfShift_apply g)
+    V.isClosed_of_finiteDimensional.preimage (continuous_tfShift_apply g)
   let b := stdOrthonormalBasis ℂ V
   let F : (ℝ × ℝ) → ℝ := fun z => ∑ i, ‖inner ℂ (tfShift z g) ((b i : V) : L2R)‖^2
   have hF : Tendsto F (cocompact (ℝ × ℝ)) (𝓝 0) := by

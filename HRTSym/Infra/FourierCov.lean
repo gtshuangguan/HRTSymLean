@@ -113,7 +113,7 @@ theorem w4_fourier_translation (a : ℝ) (f : L2R) :
     have hT : translation a (φ.toLp 2 volume) = hψ2.toLp _ := by
       rw [hS]
       apply Lp.ext
-      filter_upwards [w4_translation_apply_ae a (hφ2.toLp φ'), hψ2.coeFn_toLp,
+      filter_upwards [translation_apply_ae a (hφ2.toLp φ'), hψ2.coeFn_toLp,
         hφ2.coeFn_toLp.comp_tendsto
           (measurePreserving_sub_right volume a).quasiMeasurePreserving.tendsto_ae]
         with t h1 h2 h3
@@ -123,7 +123,7 @@ theorem w4_fourier_translation (a : ℝ) (f : L2R) :
     rw [hT, hS]
     apply Lp.ext
     filter_upwards [w4_fourierLI_toLp_ae hψ1 hψ2,
-      w4_modulation_apply_ae (-a) (fourierLI (hφ2.toLp φ')),
+      modulation_apply_ae (-a) (fourierLI (hφ2.toLp φ')),
       w4_fourierLI_toLp_ae hφ1 hφ2] with ξ h1 h2 h3
     rw [h1, h2, h3]
     exact w4_fourier_comp_sub φ' a ξ
@@ -171,14 +171,14 @@ theorem w4_fourier_modulation (b : ℝ) (f : L2R) :
       rw [h₁, h₂]
     have hM : modulation b (hφ2.toLp φ') = h2.toLp h := by
       apply Lp.ext
-      filter_upwards [w4_modulation_apply_ae b (hφ2.toLp φ'), h2.coeFn_toLp,
+      filter_upwards [modulation_apply_ae b (hφ2.toLp φ'), h2.coeFn_toLp,
         hφ2.coeFn_toLp] with t h₁ h₂ h₃
       rw [h₁, h₂, h₃]
     simp only [SchwartzMap.toLpCLM_apply]
     rw [hS, hM]
     apply Lp.ext
     filter_upwards [w4_fourierLI_toLp_ae h1 h2,
-      w4_translation_apply_ae b (fourierLI (hφ2.toLp φ')),
+      translation_apply_ae b (fourierLI (hφ2.toLp φ')),
       (measurePreserving_sub_right volume b).quasiMeasurePreserving.ae_eq_comp
         (w4_fourierLI_toLp_ae hφ1 hφ2)] with ξ h₁ h₂ h₃
     simp only [Function.comp_apply] at h₃
@@ -195,14 +195,14 @@ theorem fourier_tfShift (a b : ℝ) (f : L2R) :
       rw [w4_fourier_translation a f]
     _ = e (a * b) • tfShift (b, -a) (fourierLI f) := by
       apply Lp.ext
-      filter_upwards [w4_translation_apply_ae b (modulation (-a) (fourierLI f)),
+      filter_upwards [translation_apply_ae b (modulation (-a) (fourierLI f)),
         (measurePreserving_sub_right volume b).quasiMeasurePreserving.ae_eq_comp
-          (w4_modulation_apply_ae (-a) (fourierLI f)),
+          (modulation_apply_ae (-a) (fourierLI f)),
         Lp.coeFn_smul (e (a * b)) (tfShift (b, -a) (fourierLI f)),
-        w4_tfShift_apply_ae (b, -a) (fourierLI f)] with t h₁ h₂ h₃ h₄
+        tfShift_apply_ae (b, -a) (fourierLI f)] with t h₁ h₂ h₃ h₄
       simp only [Function.comp_apply] at h₂
       rw [h₁, h₂, h₃, Pi.smul_apply, smul_eq_mul, h₄]
-      rw [show (-a) * (t - b) = a * b + (-a) * t by ring, w4_e_add]
+      rw [show (-a) * (t - b) = a * b + (-a) * t by ring, w1_e_add]
       exact mul_assoc _ _ _
 
 end HRTSym

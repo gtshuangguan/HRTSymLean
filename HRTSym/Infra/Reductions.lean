@@ -78,15 +78,6 @@ theorem thm31_of_thmA
       tfShift ((e.symm z : ↥source) : ℝ × ℝ) g
     rw [← heval z]
 
-private theorem w7_star_e (x : ℝ) : star (e x) = e (-x) := by
-  unfold e
-  rw [Complex.star_def]
-  rw [← Complex.exp_conj]
-  congr 1
-  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
-  push_cast
-  ring
-
 private theorem w7_star_tfShift (z : ℝ × ℝ) (f : L2R) :
     star (tfShift z f) = tfShift (z.1, -z.2) (star f) := by
   apply Lp.ext
@@ -99,7 +90,7 @@ private theorem w7_star_tfShift (z : ℝ × ℝ) (f : L2R) :
     (star (tfShift z f) : L2R) t = star ((tfShift z f : L2R) t) := hs
     _ = star (e (z.2 * t) * f (t - z.1)) := by rw [h₁]
     _ = e (-z.2 * t) * star (f (t - z.1)) := by
-      rw [star_mul, w7_star_e]
+      rw [star_mul, star_e]
       ring
     _ = e (-z.2 * t) * (star f) (t - z.1) := by
       change e (-z.2 * t) * star ((f : ℝ → ℂ) (t - z.1)) = _

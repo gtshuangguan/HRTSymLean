@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import HRTSym.Frozen.Defs.E
 public import HRTSym.Infra.EBasic
+public import HRTSym.Infra.DZ.Elementary
 public import HRTSym.Infra.ExpPoly
 public import HRTSym.Infra.DecaySet
 public import HRTSym.Infra.Orbit
@@ -121,28 +122,6 @@ theorem ta2_prodA (Pn Qn : ℝ → ℝ) (q : ℕ) (hq : 0 < q)
 def ta2Poly (a : ℝ) (n : ℕ) (c : ℤ → ℂ) (t : ℝ) : ℂ :=
   ∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e ((j : ℝ) * a * t)
 
-theorem ta2_prod_Icc_pos (f : ℤ → ℝ) (N : ℕ) :
-    ∏ m ∈ Finset.Icc (1 : ℤ) N, f m = ∏ j ∈ Finset.range N, f ((j : ℤ) + 1) := by
-  refine Finset.prod_nbij' (fun m : ℤ => (m - 1).toNat) (fun j : ℕ => (j : ℤ) + 1)
-    ?_ ?_ ?_ ?_ ?_
-  · intro m hm; simp only [Finset.mem_Icc] at hm; simp only [Finset.mem_range]; omega
-  · intro j hj; simp only [Finset.mem_Icc]; simp only [Finset.mem_range] at hj; omega
-  · intro m hm; simp only [Finset.mem_Icc] at hm; omega
-  · intro j hj; omega
-  · intro m hm; simp only [Finset.mem_Icc] at hm
-    congr 1; omega
-
-theorem ta2_prod_Icc_neg (f : ℤ → ℝ) (N : ℕ) :
-    ∏ m ∈ Finset.Icc (-(N : ℤ)) (-1), f m = ∏ j ∈ Finset.range N, f (-1 - (j : ℤ)) := by
-  refine Finset.prod_nbij' (fun m : ℤ => (-1 - m).toNat) (fun j : ℕ => -1 - (j : ℤ))
-    ?_ ?_ ?_ ?_ ?_
-  · intro m hm; simp only [Finset.mem_Icc] at hm; simp only [Finset.mem_range]; omega
-  · intro j hj; simp only [Finset.mem_Icc]; simp only [Finset.mem_range] at hj; omega
-  · intro m hm; simp only [Finset.mem_Icc] at hm; omega
-  · intro j hj; omega
-  · intro m hm; simp only [Finset.mem_Icc] at hm
-    congr 1; omega
-
 theorem ta2_l41_select (a : ℝ) (ha : 0 < a) (hirr : Irrational a) (n : ℕ) (hn : 1 ≤ n)
     (c : ℤ → ℂ) (hP : ∃ t : ℝ, ta2Poly a n c t ≠ 0)
     (S : Set ℝ) (hSm : MeasurableSet S) (hS1 : S ⊆ Set.Icc 0 1) (hSpos : 0 < volume S)
@@ -225,8 +204,8 @@ theorem ta2_l41_select (a : ℝ) (ha : 0 < a) (hirr : Irrational a) (n : ℕ) (h
   have hM : M ≤ N a k := by exact_mod_cast hK' k (not_lt.1 hkK)
   refine ⟨N a k, hM, hkr, ?_⟩
   have hb := hA4 k hkI.1 hkI.2 t htk t htk
-  rw [ta2_prod_Icc_neg (fun m => ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e ((j : ℝ) * a * (t + (m : ℝ)))‖),
-    ta2_prod_Icc_pos (fun m => ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e ((j : ℝ) * a * (t + (m : ℝ)))‖)] at hb
+  rw [w6_prod_Icc_neg (fun m => ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e ((j : ℝ) * a * (t + (m : ℝ)))‖),
+    w6_prod_Icc_pos (fun m => ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e ((j : ℝ) * a * (t + (m : ℝ)))‖)] at hb
   have e1 : ∀ j : ℕ, t + (((-1 - (j : ℤ) : ℤ)) : ℝ) = t - 1 - (j : ℝ) := by
     intro j; push_cast; ring
   have e2 : ∀ j : ℕ, t + ((((j : ℤ) + 1 : ℤ)) : ℝ) = t + ((j : ℝ) + 1) := by
@@ -328,13 +307,6 @@ theorem ta2_prodP41 (Pn Qn : ℝ → ℝ) (κ : ℝ) (hκ : 0 < κ) (hQc : ∀ t
         exact mul_le_mul_of_nonneg_left hlo' hκ.le
     _ = _ := rfl
 
-theorem ta2_e_add_int (x : ℝ) (m : ℤ) : e (x + (m : ℝ)) = e x := by
-  unfold e
-  have : (2 * (Real.pi : ℂ) * Complex.I * (((x + (m : ℝ) : ℝ)) : ℂ)) =
-      2 * Real.pi * Complex.I * (x : ℂ) + (m : ℂ) * (2 * Real.pi * Complex.I) := by
-    push_cast; ring
-  rw [this, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
-
 theorem ta2_trig_nonzero (α : ℝ) (hα : 0 < α) (F : Finset ℤ) (c : ℤ → ℂ)
     (hc : ∃ k ∈ F, c k ≠ 0) :
     (∃ t : ℝ, (∑ k ∈ F, c k * e ((k : ℝ) * α * t)) ≠ 0) ∧
@@ -419,7 +391,7 @@ theorem ta2_period_P_rat (α : ℝ) (r : ℚ) (hr : α = (r : ℝ)) (F : Finset 
   have : (k : ℝ) * α * (x + (r.den : ℝ)) = (k : ℝ) * α * x + ((k * r.num : ℤ) : ℝ) := by
     push_cast
     rw [← hαd]; ring
-  rw [this, ta2_e_add_int]
+  rw [this, dz_e_add_int]
 
 theorem ta2_period_Q_rat (v : ℝ) (r : ℚ) (hr : v = (r : ℝ)) (d₁ d₂ : ℂ) :
     ∀ x, ‖d₁ * e (v * (x + (r.den : ℝ))) + d₂ * e (-(v * (x + (r.den : ℝ))))‖ =
@@ -432,13 +404,7 @@ theorem ta2_period_Q_rat (v : ℝ) (r : ℚ) (hr : v = (r : ℝ)) (d₁ d₂ : �
   have h1 : v * (x + (r.den : ℝ)) = v * x + ((r.num : ℤ) : ℝ) := by rw [mul_add, hαd]
   have h2 : -(v * (x + (r.den : ℝ))) = -(v * x) + (((-r.num : ℤ)) : ℝ) := by
     rw [h1]; push_cast; ring
-  rw [h2, h1, ta2_e_add_int, ta2_e_add_int]
-
-theorem ta2_e_ne_zero (x : ℝ) : e x ≠ 0 := by
-  intro h
-  have := norm_e x
-  rw [h] at this
-  simp at this
+  rw [h2, h1, dz_e_add_int, dz_e_add_int]
 
 theorem ta2_P_null (α : ℝ) (hα : 0 < α) (F : Finset ℤ) (c : ℤ → ℂ) (β : ℝ)
     (hc : ∃ k ∈ F, c k ≠ 0) :
@@ -446,7 +412,7 @@ theorem ta2_P_null (α : ℝ) (hα : 0 < α) (F : Finset ℤ) (c : ℤ → ℂ) 
   have := (ta2_trig_nonzero α hα F c hc).2
   convert this using 2
   ext t
-  simp [ta2_e_ne_zero]
+  simp [e_ne_zero]
 
 theorem ta2_normP (α : ℝ) (F : Finset ℤ) (c : ℤ → ℂ) (β t : ℝ) :
     ‖e (-(β * α * t)) * ∑ k ∈ F, c k * e ((k : ℝ) * α * t)‖ =

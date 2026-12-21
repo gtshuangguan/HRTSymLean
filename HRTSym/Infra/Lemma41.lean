@@ -4,6 +4,7 @@ public import Mathlib
 public import HRTSym.Frozen.Defs.E
 public import HRTSym.Frozen.Defs.DistInt
 public import HRTSym.Infra.EBasic
+public import HRTSym.Infra.TfShiftBasic
 public import HRTSym.Infra.DZAll
 public import HRTSym.Infra.ContFrac
 public import HRTSym.Infra.RiemannSum
@@ -26,20 +27,16 @@ open MeasureTheory Set
 
 namespace HRTSym
 
-lemma l41_e_add (x y : ℝ) : e (x + y) = e x * e y := by
-  unfold e
-  rw [← Complex.exp_add]; congr 1; push_cast; ring
-
 lemma l41_fwd (a s t x : ℝ) :
     ‖e (a * (t + x)) - e s‖ = ‖e (Int.fract (s - a * t)) - e (a * x)‖ := by
   have h1 : e (a * (t + x)) - e s = e (a * t) * (e (a * x) - e (s - a * t)) := by
-    rw [mul_sub, ← l41_e_add, ← l41_e_add]; congr 2 <;> ring
+    rw [mul_sub, ← w1_e_add, ← w1_e_add]; congr 2 <;> ring
   rw [h1, norm_mul, norm_e, one_mul, norm_sub_rev, par_e_fract]
 
 lemma l41_bwd (a s t x : ℝ) :
     ‖e (a * (t + -x)) - e s‖ = ‖e (Int.fract (a * t - s)) - e (a * x)‖ := by
   have h1 : e (a * (t + -x)) - e s = e (s - a * x) * (e (a * t - s) - e (a * x)) := by
-    rw [mul_sub, ← l41_e_add, ← l41_e_add]; congr 2 <;> ring
+    rw [mul_sub, ← w1_e_add, ← w1_e_add]; congr 2 <;> ring
   rw [h1, norm_mul, norm_e, one_mul, par_e_fract]
 
 

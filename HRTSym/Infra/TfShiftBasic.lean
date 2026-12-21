@@ -24,6 +24,19 @@ theorem w1_e_add (x y : ℝ) : e (x + y) = e x * e y := by
         ring,
     Complex.exp_add]
 
+theorem e_ne_zero (x : ℝ) : e x ≠ 0 := by
+  unfold e
+  exact Complex.exp_ne_zero _
+
+theorem star_e (x : ℝ) : star (e x) = e (-x) := by
+  unfold e
+  change (starRingEnd ℂ) (Complex.exp (2 * Real.pi * Complex.I * (x : ℂ))) = _
+  rw [← Complex.exp_conj]
+  congr 1
+  simp only [map_mul, map_ofNat, Complex.conj_ofReal, Complex.conj_I]
+  push_cast
+  ring
+
 theorem translation_apply_ae (a : ℝ) (f : L2R) :
     (translation a f : ℝ → ℂ) =ᵐ[volume] fun t => f (t - a) :=
   Lp.coeFn_compMeasurePreserving f (measurePreserving_sub_right volume a)
