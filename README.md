@@ -21,7 +21,7 @@ four-point configurations with real-valued windows, and describes the set of dep
 extensions of a three-point system,
 
 $$\mathcal E(g,\Lambda_3) = \lbrace \lambda \in \mathbb R^2 : \pi(\lambda) g \in
-\operatorname{span} \mathcal G(g,\Lambda_3) \rbrace .$$
+\text{span} \mathcal G(g,\Lambda_3) \rbrace .$$
 
 The formalization is written in Lean 4 on top of Mathlib. It contains no `sorry` and uses no
 axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`), for the whole
