@@ -216,9 +216,9 @@ KIND: proof-region
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#rem:parity@L509-L512
 DISPOSITION: NODE prop2.1#reduce-mod-one
 REASON: Implicit reduction of irrational alpha>0 to theta={alpha} in (0,1) (same convergent denominators; products and separation set unchanged); stated only implicitly at L510; proposed by slice-review-A.
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-A
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: rem:parity
 KIND: claim
@@ -477,9 +477,9 @@ KIND: proof-region
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1417
 DISPOSITION: NODE sec4#case1#lattice
 REASON: Lambda^_n inclusion in Z x (a/q)Z printed directly in case (1). Proposed by slice-review-B.
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: B-subsec31
 KIND: claim
@@ -630,36 +630,36 @@ KIND: proof-region
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1150-L1161
 DISPOSITION: NODE sec4#shear
 REASON: Translation invariance and metaplectic equivalence G(g,Lambda) <=> G(U_A g,Lambda~) with citation Groc2001 Section 9.4 (L1157); invoked at L1580-L1581. Proposed by slice-review-B.
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: B-corB-discussion-tail
 KIND: proof-region
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1162-L1167
 DISPOSITION: EXCLUDED
 REASON: U_A g need not be real-valued; scope remark on what Corollary B does not settle.
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: B-sec3-heading
 KIND: heading
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec3@L842-L846
 DISPOSITION: EXCLUDED
 REASON: Section heading, label and one-sentence framing ("we focus on the proof ... (3,2) configurations"); no mathematical content beyond thm:32 (L847-L849). Proposed by slice-review-B (replaces deleted A.sec2.heading3).
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: B-vanish-intro
 KIND: proof-region
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:degen@L1365-L1366
 DISPOSITION: EXCLUDED
 REASON: Heading plus remark that Sec6 allows zero coefficients (duplicates rem:notuniform and the Sec6 hypothesis P_n not identically 0). Proposed by slice-review-B.
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: B-corB-discussion-restriction
 KIND: proof-region
@@ -674,7 +674,7 @@ ITEM: B-cite-okoudjou-cor4
 KIND: citation
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1168-L1171
 DISPOSITION: NODE review:real#coefficient-normalization
-REASON: ext:okoudjou2019.cor4 edge
+REASON: ext:okoudjou2019.cor4 edge removed by global-review-1 (G-4); the citation is only the name of the argument proved at L1194-L1200; coefficient normalization now depends on sec5#three-points-independent
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
@@ -1206,9 +1206,9 @@ KIND: proposition
 SOURCE: source/arxiv-2607.26878v2-Revision.tex#Ebasic-iii@L1627-L1631
 DISPOSITION: EXCLUDED
 REASON: translation covariance E(g,Lambda_3+nu)=E(g,Lambda_3)+nu and span identity span G(g,Lambda_3+nu)=pi(nu)V (L1627-L1631, tail L1644-L1648) are not consumed by any in-scope proof (Theorems A, 3.1, B, C, counterexample corollary); the cocycle sentence L1642-L1643 is modeled separately as prop:Ebasic.iii#cocycle. Proposed by slice-review-C.
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: slice-review-C
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: C.Ebasic-proof-i
 KIND: proof-region
@@ -1889,7 +1889,7 @@ ITEM: cite:okoudjou2019.thm6
 KIND: citation
 SOURCE: external:okoudjou2019extension#Theorem-6
 DISPOSITION: NODE ext:okoudjou2019.thm6
-REASON: cited at L855-L858 for the (3,2) regimes not treated in Section 3
+REASON: cited at L855-L858 and L267-L269 for the (3,2) regimes not treated in Section 3 (P L855-L859; statement unpinned, node DISPUTED; item left unreviewed pending the route ruling)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator-session-01R5qLAr
 REVIEWER: -
@@ -1897,35 +1897,53 @@ REVIEWER: -
 ITEM: cite:okoudjou2019.cor4
 KIND: citation
 SOURCE: external:okoudjou2019extension#Corollary-4
-DISPOSITION: NODE ext:okoudjou2019.cor4
-REASON: restriction principle cited at L1135
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: EXCLUDED
+REASON: not consumed: P proves Corollary B in full at L1194-L1200 (the printed "restriction principle" at L287 and L1171-L1172 only names the argument from three-point independence; node ext:okoudjou2019.cor4 deleted)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: cite:demeter2010
 KIND: citation
 SOURCE: external:demeter2010linear#conjugate-trick
 DISPOSITION: EXCLUDED
 REASON: attribution of the name "conjugate trick" (demeter2010linear, P L987-L990); the identity is proved at L1043-L1052, so ext:demeter2010 was deleted
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: cite:groc2001.metaplectic
 KIND: citation
 SOURCE: external:Groc2001#Section-9.4
 DISPOSITION: NODE ext:groc2001.metaplectic
-REASON: metaplectic covariance cited at L1128 and used for the shear at L1580-L1586
-COVERAGE_STATUS: PROPOSED
+REASON: metaplectic covariance cited at L1157 (discussion region L1150-L1161) and used for the shear at L1573-L1586 (P L1580-L1581)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: global-review-1
 
 ITEM: cite:mean-ergodic
 KIND: citation
 SOURCE: external:standard#mean-ergodic-theorem
 DISPOSITION: NODE ext:mean-ergodic
 REASON: mean ergodic theorem for rotation by 1/v used at L996-L1003 (not in the bibliography)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: global-review-1
+
+ITEM: G-route-thm32-sec3
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec3-proof@L851-L1133
+DISPOSITION: NODE thm:32#route-sec3
+REASON: route 1 for Theorem 3.1 (Section 3 case analysis plus the a-rational regime attributed to the cited paper); added by global-review-1 (G-2) per orchestrator ruling.
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: orchestrator-session-01R5qLAr
+REVIEWER: global-review-1
+
+ITEM: G-route-thm32-thmA
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#intro-thmA-remark@L265-L268
+DISPOSITION: NODE thm:32#route-thmA
+REASON: printed remark that Theorem A at n=1 completes the symmetric (3,2) case; route 2 for Theorem 3.1, added by global-review-1 (G-2) per orchestrator ruling.
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: orchestrator-session-01R5qLAr
+REVIEWER: global-review-1

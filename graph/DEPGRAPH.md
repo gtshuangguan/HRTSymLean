@@ -5,12 +5,12 @@ ROOTS: review:two-lines, thm:32, review:real, sec1#counterexample-configs, revie
 CORPUS: source/arxiv-2607.26878v2-Revision.tex sha256:01e7bf1b29b874faa6f18bd5738869cc639aa45aee24fb2eccb2d399899664f2; source/demeter-zaharescu-2012-jmaa.extracted.txt sha256:8c8ab6e56f6119ace34da38cf366ca4d58165a1213878921d0503cba593075ec (text of source/demeter-zaharescu-2012-jmaa.pdf sha256:b9d2e295742ad3d86c1728b1c08d05be8740ec9dd4a703bfec6a496174dedb1b)
 CONVENTIONS: pi(a,b) = M_b T_a with (a,b) = (time, frequency) (D-1); native L2(R), points in R x R (D-1); linear independence over the Finset subtype; Theorem C split into five independent anchors (S-2); C.3 relative to Besicovitch and Marstrand (S-3, D-3 sup metric); DZ Prop 2.1 formalized for odd k, 0<alpha<1 (S-4); condition (3) with j from 1, Lemma 4.1 over all E, D (D-4); alpha, beta nonzero in the counterexample corollary (D-2); Theorem 3.1 read with Lambda_0 (W-1)
 STANDING_ASSUMPTIONS: -
-EXTERNAL_POLICY: cited results are EXTERNAL leaf nodes; each must be proved in Lean or bypassed by an author-approved route before a dependent node is credited, except ext:besicovitch1952 and ext:marstrand1954, which enter review:extensions.dimH as frozen hypotheses (S-3); textbook facts used in one line (Tonelli, Egorov, IVT, compact-to-Hausdorff bijection, factorization over C, isolated zeros of analytic functions) are not nodes and are named in the consuming step's NOTE; asserted but unproved bridges are steps marked SOURCE_GAP
+EXTERNAL_POLICY: cited results are EXTERNAL leaf nodes; each must be proved in Lean or bypassed by an author-approved route before a dependent node is credited, except ext:besicovitch1952 and ext:marstrand1954, which enter review:extensions.dimH as frozen hypotheses (S-3); textbook facts used in one line (Tonelli, Egorov, IVT, compact-to-Hausdorff bijection, factorization over C, isolated zeros of analytic functions) are not nodes and are named in the consuming step's NOTE; asserted but unproved bridges are steps marked SOURCE_GAP; externals with no hypothesis slot in a frozen statement (ext:linnell1999, ext:heil1996, ext:demeter2012, ext:okoudjou2019.cor2, ext:okoudjou2019.thm6) must be proved in Lean or bypassed by an author-approved route (project routes R-1..R-7, pending SG ruling) before any dependent anchor is credited
 FROZEN_ANCHORS: thm:32, review:real, Sec6, review:two-lines, sec1#tfshift, def:E, review:extensions.compact, review:extensions.null, review:extensions.dimH, review:extensions.totally-disconnected, review:extensions.ae-independent, sec1#counterexample-configs, dz:prop2.1
 FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:c12638b33dc710ac81abea141f272a6cca6945d540875a68bea6c052753c7ee2
 WRITER: orchestrator-session-01R5qLAr
-GLOBAL_REVIEWER: -
-GLOBAL_REVIEW_REF: -
+GLOBAL_REVIEWER: global-review-1
+GLOBAL_REVIEW_REF: docs/audits/2026-12-21-graph/global-review-1.md
 
 The dependency direction is `NODE -> prerequisite`. `DEPS` is conjunctive.
 `ROUTES` lists alternative `KIND: route` nodes; one route is sufficient.
@@ -144,17 +144,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#relation
+DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#sec2-omega@L409-L430 | N_0 is the exceptional set of the relation and P,Q nonvanishing is taken from the relation with nonzero coefficients
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
 REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Standard facts named, not nodes: zeros of a nonzero exponential polynomial are a null set (analytic zeros); countable union of null sets is null. Positivity of |A| uses g!=0 in L2 and Z-invariance (unstated one-line pigeonhole over integer translates). G1 (slice-review-B): contract read for any nonzero exponential polynomials P_*,Q with g P_*=g(.-1)Q a.e. (P_*=P for n=1; P_n in Section 4, L1401-L1405).
+NOTE: Standard facts named, not nodes: zeros of a nonzero exponential polynomial are a null set (analytic zeros); countable union of null sets is null. Positivity of |A| uses g!=0 in L2 and Z-invariance (unstated one-line pigeonhole over integer translates). G1 (slice-review-B): contract read for any nonzero exponential polynomials P_*,Q with g P_*=g(.-1)Q a.e. (P_*=P for n=1; P_n in Section 4, L1401-L1405). global-review-1 G-1: contract generic in (P_*,Q); sec2#relation edge dropped. n=1 consumers (subsec3.2, subsec3.3) already list sec2#relation; Section 4 supplies via sec4#good-set -> lem:vanish, eq:ch6_relation.
 
 NODE: sec2#decay-pointwise
 KIND: step
@@ -286,9 +285,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-A
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -531,18 +530,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec3#circle-measure-Ca, Sec3#factorization
+DEPS: Sec3#circle-measure-Ca
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#circle-measure-Ca | source/arxiv-2607.26878v2-Revision.tex#Sec3@L649-L665 | transfers the measure bound for B-tilde through t->{+-(s_j-at)} with factor C_a each (two sets give 2 C_a)
-EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L602-L610 | rho_j=e^{2 pi i s_j} is a root from the factorization
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
 REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Union bound plus |{u in [0,1]:<u-x><r}|=2r (r<1/2) (named). The two level-sets for each m (u-ma and u-m/N) give 4 delta/N per m.
+NOTE: Union bound plus |{u in [0,1]:<u-x><r}|=2r (r<1/2) (named). The two level-sets for each m (u-ma and u-m/N) give 4 delta/N per m. global-review-1 G-1: contract is for an arbitrary root rho_j=e^{2 pi i s_j}; the root supplier is Sec3#combine-delta (n=1) or Sec6#factor (general n); Sec3#factorization edge dropped.
 
 NODE: Sec3#circle-reduce
 KIND: step
@@ -559,18 +557,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec3#circle-bad-sets, Sec3#factorization
+DEPS: Sec3#circle-bad-sets
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#circle-bad-sets | source/arxiv-2607.26878v2-Revision.tex#Sec3@L666-L668 | t outside B_{delta,j,N} means exactly that u and v are outside B-tilde, i.e. satisfy the separation condition
-EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L602-L610 | rewrites each factor with the root rho_j of modulus one
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
 REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Source writes the first identity in form |e^{2 pi i a k}-e^{2 pi i {s_j-at}}| (L606-L610) and the second via v (L670-L675); uses |e^{-2 pi i (s_j-at)}|=1 and the symmetry t->-t, n->-n. The backward case uses u replaced by v with n<-->-n.
+NOTE: Source writes the first identity in form |e^{2 pi i a k}-e^{2 pi i {s_j-at}}| (L606-L610) and the second via v (L670-L675); uses |e^{-2 pi i (s_j-at)}|=1 and the symmetry t->-t, n->-n. The backward case uses u replaced by v with n<-->-n. global-review-1 G-1: Sec3#factorization edge dropped (root supplied by consumer).
 
 NODE: eq:circle-bounds
 KIND: display
@@ -616,18 +613,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#cf-setup, Sec3#factorization
+DEPS: sec2#cf-setup
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec3@L698-L706 | approximation bound ∣a-p_k/N_k∣<=1/(N_kN_{k+1}) and N_k<=N_{k+1} give 1/N^2; coprimality of convergent numerators and denominators
-EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L687-L692 | rho_j is a root from the factorization
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
 REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: gcd(p_k,N_k)=1 follows from the determinant identity (cf-setup) — asserted. Differentiability of phi_j: |e^{2 pi i x}-rho_j| >= ||rho_j|-1| > 0.
+NOTE: gcd(p_k,N_k)=1 follows from the determinant identity (cf-setup) — asserted. Differentiability of phi_j: |e^{2 pi i x}-rho_j| >= ||rho_j|-1| > 0. global-review-1 G-1: Sec3#factorization edge dropped (root supplied by consumer).
 
 NODE: eq:riemsum
 KIND: display
@@ -842,10 +838,9 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec3, eq:L2decay
+DEPS: eq:L2decay
 ROUTES: -
 ROUTE_FOR: -
-EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#sequence@L836-L838 | N-independence of C_1,C_2 lets the argument be run along any subsequence
 EDGE: eq:L2decay | source/arxiv-2607.26878v2-Revision.tex#sequence@L836-L838 | a limit along all integers is a limit along every subsequence of N(a)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
@@ -853,7 +848,7 @@ REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Used in slice B Sections 3.1-3.3 to pass to a subsequence N_l (L902).
+NOTE: Used in slice B Sections 3.1-3.3 to pass to a subsequence N_l (L902). global-review-1 G-1: Sec3 edge dropped; N-independence of C1,C2 supplied by Sec3 via subsec3.2#lower-bound/subsec3.3#lem-ratio (n=1) and by Sec6 via sec4#case* (general n).
 
 NODE: thm:32
 KIND: theorem
@@ -870,22 +865,18 @@ FROZEN_FILE: HRTSym/Frozen/Thm31.lean
 FROZEN_DECL: HRTSym.thm31
 FROZEN_ANCHOR_ID: Thm31_v1
 FROZEN_ABI_SHA256: ec1a2be106f1eeef6c371be403a03b2623dcd8a2e55e226e8be65b6fd28d544f
-DEPS: sec2#normalization, thm:32#case-split, subsec3.1, subsec3.2, subsec3.3, thm:32#case-a-rational
-ROUTES: -
+DEPS: -
+ROUTES: thm:32#route-sec3, thm:32#route-thmA
 ROUTE_FOR: -
-EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L851-L860 | theorem is proved for the normalized (a,b>0, dilated) configuration; regimes are stated in normalized a,b,v=ab
-EDGE: thm:32#case-split | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860 | the three regimes plus the residual cases exhaust all a,b>0
-EDGE: subsec3.1 | source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L868-L886 | regime (1): b rational
-EDGE: subsec3.2 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L889-L975 | regime (2): a,b irrational, v rational
-EDGE: subsec3.3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L979-L1133 | regime (3): a,b,v irrational
-EDGE: thm:32#case-a-rational | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860 | residual regime a rational (any b) is the part attributed to the cited paper; modeled as its own step
+EDGE: thm:32#route-sec3 | source/arxiv-2607.26878v2-Revision.tex#sec3-proof@L851-L1133 | route 1: Section 3 proof (regimes b rational, v rational, a,b,v irrational) plus the a-rational regime attributed to the cited paper
+EDGE: thm:32#route-thmA | source/arxiv-2607.26878v2-Revision.tex#intro-thmA-remark@L265-L268 | route 2: Theorem A at n=1 completes the symmetric (3,2) case (printed remark)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Statement prints Lambda where Lambda_0 is meant (Lambda is the normalized configuration of Section 2). FROZEN anchor ThmA 31 identity only. SOURCE_GAP: which cases OP19 settles is not printed (L858-L860); the a-rational regime is read by complement and modeled by thm:32#case-a-rational (project route R-1).
+NOTE: Statement prints Lambda where Lambda_0 is meant (Lambda is the normalized configuration of Section 2). FROZEN anchor ThmA 31 identity only. SOURCE_GAP: which cases OP19 settles is not printed (L858-L860); the a-rational regime is read by complement and modeled by thm:32#case-a-rational (project route R-1). global-review-1 G-2 (orchestrator ruling): two source-supported routes. route-sec3 covers a rational only via ext:okoudjou2019.thm6 (DISPUTED) and pulls sec2#relation-coeffs-nonzero -> ext:demeter2012; route-thmA is the same statement as review:two-lines at n=1 (F={-1,0,1}, b1=b, b2=-b) and needs neither. P prints at L265-L268 that Theorem A at n=1 gives the symmetric (3,2) case.
 
 NODE: thm:32#case-split
 KIND: step
@@ -933,13 +924,13 @@ DEPS: ext:okoudjou2019.thm6
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:okoudjou2019.thm6 | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L858-L860 | cases of the (3,2) configuration settled in the cited paper are used for the residual a-rational regime
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: P attributes the a-rational regime to ext:okoudjou2019.thm6 only by complement (L267-L269, L855-L858); see project route R-1
+NOTE: SOURCE_GAP: P attributes the a-rational regime to ext:okoudjou2019.thm6 only by complement (L267-L269, L855-L858); see project route R-1 global-review-1: confined to thm:32#route-sec3; route-thmA covers the a-rational case with no OP19 input.
 
 NODE: eq:ch4_ab_modulus
 KIND: display
@@ -948,7 +939,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:ch4_ab_modulus@L861-
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:ch4_ab_modulus@L861-L865
 CONTRACT_ID: B.eq.ch4modulus
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: recurrence eq:ch3_relation holds at every point of S+Z; S from Section 2
+SOURCE_HYPOTHESES: a.e. recurrence g P_* = g(.-1) Q holds at every point of S+Z, P_*,Q as supplied by the consumer; S from Section 2
 SOURCE_QUANTIFIERS: t in S+Z
 SOURCE_CONCLUSION: ∣P(t)g(t)∣=∣Q(t)g(t-1)∣
 CONSTANT_SCOPE: none
@@ -956,10 +947,9 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#relation, sec2#good-set
+DEPS: sec2#good-set
 ROUTES: -
 ROUTE_FOR: -
-EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#eq:ch4_ab_modulus@L861-L865 | taking moduli of the recurrence
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#eq:ch4_ab_modulus@L861-L865 | recurrence holds on S+Z (S+Z subset Omega)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
@@ -967,7 +957,7 @@ REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: global-review-1 G-1: sec2#relation edge dropped; P_*,Q supplied by the consumer.
 
 NODE: subsec3.1#lattice
 KIND: step
@@ -1039,10 +1029,9 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#relation, sec2#good-set
+DEPS: sec2#good-set
 ROUTES: -
 ROUTE_FOR: -
-EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#eq:q-periodic@L892-L898 | Q is the two-term factor of the recurrence
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#eq:q-periodic@L892-L898 | S+Z contains no zero of Q
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
@@ -1050,7 +1039,7 @@ REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: T(t) is introduced but not used later in the proof.
+NOTE: T(t) is introduced but not used later in the proof. global-review-1 G-1: sec2#relation edge dropped; only the two-term form of Q and positivity on S+Z are used.
 
 NODE: subsec3.2#select
 KIND: step
@@ -1059,7 +1048,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L915
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L915
 CONTRACT_ID: B.subsec32.select
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: a irrational; v=p/q, p,q coprime (q defines the residue classes, L891, L910-L915); epsilon<|S|/2; a family P_*(N_l) of measurable subsets of [0,1] with measure >=1-epsilon, N={N_l} (the sets P(N_l) of Sec3 for n=1; P_n(N_l) of Sec6 in Section 4)
+SOURCE_HYPOTHESES: q in N; N' infinite subset of N; measurable sets P(N) in [0,1] with |P(N)|>=1-epsilon for N in N'; |S|>0, epsilon<|S|/2 (q defines the residue classes; abstract form consumed by sec4#case2#select and sec4#case4#select with q from a=p/q, N'=N(2v))
 SOURCE_QUANTIFIERS: fixed epsilon; N enumerated N_l
 SOURCE_CONCLUSION: exists t0 in S, infinite L subset N, r in {0..q-1} with t0 in S cap P(N_l), N_l=k_l q+r, k_l->infinity along L
 CONSTANT_SCOPE: none
@@ -1067,10 +1056,9 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec3, sec2#good-set, rem:sequence
+DEPS: sec2#good-set, rem:sequence
 ROUTES: -
 ROUTE_FOR: -
-EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L906 | sets P(N_l) of measure >=1-epsilon give ∣S cap P(N_l)∣>=∣S∣-epsilon>0
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L906 | S has positive measure
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L911-L915 | working along a subsequence of N is harmless
 TOPOLOGY_STATUS: REVIEWED
@@ -1079,7 +1067,7 @@ REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Reverse Fatou (∣limsup A_l∣>=limsup∣A_l∣ on finite measure) and pigeonhole on residues named here; textbook facts. G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case2#select, sec4#case4#select say "using the point-and-residue subsequence selection from Section 3.2" L1426-L1432, L1494).
+NOTE: Reverse Fatou (∣limsup A_l∣>=limsup∣A_l∣ on finite measure) and pigeonhole on residues named here; textbook facts. G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case2#select, sec4#case4#select say "using the point-and-residue subsequence selection from Section 3.2" L1426-L1432, L1494). global-review-1 G-1: Sec3 edge dropped; hypotheses made abstract. The n=1 supplier of C2 and P(N_l) is the claim subsec3.2 (edge added there).
 
 NODE: subsec3.2#orbit
 KIND: step
@@ -1181,7 +1169,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#relation, sec2#good-set, subsec3.2#select, subsec3.2#lower-bound, rem:sequence
+DEPS: sec2#relation, sec2#good-set, subsec3.2#select, subsec3.2#lower-bound, rem:sequence, Sec3
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L889-L892 | hypothetical dependence relation
@@ -1189,6 +1177,7 @@ EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L969-L97
 EDGE: subsec3.2#select | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L915 | choice of t0, L, r
 EDGE: subsec3.2#lower-bound | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L956-L968 | fixed positive lower bound
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L969-L972 | contradiction along subsequence L suffices
+EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L956-L958 | n=1 supplier of C2 and of the family P(N_l) for subsec3.2#select
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
@@ -1212,17 +1201,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#relation
+DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L981-L987 | coefficients d1,d2 are nonzero (Section 2)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Algebraic but its exact form feeds the conjugate identity.
+NOTE: Algebraic but its exact form feeds the conjugate identity. global-review-1 G-1: sec2#relation edge dropped; d1,d2 != 0 supplied by sec2#relation at the n=1 claim subsec3.3 and by lem:vanish at sec4#case3#points.
 
 NODE: subsec3.3#choose-n
 KIND: application
@@ -1268,18 +1256,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: subsec3.3#choose-n, Sec3
+DEPS: subsec3.3#choose-n
 ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.3#choose-n | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1012-L1031 | F, A and n'>theta'+v (gives m>=0)
-EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1012-L1017 | P(N) measure >=1-epsilon, so ∣G_N∣>=1-2 epsilon by measure preservation
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Reverse Fatou, floor identity m>=0 are routine; same pattern as subsec3.2#select. G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#points L1452-L1458 "using P_n(N) in place of P(N) and Lemma Sec6 in place of Lemma Sec3").
+NOTE: Reverse Fatou, floor identity m>=0 are routine; same pattern as subsec3.2#select. G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#points L1452-L1458 "using P_n(N) in place of P(N) and Lemma Sec6 in place of Lemma Sec3"). global-review-1 G-1: Sec3 edge dropped; P(N) family supplied by the consumer.
 
 NODE: subsec3.3#lem-ratio
 KIND: step
@@ -1381,11 +1368,10 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: subsec3.3#orbit-identities, subsec3.3#lem-ratio, sec2#good-set, subsec3.3#select-points
+DEPS: subsec3.3#orbit-identities, sec2#good-set, subsec3.3#select-points
 ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.3#orbit-identities | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1097-L1117 | starting identity thm2final
-EDGE: subsec3.3#lem-ratio | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1109-L1116 | ratio >= C2 after separating ∣P(t0)∣
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1126-L1127 | nonvanishing of g,P,Q on S+Z gives c_*>0
 EDGE: subsec3.3#select-points | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1097-L1100 | m and N>m are fixed by the selection of t0,t1; used directly in the estimate
 TOPOLOGY_STATUS: REVIEWED
@@ -1394,7 +1380,7 @@ REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Omitted m boundary factors bounded by ∣∣P∣∣_inf^m (m=0 empty product). G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#boundary-estimate L1465-L1469 "the corrected boundary-factor estimate").
+NOTE: Omitted m boundary factors bounded by ∣∣P∣∣_inf^m (m=0 empty product). G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#boundary-estimate L1465-L1469 "the corrected boundary-factor estimate"). global-review-1 G-1: subsec3.3#lem-ratio edge dropped; the premise eq:lem-ratio with C2 is supplied by the consumer (subsec3.3 at n=1).
 
 NODE: subsec3.3
 KIND: claim
@@ -1411,13 +1397,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#relation, subsec3.3#boundary-estimate, sec2#good-set, rem:sequence
+DEPS: sec2#relation, subsec3.3#boundary-estimate, sec2#good-set, rem:sequence, subsec3.3#lem-ratio
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L979-L981 | hypothetical dependence relation
 EDGE: subsec3.3#boundary-estimate | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1117-L1125 | fixed positive lower bound
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1127-L1131 | decay at t0,t1 in S with m fixed
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1127-L1131 | contradiction along N_{t0} suffices
+EDGE: subsec3.3#lem-ratio | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1109-L1116 | n=1 supplier of the ratio premise of boundary-estimate
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
@@ -1441,19 +1428,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: ext:okoudjou2019.cor4, ext:heil1996, ext:linnell1999
+DEPS: sec5#three-points-independent
 ROUTES: -
 ROUTE_FOR: -
-EDGE: ext:okoudjou2019.cor4 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1168-L1171 | restriction principle for extension of three-point systems
-EDGE: ext:heil1996 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1174 | Heil-Ramanathan-Topiwala: collinear triples and systems with at most three shifts; every 3-subset gives independence
-EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1174 | Linnell covers noncollinear triples (lie in a full-rank lattice)
+EDGE: sec5#three-points-independent | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1176 | each 3-subset of the four distinct points is independent, so the coefficient of T_s g and the other coefficients are nonzero
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
 REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: role of OP19 Cor.4 not derivable from the printed text (L1171-L1172 only names the restriction principle); the dependence-normalization (all three coefficients nonzero) follows from 3-point independence alone. Cor.4 edge retained to match the printed citation.
+NOTE: SOURCE_GAP: role of OP19 Cor.4 not derivable from the printed text (L1171-L1172 only names the restriction principle); the dependence-normalization (all three coefficients nonzero) follows from 3-point independence alone. Cor.4 edge retained to match the printed citation. global-review-1 G-4: Cor 4 edge removed; P proves Corollary B in full at L1194-L1200 from three-point independence (sec5#three-points-independent, which carries ext:heil1996 and ext:linnell1999).
 
 NODE: review:real#conjugate-eliminate
 KIND: step
@@ -1571,10 +1556,10 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:ch6_relation@L1240-L
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:ch6_relation@L1240-L1250
 CONTRACT_ID: B.eq.ch6relation
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: G(g,Lambda^_n) has a nontrivial dependence; coefficients c_{-n..n},d1,d2 not all zero
+SOURCE_HYPOTHESES: 0 != g in L2(R) (the dilated window, renamed g); a,b>0, v=ab; G(g,Lambda^_n) has a nontrivial dependence; coefficients c_{-n..n},d1,d2 not all zero
 SOURCE_QUANTIFIERS: a.e. t in R
 SOURCE_CONCLUSION: g(t)P_n(t)=g(t-1)Q(t), P_n=sum_{k=-n}^{n} c_k e^{2 pi i k a t}, Q=d1 e^{2 pi i v t}+d2 e^{-2 pi i v t}
-CONSTANT_SCOPE: none
+CONSTANT_SCOPE: c_k,d_1,d_2 independent of t
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -1583,13 +1568,13 @@ DEPS: sec4#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#normalization | source/arxiv-2607.26878v2-Revision.tex#eq:ch6_relation@L1240-L1250 | dilated configuration
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: the derivation of the relation from a nontrivial dependence of G(g,Lambda^_n) is not written (L1240-L1250 only says it takes this form); analogous to sec2#relation-derive, which is n=1-specific. Edge to sec2#relation dropped (G1). Coefficients are only "not all zero" here (nonvanishing handled by lem:vanish). Status left PROPOSED: final form (edge to the n=1 node sec2#relation dropped, derivation marked SOURCE_GAP) differs from the reviewer proposal (generalize sec2#relation-derive or add a P_n node); needs re-review.
+NOTE: SOURCE_GAP: the derivation of the relation from a nontrivial dependence of G(g,Lambda^_n) is not written (L1240-L1250 only says it takes this form); analogous to sec2#relation-derive, which is n=1-specific. Edge to sec2#relation dropped (G1). Coefficients are only "not all zero" here (nonvanishing handled by lem:vanish). Status left PROPOSED: final form (edge to the n=1 node sec2#relation dropped, derivation marked SOURCE_GAP) differs from the reviewer proposal (generalize sec2#relation-derive or add a P_n node); needs re-review. global-review-1: accepted with contract fixes; derivation stays SOURCE_GAP.
 
 NODE: Sec6#factor
 KIND: step
@@ -1949,9 +1934,9 @@ DEPS: sec4#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#normalization | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1417 | form of Lambda^_n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-B
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3796,18 +3781,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#ineq6, dz:prop2.1#root-product-size
+DEPS: dz:prop2.1#ineq6, dz:prop2.1#root-product-size, dz:prop2.1#coprime-perm
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#ineq6 | source/demeter-zaharescu-2012-jmaa.extracted.txt#est7@L259-L267 | same per-factor perturbation estimate as (7), now for N<200 factors
 EDGE: dz:prop2.1#root-product-size | source/demeter-zaharescu-2012-jmaa.extracted.txt#proof-prop2.1@L221-L230 | benchmark product
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#window@L245-L258 | the permutation n -> np mod N transfers hypothesis (4) to np/N
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-D
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): not in print; the anchor hypotheses (N_k>100 only) require it. N=200 and N>200 give exactly 200 distinct n_i, so only 101<=N<=199 is concerned. Proposed by slice-review-D.
+NOTE: SOURCE_GAP (substantive): not in print; the anchor hypotheses (N_k>100 only) require it. N=200 and N>200 give exactly 200 distinct n_i, so only 101<=N<=199 is concerned. Proposed by slice-review-D. global-review-1: dependencies corrected and node accepted.
 
 NODE: dz:prop2.1#est7
 KIND: step
@@ -3992,18 +3978,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#window, dz:prop2.1#A-small
+DEPS: dz:prop2.1#window, dz:prop2.1#A-small, dz:prop2.1#ai-bound
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | n not n_i means dist>100/N
 EDGE: dz:prop2.1#A-small | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | definition of A
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#ai-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | M_1=a_k <= D*M needed for the second clause (base case l0, M_0:=1)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-D
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): print never treats these cases; choose-l0, eq11, exp-sum-bounded, assembly should depend on it. Proposed by slice-review-D.
+NOTE: SOURCE_GAP (substantive): print never treats these cases; choose-l0, eq11, exp-sum-bounded, assembly should depend on it. Proposed by slice-review-D. global-review-1: dependencies corrected and node accepted.
 
 NODE: dz:prop2.1#log-elem
 KIND: step
@@ -4524,21 +4511,23 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: u real; l1<=l<=l0-1
 SOURCE_QUANTIFIERS: u, l
 SOURCE_CONCLUSION: C_l := {j : M_l^{3/2}<=abs(j)<=M_{l+1}^{3/2}, dist(u+c_l j/M_l,Z) >~ M^{1/2} M_l^{-1/2}} (the implicit constant K is unspecified in print)
-CONSTANT_SCOPE: K absolute, must be chosen >= 2*(constant of dz:prop2.1#shift-bound); one K shared by Cl-count and frac-stability
+CONSTANT_SCOPE: K absolute, fixed after the constant of dz:prop2.1#shift-bound (K >= 2x that constant) and before dz:prop2.1#Cl-count / frac-stability; one K shared by Cl-count and frac-stability
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: -
+DEPS: dz:prop2.1#cf-ratio, dz:prop2.1#shift-bound
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#cf-ratio | source/demeter-zaharescu-2012-jmaa.extracted.txt#Cl-def@L662-L670 | C_l is defined from the convergent data (M_l,c_l)
+EDGE: dz:prop2.1#shift-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#Cl-def@L662-L670 | K is fixed above 2x the shift-bound constant
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-D
-REVIEWER: -
+REVIEWER: global-review-1
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (minor): print says ">~" without constant; Cl-count counts the complement with "<~" and frac-stability needs ">=K eps" with K above the shift-bound constant, so the constant is a shared witness. Proposed by slice-review-D.
+NOTE: SOURCE_GAP (minor): print says ">~" without constant; Cl-count counts the complement with "<~" and frac-stability needs ">=K eps" with K above the shift-bound constant, so the constant is a shared witness. Proposed by slice-review-D. global-review-1: dependencies corrected and node accepted.
 
 NODE: dz:prop2.1#shift-bound
 KIND: step
@@ -5023,32 +5012,6 @@ LEAN_REF: -
 LEAN_NOTE: -
 NOTE: SOURCE_GAP (minor): the exact OP19 Corollary 2 statement and its hypotheses (e.g. normalization of g) are not printed; the statement above is the form consumed by prop:Ebasic.i.
 
-NODE: ext:okoudjou2019.cor4
-KIND: external
-TITLE: Corollary 4 (okoudjou2019extension)
-STATEMENT_SOURCE: external:okoudjou2019extension#Corollary-4
-PROOF_SOURCE: -
-CONTRACT_ID: ext:okoudjou2019.cor4
-CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: g in L2(R) (real-valued in the use of Corollary B); G(g,Lambda~) for the four-point set Lambda~={(0,0),(0,1),(s,0),(a,b)}
-SOURCE_QUANTIFIERS: not printed
-SOURCE_CONCLUSION: "restriction principle" of [OP19, Corollary 4]: only its name is printed (P L287, L1171-L1172); in P it is used to reduce a dependence of the four-point system to a dependence supported on the symmetric five-point set after eliminating the translated term (review:real)
-CONSTANT_SCOPE: none
-FROZEN_FILE: -
-FROZEN_DECL: -
-FROZEN_ANCHOR_ID: -
-FROZEN_ABI_SHA256: -
-DEPS: -
-ROUTES: -
-ROUTE_FOR: -
-TOPOLOGY_STATUS: DISPUTED
-EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: slice-review-B
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: SOURCE_GAP: the printed text does not pin the statement of OP19 Corollary 4, and the printed argument for review:real#coefficient-normalization follows from three-point independence alone (L1171-L1172). DISPUTED (slice-review-B): kept as the printed citation; consumption unverifiable; may be dropped if the author rules that review:real does not consume it.
-
 NODE: ext:groc2001.metaplectic
 KIND: external
 TITLE: Section 9.4 (Groc2001)
@@ -5100,6 +5063,65 @@ LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Not in the bibliography (standard von Neumann mean ergodic theorem). SOURCE_GAP (minor): ergodicity of the irrational rotation is a hidden premise; see subsec3.3#choose-n.
+NODE: thm:32#route-sec3
+KIND: route
+TITLE: Route 1 for Theorem 3.1: Section 3 case analysis
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#thm:32@L847-L849
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec3-proof@L851-L1133
+CONTRACT_ID: paper.thm31.route-sec3
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: g in L^2(R), g != 0; Lambda_0={(0,0),(0,1),(0,-1),(a,b),(a,-b)} with real a,b, ab != 0
+SOURCE_QUANTIFIERS: forall nonzero g in L^2(R); forall real a,b with ab != 0
+SOURCE_CONCLUSION: G(g,Lambda_0) is linearly independent (five distinct points)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: sec2#normalization, thm:32#case-split, subsec3.1, subsec3.2, subsec3.3, thm:32#case-a-rational
+ROUTES: -
+ROUTE_FOR: thm:32
+EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L851-L860 | theorem is proved for the normalized (a,b>0, dilated) configuration; regimes are stated in normalized a,b,v=ab
+EDGE: thm:32#case-split | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860 | the three regimes plus the residual cases exhaust all a,b>0
+EDGE: subsec3.1 | source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L868-L886 | regime (1): b rational
+EDGE: subsec3.2 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L889-L975 | regime (2): a,b irrational, v rational
+EDGE: subsec3.3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L979-L1133 | regime (3): a,b,v irrational
+EDGE: thm:32#case-a-rational | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860 | residual regime a rational (any b) is the part attributed to the cited paper; modeled as its own step
+TOPOLOGY_STATUS: REVIEWED
+EXTRACTOR: orchestrator-session-01R5qLAr
+REVIEWER: global-review-1
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Proposed by global-review-1 (G-2), adopted by orchestrator ruling. DEPS are exactly the former DEPS of thm:32. Needs ext:okoudjou2019.thm6 (DISPUTED, via thm:32#case-a-rational) and ext:demeter2012 (via sec2#relation-coeffs-nonzero). Route status pending author (SG) ruling per project routes.
+
+NODE: thm:32#route-thmA
+KIND: route
+TITLE: Route 2 for Theorem 3.1: specialization of Theorem A at n=1
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#thm:32@L847-L849
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#intro-thmA-remark@L265-L268
+CONTRACT_ID: paper.thm31.route-thmA
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: g in L^2(R), g != 0; Lambda_0={(0,0),(0,1),(0,-1),(a,b),(a,-b)} with real a,b, ab != 0
+SOURCE_QUANTIFIERS: forall nonzero g in L^2(R); forall real a,b with ab != 0
+SOURCE_CONCLUSION: G(g,Lambda_0) is linearly independent (five distinct points)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: review:two-lines
+ROUTES: -
+ROUTE_FOR: thm:32
+EDGE: review:two-lines | source/arxiv-2607.26878v2-Revision.tex#intro-thmA-remark@L265-L268 | "When n=1, the theorem completes the symmetric (3,2) case"
+TOPOLOGY_STATUS: REVIEWED
+EXTRACTOR: orchestrator-session-01R5qLAr
+REVIEWER: global-review-1
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Proposed by global-review-1 (G-2), adopted by orchestrator ruling. Instance F={-1,0,1}, b1=b, b2=-b; Lambda_0 has five distinct points since ab != 0. No cycle: review:two-lines does not depend on thm:32. Route status pending author (SG) ruling.
+
 
 ## Dashboard
 
@@ -5108,18 +5130,18 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **181**
+* Total nodes: **182**
 * Frozen anchors: **13**
-* Versioned statement contracts: **181**
-* Total edges: **377**
-* Root-closure nodes: **181**
+* Versioned statement contracts: **182**
+* Total edges: **373**
+* Root-closure nodes: **182**
 * Dependency leaves in root closure: **28**
 * Assumption boundary leaves: **0**
-* External boundary leaves: **11**
-* Alternative routes: **0**
-* Topology review queue: **9**
-* Explicit source gaps: **31**
-* Coverage items: **214**; excluded: **40**
+* External boundary leaves: **10**
+* Alternative routes: **2**
+* Topology review queue: **1**
+* Explicit source gaps: **30**
+* Coverage items: **216**; excluded: **41**
 
 ### Roots
 
@@ -5139,21 +5161,12 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Topology review queue
 
-* `dz:prop2.1#A-empty` [PROPOSED] — If N delta<=100 then A is empty and (11)/Taylor sums vanish
-* `dz:prop2.1#Cl-def` [PROPOSED] — Definition of C_l (with its constant K)
-* `dz:prop2.1#small-N` [PROPOSED] — Regime 100<N<200: all n are near indices; no 200 distinct n_i exist
-* `eq:ch6_relation` [PROPOSED] — Dependence relation g(t)P_n(t)=g(t-1)Q(t)
-* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
 * `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
-* `prop2.1#reduce-mod-one` [PROPOSED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
-* `sec4#case1#lattice` [PROPOSED] — Lambda^_n lies in the full-rank lattice Z x (a/q)Z when b=p/q
-* `thm:32#case-a-rational` [PROPOSED] — Residual regime R0 (a rational, any b>0, a>0) of Theorem 3.1
 
 ### Dependency leaves in root closure
 
 * `Sec3#circle-measure-Ca` [REVIEWED] — Preimage measure bound |{t in [0,1]: {sigma(s-at)} in A}| <= C_a|A|, C_a=ceil(a)/a
 * `Sec6#factor` [REVIEWED] — Degenerate d=0 case and factorization of P_n in omega=e^{2 pi i a t}
-* `dz:prop2.1#Cl-def` [PROPOSED] — Definition of C_l (with its constant K)
 * `dz:prop2.1#eq9` [REVIEWED] — (9): 1/2 <= abs(e(z)-1)/(2 pi abs(z)) < 2 for real abs(z)<1/10
 * `dz:prop2.1#log-elem` [REVIEWED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
 * `dz:prop2.1#residue-harmonic` [REVIEWED] — sup_P abs(sum_{M_l^{3/2}<abs(j)<=P, j=r mod M_l} 1/j) = O(M_l^{-3/2})
@@ -5168,9 +5181,8 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:mean-ergodic` [REVIEWED] — von Neumann mean ergodic theorem (-)
 * `ext:niven1966` [REVIEWED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
 * `ext:okoudjou2019.cor2` [REVIEWED] — Corollary 2 (okoudjou2019extension)
-* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
 * `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
-* `prop2.1#reduce-mod-one` [PROPOSED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
+* `prop2.1#reduce-mod-one` [REVIEWED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
 * `rem:parity#conjugation` [REVIEWED] — Conjugation identity: product for (alpha,x) equals product for (beta,y), y={-x}
 * `rem:parity#grid` [REVIEWED] — Separation hypothesis is preserved under x->y={-x}, alpha->beta
 * `review:extensions.ae-independent#repeated-null` [REVIEWED] — Triples in R^6 with repeated entries form a Lebesgue-null set
@@ -5178,7 +5190,9 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `sec1#counterexample-configs#image` [REVIEWED] — D(Lambda_{alpha,beta}-(alpha,beta/2))={(0,0),(0,1),(1/2,0),(-alpha/2,-beta)} and Corollary B hypotheses (s=1/2, a=-alpha/2, b=-beta, abs≠0, four distinct points)
 * `sec1#tfshift` [REVIEWED] — Time shift, modulation and time-frequency shift pi(a,b)=M_b T_a
 * `sec2#normalization` [REVIEWED] — Dilation to the normalized configuration Lambda (a,b>0, v=ab)
+* `sec2#omega` [REVIEWED] — Invariant full-measure set Omega and positive-measure set A
 * `sec4#case-split` [REVIEWED] — Four cases exhaust a,b>0
+* `subsec3.3#Q-polar` [REVIEWED] — Polar form of Q with real r1,r2>0
 
 ### Assumption boundary leaves
 
@@ -5195,7 +5209,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:mean-ergodic` [REVIEWED] — von Neumann mean ergodic theorem (-)
 * `ext:niven1966` [REVIEWED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
 * `ext:okoudjou2019.cor2` [REVIEWED] — Corollary 2 (okoudjou2019extension)
-* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
 * `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
 
 ### Uncovered graph nodes
@@ -5219,12 +5232,11 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `dz:prop2.1#far-part` [REVIEWED] — Far part of the sum in (11) is <~_delta 1
 * `dz:prop2.1#log-elem` [REVIEWED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
 * `dz:prop2.1#root-product-size` [REVIEWED] — abs(e(Nx)-1) ~_delta 1
-* `eq:ch6_relation` [PROPOSED] — Dependence relation g(t)P_n(t)=g(t-1)Q(t)
+* `eq:ch6_relation` [REVIEWED] — Dependence relation g(t)P_n(t)=g(t-1)Q(t)
 * `ext:heil1996` [REVIEWED] — collinear and three-point cases (heil1996linear)
-* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
 * `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
 * `prop2.1` [REVIEWED] — P Proposition 2.1 (product estimate; cited from DZ, all indices k in E)
-* `prop2.1#reduce-mod-one` [PROPOSED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
+* `prop2.1#reduce-mod-one` [REVIEWED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
 * `prop:Ebasic.iii#cocycle` [REVIEWED] — pi(lambda+nu) is a unimodular multiple of pi(nu)pi(lambda)
 * `rem:parity#index-shift` [REVIEWED] — Transfer of the E-condition (3) to beta after index shift and larger D
 * `review:extensions.ae-independent#fibre-identity` [REVIEWED] — For non-repeated mu', the fibre (D_g)_{mu'} equals E(g,{mu_1,mu_2,mu_3})
@@ -5237,6 +5249,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `sec2#relation-derive` [REVIEWED] — Linear dependence of G(g,Lambda) yields the two-term recurrence
 * `sec5#tfshift-continuous` [REVIEWED] — lambda -> pi(lambda)g is continuous R^2 -> L2(R)
 * `thm:32` [REVIEWED] — Theorem 3.1: symmetric (3,2) configuration is linearly independent
-* `thm:32#case-a-rational` [PROPOSED] — Residual regime R0 (a rational, any b>0, a>0) of Theorem 3.1
+* `thm:32#case-a-rational` [REVIEWED] — Residual regime R0 (a rational, any b>0, a>0) of Theorem 3.1
 * `thm:32#case-split` [REVIEWED] — Case split of the parameters (a,b>0) into the four regimes
 <!-- END PROOF DEPGRAPH GENERATED -->
