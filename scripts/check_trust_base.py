@@ -5,7 +5,7 @@ Run from the repository root after `lake build`:
 
     python3 scripts/check_trust_base.py [--replay]
 
-1. Token scan: every `*.lean` file under `HRTLean/` and `vendor/` (comments removed) must not
+1. Token scan: every `*.lean` file under `HRTSym/` (comments removed) must not
    contain native_decide, `set_option debug.`, implemented_by, @[extern], `unsafe`,
    ofReduceBool, ofReduceNat or trustCompiler. (`sorry` and `axiom` are covered by
    check_frozen_anchors.py, which scans the same files.)
@@ -36,7 +36,7 @@ TOKENS = [
     r"\bofReduceNat\b",
     r"\btrustCompiler\b",
 ]
-EXTRA_ROOTS = ["HRT.Loj.lojasiewiczGradientInequality"]
+EXTRA_ROOTS: list[str] = []
 MODULES_OUT = ROOT / ".lake" / "trust-base-modules.txt"
 
 
@@ -65,7 +65,7 @@ def strip_comments(text: str) -> str:
 
 def token_scan() -> bool:
     ok, count = True, 0
-    for base in ("HRTLean", "vendor"):
+    for base in ("HRTSym",):
         for path in sorted((ROOT / base).rglob("*.lean")):
             count += 1
             lines = strip_comments(path.read_text(encoding="utf-8")).split("\n")

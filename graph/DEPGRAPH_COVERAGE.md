@@ -1947,3 +1947,129 @@ REASON: printed remark that Theorem A at n=1 completes the symmetric (3,2) case;
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
 REVIEWER: global-review-1
+
+ITEM: route:R-2:review:two-lines
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-2
+DISPOSITION: NODE review:two-lines#r2
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:R-3:prop:Ebasic.i#bounded
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-3
+DISPOSITION: NODE prop:Ebasic.i#bounded#r3
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:R-4:prop:Econstraints.C1
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-4
+DISPOSITION: NODE prop:Econstraints.C1#r4
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:R-4:prop:Econstraints.C2
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-4
+DISPOSITION: NODE prop:Econstraints.C2#r4
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:R-5:review:extensions.ae-independent
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-5
+DISPOSITION: NODE review:extensions.ae-independent#r5
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:R-6:review:real
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-6
+DISPOSITION: NODE review:real#r6
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:R-7:subsec3.3#choose-n
+KIND: citation
+SOURCE: external:HRTSym-DEVIATIONS#R-7
+DISPOSITION: NODE subsec3.3#choose-n#r7
+REASON: approved project proof route, outside the source corpus
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:review:two-lines
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1393-L1586
+DISPOSITION: NODE review:two-lines#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:prop:Ebasic.i#bounded
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#Ebasic-i-bounded@L1637-L1638
+DISPOSITION: NODE prop:Ebasic.i#bounded#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:prop:Econstraints.C1
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#Econstraints-proof@L1666-L1670
+DISPOSITION: NODE prop:Econstraints.C1#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:prop:Econstraints.C2
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#Econstraints-proof@L1666-L1670
+DISPOSITION: NODE prop:Econstraints.C2#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:review:extensions.ae-independent
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#ae@L1764-L1788
+DISPOSITION: NODE review:extensions.ae-independent#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:review:real
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1193-L1201
+DISPOSITION: NODE review:real#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6
+
+ITEM: route:printed:subsec3.3#choose-n
+KIND: proof-region
+SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L992-L1010
+DISPOSITION: NODE subsec3.3#choose-n#printed
+REASON: printed source proof, modeled as an alternative route
+COVERAGE_STATUS: REVIEWED
+EXTRACTOR: graph-writer-5
+REVIEWER: graph-review-6

@@ -13,7 +13,7 @@ Usage, from the repository root after `lake build`:
 
     lake env lean --run scripts/TrustBase.lean <out-modules-file> <Const> [<Const> ...]
 
-Loads `HRTLean` with theorem bodies, walks the constant closure of the given constants (types,
+Loads `HRTSym` with theorem bodies, walks the constant closure of the given constants (types,
 values, constructors, recursors) without using `#print axioms`, and
 
 * prints every axiom reached and fails unless they are among `propext`, `Classical.choice`,
@@ -74,7 +74,7 @@ def main (args : List String) : IO UInt32 := do
   match args with
   | out :: consts@(_ :: _) =>
     initSearchPath (← findSysroot)
-    let env ← importModules #[{ module := `HRTLean }] {} (loadExts := false)
+    let env ← importModules #[{ module := `HRTSym }] {} (loadExts := false)
     let roots := consts.map String.toName
     let st := ((roots.forM (walk env)).run {}).2
     let mut supply : NameSet := {}
