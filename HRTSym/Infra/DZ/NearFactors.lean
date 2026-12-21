@@ -26,17 +26,6 @@ lemma dz_integer_window_card (s : Finset ℤ) (y : ℝ) (B : ℕ)
     omega
   rwa [he] at hc
 
-/-- The corresponding bound for natural indices, used for the near factors. -/
-lemma dz_natural_window_card (s : Finset ℕ) (y : ℝ) (B : ℕ)
-    (hs : ∀ j ∈ s, |y - j| ≤ B) : s.card ≤ 2 * B + 2 := by
-  let t := s.image (fun j : ℕ => (j : ℤ))
-  have ht : t.card = s.card := Finset.card_image_of_injective _ Int.ofNat_injective
-  rw [← ht]
-  apply dz_integer_window_card t y B
-  intro j hj
-  obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp hj
-  simpa using hs n hn
-
 /-- Two separated nearby phases have comparable chord lengths. All constants
 are independent of the denominator. Integer translates of the phases may be
 chosen before applying this estimate. -/
@@ -124,32 +113,6 @@ theorem dz_near_product_ratio {ι : Type*} (s : Finset ι) (K : ℕ)
       _ = (max 1 ((2 * Real.pi * (B + 1)) / (4 * δ))) ^ s.card :=
         Finset.prod_const _
       _ ≤ _ := pow_le_pow_right₀ (le_max_left _ _) hcard
-
-/-- Near-factor comparison on the rational grid, with the cardinality bound
-derived from the grid window rather than supplied as a premise. -/
-theorem dz_near_grid_product (s : Finset ℕ) (x δ : ℝ) (N B : ℕ)
-    (a : ℕ → ℝ) (hδ : 0 < δ) (hN : 0 < N) (hB : 0 < B)
-    (ha : ∀ n ∈ s, δ / N ≤ distInt (x - a n))
-    (hb : ∀ n ∈ s, δ / N ≤ distInt (x - (n : ℝ) / N))
-    (hnear : ∀ n ∈ s, |x - (n : ℝ) / N| ≤ (B : ℝ) / N)
-    (hshift : ∀ n ∈ s, |a n - (n : ℝ) / N| ≤ 1 / (N : ℝ)) :
-    (min 1 ((4 * δ) / (2 * Real.pi * B))) ^ (2 * B + 2) ≤
-      ∏ n ∈ s, ‖e x - e (a n)‖ / ‖e x - e ((n : ℝ) / N)‖ ∧
-    (∏ n ∈ s, ‖e x - e (a n)‖ / ‖e x - e ((n : ℝ) / N)‖) ≤
-      (max 1 ((2 * Real.pi * (B + 1)) / (4 * δ))) ^ (2 * B + 2) := by
-  have hNr : (0 : ℝ) < N := by exact_mod_cast hN
-  have hBr : (0 : ℝ) < B := by exact_mod_cast hB
-  have hcard : s.card ≤ 2 * B + 2 := by
-    apply dz_natural_window_card s ((N : ℝ) * x) B
-    intro n hn
-    have he : |(N : ℝ) * x - n| = N * |x - (n : ℝ) / N| := by
-      have ht : (N : ℝ) * x - n = N * (x - (n : ℝ) / N) := by field_simp
-      rw [ht, abs_mul, abs_of_pos hNr]
-    rw [he]
-    have ht := mul_le_mul_of_nonneg_left (hnear n hn) hNr.le
-    simpa only [mul_div_cancel₀ _ (ne_of_gt hNr)] using ht
-  exact dz_near_product_ratio s (2 * B + 2) x a (fun n => (n : ℝ) / N)
-    δ N B hδ hNr hBr hcard ha hb hnear hshift
 
 end HRTSym
 end

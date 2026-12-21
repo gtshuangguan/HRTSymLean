@@ -64,10 +64,6 @@ theorem w4_fourier_toLp_ae {h : ℝ → ℂ} (h1 : Integrable h)
   rw [hflip] at hswap
   exact hswap
 
-theorem w4_fourier_toLp_memLp {h : ℝ → ℂ} (h1 : Integrable h)
-    (h2 : MemLp h 2 volume) : MemLp (𝓕 h) 2 volume := by
-  exact (Lp.memLp (𝓕 (h2.toLp h) : L2R)).ae_eq (w4_fourier_toLp_ae h1 h2)
-
 theorem w4_fourierLI_toLp_ae {h : ℝ → ℂ} (h1 : Integrable h)
     (h2 : MemLp h 2 volume) :
     (fourierLI (h2.toLp h) : ℝ → ℂ) =ᵐ[volume] 𝓕 h := by

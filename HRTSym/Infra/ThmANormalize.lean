@@ -29,20 +29,6 @@ def HRTRelNoSol (α v : ℝ) : Prop :=
           ∑ k ∈ F, c k * e ((k : ℝ) * α * t)) =
         g (t - 1) * (d₁ * e (v * t) + d₂ * e (-(v * t))))
 
-theorem w11_modulation_tfShift (m x y : ℝ) (f : L2R) :
-    modulation m (tfShift (x, y) f) = tfShift (x, y + m) f := by
-  change modulation m (modulation y (translation x f)) =
-    modulation (y + m) (translation x f)
-  rw [modulation_comp]
-  rw [add_comm m y]
-
-theorem w11_finset_subtype_sum {ι : Type*} [DecidableEq ι] (s : Finset ι)
-    (f : ι → ℂ) : (∑ x : ↥s, f x) = ∑ x ∈ s, f x := by
-  classical
-  calc
-    (∑ x : ↥s, f x) = ∑ x ∈ s.attach, f x := by simp
-    _ = ∑ x ∈ s, f x := s.sum_attach f
-
 theorem w11_finset_subtype_sum' {ι M : Type*} [DecidableEq ι] [AddCommMonoid M]
     (s : Finset ι) (f : ι → M) : (∑ x : ↥s, f x) = ∑ x ∈ s, f x := by
   classical

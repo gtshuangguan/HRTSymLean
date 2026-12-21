@@ -7,10 +7,10 @@ public import HRTSym.Infra.TfShiftBasic
 public import HRTSym.Infra.FourierCov
 
 /-!
-# Exponential polynomials and two-point independence
+# Exponential polynomials
 
 Finite sums of the characters `t ↦ e (λ * t)` are analytic and have linearly independent
-characters.  These facts give vertical-line independence of time-frequency shifts.
+characters.
 -/
 
 public section
@@ -112,33 +112,6 @@ theorem expPoly_zero_set_measure_zero (s : Finset ℝ) (c : ℝ → ℂ)
   have hcountType : Countable Z := @countable_of_Lindelof_of_discrete Z _ inferInstance hdisc
   have hcount : Z.Countable := Set.countable_coe_iff.mp hcountType
   exact hcount.measure_zero volume
-
-theorem expPoly_eq_zero_of_ae_zero (s : Finset ℝ) (c : ℝ → ℂ)
-    (h : expPoly s c =ᵐ[volume] fun _ => 0) : ∀ t, expPoly s c t = 0 := by
-  classical
-  by_contra hnot
-  push Not at hnot
-  obtain ⟨t₀, ht₀⟩ := hnot
-  have hnull := expPoly_zero_set_measure_zero s c ⟨t₀, ht₀⟩
-  let Z : Set ℝ := {t | expPoly s c t = 0}
-  have haeZ : ∀ᵐ t ∂volume, t ∈ Z := by
-    filter_upwards [h] with t ht
-    simpa [Z] using ht
-  have hcompl : volume Zᶜ = 0 := ae_iff.mp haeZ
-  have hcont : Continuous (expPoly s c) := by
-    unfold expPoly
-    refine continuous_finsetSum _ fun ν hν => ?_
-    exact continuous_const.mul (continuous_e.comp (continuous_const.mul continuous_id))
-  have hmeas : MeasurableSet Z := by
-    change MeasurableSet ((expPoly s c) ⁻¹' ({0} : Set ℂ))
-    exact (isClosed_singleton.preimage hcont).measurableSet
-  have huniv : volume (Set.univ : Set ℝ) = 0 := by
-    calc
-      volume (Set.univ : Set ℝ) = volume Z + volume Zᶜ :=
-        (measure_add_measure_compl (μ := volume) hmeas).symm
-      _ = 0 := by rw [hnull, hcompl]; simp
-  rw [Real.volume_univ] at huniv
-  exact ENNReal.top_ne_zero huniv
 
 theorem expPoly_ne_zero_of_coeff (s : Finset ℝ) (c : ℝ → ℂ)
     (ν₀ : ℝ) (hν₀ : ν₀ ∈ s) (hc : c ν₀ ≠ 0) :
@@ -245,127 +218,6 @@ theorem linearIndependent_tfShift_vertical_of_injective {ι : Type*} (a : ℝ) (
   exact (linearIndependent_tfShift_vertical (s.image b) a g hg).comp
     (fun i : s => ⟨b i, Finset.mem_image_of_mem b i.2⟩)
     (fun i j h => Subtype.ext (hb (congrArg Subtype.val h)))
-
-theorem w2_translation_zero (g : L2R) : translation 0 g = g := by
-  apply Lp.ext
-  filter_upwards [translation_apply_ae 0 g] with t ht
-  simpa using ht
-
-theorem w2_modulation_zero (g : L2R) : modulation 0 g = g := by
-  apply Lp.ext
-  filter_upwards [modulation_apply_ae 0 g] with t ht
-  simpa [e] using ht
-
-theorem w2_pair_vertical_independent (a b d : ℝ) (g : L2R)
-    (hab : b ≠ d) (hg : g ≠ 0) :
-    LinearIndependent ℂ ![tfShift (a, b) g, tfShift (a, d) g] := by
-  classical
-  rw [LinearIndependent.pair_iff]
-  intro c e hrel
-  let q : ℝ → ℂ := fun x => if x = b then c else if x = d then e else 0
-  have hsum : ∑ x ∈ ({b, d} : Finset ℝ), q x • tfShift (a, x) g = 0 := by
-    rw [Finset.sum_pair hab]
-    simp [q, hab.symm, hrel]
-  have hcoeff := w2_vertical_coeff_zero {b, d} a g hg q hsum
-  have hc : q b = 0 := hcoeff b (by simp)
-  have he : q d = 0 := hcoeff d (by simp)
-  constructor
-  · simpa [q, hab] using hc
-  · simpa [q, hab, hab.symm] using he
-
-theorem w2_translation_pair_independent (a d : ℝ) (g : L2R) (had : a ≠ d)
-    (hg : g ≠ 0) :
-    LinearIndependent ℂ ![translation a g, translation d g] := by
-  classical
-  rw [LinearIndependent.pair_iff]
-  intro c e hrel
-  let H : L2R := fourierLI g
-  have hH : H ≠ 0 := by
-    intro h0
-    apply hg
-    exact fourierLI.injective (by simpa [H] using h0)
-  have hFourier : c • modulation (-a) H + e • modulation (-d) H = 0 := by
-    have hx := congrArg fourierLI hrel
-    simpa [H, map_add, map_smul, w4_fourier_translation] using hx
-  let q : ℝ → ℂ := fun x => if x = -a then c else if x = -d then e else 0
-  have hneg : -a ≠ -d := by
-    intro h
-    exact had (neg_injective h)
-  have hda : d ≠ a := Ne.symm had
-  have hsum : ∑ x ∈ ({-a, -d} : Finset ℝ), q x • tfShift (0, x) H = 0 := by
-    rw [Finset.sum_pair hneg]
-    rw [show tfShift (0, -a) H = modulation (-a) H by
-        change modulation (-a) (translation 0 H) = _
-        rw [w2_translation_zero],
-      show tfShift (0, -d) H = modulation (-d) H by
-        change modulation (-d) (translation 0 H) = _
-        rw [w2_translation_zero]]
-    simp [q, hda, hFourier]
-  have hcoeff := w2_vertical_coeff_zero {-a, -d} 0 H hH q hsum
-  have hc : q (-a) = 0 := hcoeff (-a) (by simp)
-  have he : q (-d) = 0 := hcoeff (-d) (by simp)
-  constructor
-  · simpa [q, hda] using hc
-  · simpa [q, hda] using he
-
-theorem w2_pair_same_modulation_independent (a d b : ℝ) (g : L2R) (had : a ≠ d)
-    (hg : g ≠ 0) :
-    LinearIndependent ℂ ![tfShift (a, b) g, tfShift (d, b) g] := by
-  classical
-  rw [LinearIndependent.pair_iff]
-  intro c e hrel
-  change c • modulation b (translation a g) + e • modulation b (translation d g) = 0 at hrel
-  have htranslations : c • translation a g + e • translation d g = 0 := by
-    have hx := congrArg (modulation (-b)) hrel
-    simp only [map_add, map_smul] at hx
-    simpa [modulation_comp, w2_modulation_zero] using hx
-  have hli := w2_translation_pair_independent a d g had hg
-  exact hli.eq_zero_of_pair htranslations
-
-theorem two_point_independent {z w : ℝ × ℝ} (g : L2R) (hg : g ≠ 0) (hzw : z ≠ w) :
-    LinearIndependent ℂ ![tfShift z g, tfShift w g] := by
-  by_cases ha : z.1 = w.1
-  · rcases z with ⟨a, b⟩
-    rcases w with ⟨d, e⟩
-    change a = d at ha
-    subst d
-    have hb : b ≠ e := by
-      intro h
-      apply hzw
-      cases h
-      rfl
-    exact w2_pair_vertical_independent a b e g hb hg
-  · let q : ℝ := (w.2 - z.2) / (z.1 - w.1)
-    have hfreq : z.2 + q * z.1 = w.2 + q * w.1 := by
-      dsimp [q]
-      field_simp [sub_ne_zero.mpr ha]
-      ring
-    let h : L2R := chirp q g
-    have hh : h ≠ 0 := by
-      intro h0
-      apply hg
-      exact (chirp q).injective (by simpa [h] using h0)
-    have hli := w2_pair_same_modulation_independent z.1 w.1 (z.2 + q * z.1) h ha hh
-    rw [LinearIndependent.pair_iff]
-    intro c e hrel
-    have hchirp : c • chirp q (tfShift z g) + e • chirp q (tfShift w g) = 0 := by
-      have hx := congrArg (chirp q) hrel
-      simpa [map_add, map_smul] using hx
-    rw [chirp_tfShift q z.1 z.2 g, chirp_tfShift q w.1 w.2 g, ← hfreq] at hchirp
-    have hscaled := hli.eq_zero_of_pair (by
-      simpa [smul_smul, mul_assoc] using hchirp)
-    have hcphase : HRTSym.e (-(q * z.1 ^ 2 / 2)) ≠ 0 := by
-      intro he
-      have hn := norm_e (-(q * z.1 ^ 2 / 2))
-      rw [he, norm_zero] at hn
-      norm_num at hn
-    have hephase : HRTSym.e (-(q * w.1 ^ 2 / 2)) ≠ 0 := by
-      intro he
-      have hn := norm_e (-(q * w.1 ^ 2 / 2))
-      rw [he, norm_zero] at hn
-      norm_num at hn
-    exact ⟨(mul_eq_zero.mp hscaled.1).resolve_right hcphase,
-      (mul_eq_zero.mp hscaled.2).resolve_right hephase⟩
 
 end HRTSym
 

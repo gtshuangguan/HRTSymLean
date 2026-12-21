@@ -133,16 +133,6 @@ theorem dz_convergent_recurrence (α : ℝ) (hα : Irrational α) (n : ℕ) :
       (dz_continuants_eq_rat α hα (n + 2)).2] at hh
     exact_mod_cast hh
 
-lemma dz_den_two_step (α : ℝ) (hα : Irrational α) (n : ℕ) :
-    2 * (α.convergent n).den ≤ (α.convergent (n + 2)).den := by
-  obtain ⟨a, ha, _, hd⟩ := dz_convergent_recurrence α hα n
-  have hm : ((α.convergent n).den : ℤ) ≤ (α.convergent (n + 1)).den := by
-    exact_mod_cast dz_convergent_den_mono α hα n
-  have hp : (0 : ℤ) ≤ (α.convergent (n + 1)).den := by positivity
-  have hh := mul_le_mul_of_nonneg_right ha hp
-  have he : 2 * ((α.convergent n).den : ℤ) ≤ (α.convergent (n + 2)).den := by omega
-  exact_mod_cast he
-
 end HRTSym
 end
 end

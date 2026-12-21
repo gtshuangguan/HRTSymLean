@@ -289,7 +289,7 @@ TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-review-A
 REVIEWER: global-review-1
 LEAN_STATUS: PROVED_HELPER
-LEAN_REF: HRTSym.par_den_fract
+LEAN_REF: HRTSym.w3_convergent_den_fract
 LEAN_NOTE: with par_e_mul_fract, par_distInt_mul_fract
 NOTE: SOURCE_GAP: P never states this reduction for the odd case (it appears only implicitly in rem:parity, which sets theta={alpha} at L510). Needed because dz:prop2.1 (frozen) assumes 0<alpha<1 while Sec. 3 applies Prop 2.1 with alpha=a>0 arbitrary irrational (eq:circle-bounds, L666-L684). Proposed by reviewer slice-review-A; consumers: sec2#cf-setup, prop2.1, rem:parity.
 
@@ -4358,7 +4358,7 @@ EXTRACTOR: slice-D
 REVIEWER: slice-review-D
 LEAN_STATUS: PROVED_HELPER_BY_ROUTE
 LEAN_REF: HRTSym.dz_multiscale
-LEAN_NOTE: all scales summed; dz_choose_l0 unused
+LEAN_NOTE: no separate l0 step (only one scale used)
 NOTE: SOURCE_GAP (substantive): existence of l0 is asserted for all N,delta. It can fail: it needs some convergent numerator M_l with M_l^{3/2}<N delta, but M_1=a_k can be as large as ~DM and a_k^{3/2}>=N delta is possible even with N delta>100 (e.g. N=10^6, delta=10^-3, a_k=150). One must then allow the empty base case (M_0:=1, empty near range); the lower bound N delta/M^{3/2}<~1 then holds because a_k<=DM gives M^{3/2}>=(a_k/D)^{3/2}>~N delta. Also l0<=k-1 holds since M_k=N, N^{3/2}>=N delta. Regimes N delta<=100 handled by dz:prop2.1#A-empty.
 
 NODE: dz:prop2.1#far-part
@@ -4470,7 +4470,7 @@ EXTRACTOR: slice-D
 REVIEWER: slice-review-D
 LEAN_STATUS: PROVED_HELPER_BY_ROUTE
 LEAN_REF: HRTSym.dz_multiscale
-LEAN_NOTE: no l1 split; dz_choose_l1 unused
+LEAN_NOTE: single scale l1, no dichotomy
 NOTE: SOURCE_GAP (substantive): the printed dichotomy on N is wrong: for N>=M^5 one only has M_{l0}>~(delta N)^{2/3}/M, and at N~M^5 M_{l0}<~M^{10/3}<M^4, so no l1<l0 with M_{l1}>=cM^4 exists, while the printed "otherwise" asserts it. The correct dichotomy is on M_{l0}: M_{l0}<M^5 (then abs(j)<M_{l0}^{3/2}<M^{15/2}, trivial by dz:prop2.1#small-j-bound) versus M_{l0}>=M^5 (then l1:=largest l with M_l<M^5 satisfies M_{l1}>~M^4 by (12), provided the first numerator a_k<M^5; if a_k>=M^5 then M^4<=D, a bounded case). Also the closed ranges M_l^{3/2}<=abs(j)<=M_{l+1}^{3/2} overlap at endpoints. The extractor graph models the repaired dichotomy.
 
 NODE: dz:prop2.1#convergent-approx

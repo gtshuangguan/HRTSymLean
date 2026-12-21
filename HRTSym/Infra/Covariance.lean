@@ -220,34 +220,6 @@ theorem reflectionLI_apply_ae (f : L2R) :
     (reflectionLI f : ℝ → ℂ) =ᵐ[volume] fun t => f (-t) := by
   exact reflection_apply_ae f
 
-theorem reflectionLI_surjective : Function.Surjective reflectionLI := by
-  intro f
-  refine ⟨reflectionLI f, ?_⟩
-  apply Lp.ext
-  filter_upwards [reflectionLI_apply_ae (reflectionLI f),
-    (Measure.measurePreserving_neg volume).quasiMeasurePreserving.ae_eq_comp
-      (reflectionLI_apply_ae f)] with t h₁ h₂
-  rw [h₁]
-  simpa only [Function.comp_apply, neg_neg] using h₂
-
-def reflection : L2R ≃ₗᵢ[ℂ] L2R :=
-  LinearIsometryEquiv.ofSurjective reflectionLI reflectionLI_surjective
-
-theorem reflection_tfShift (a b : ℝ) (f : L2R) :
-    reflection (tfShift (a, b) f) = tfShift (-a, -b) (reflection f) := by
-  change reflectionLI (tfShift (a, b) f) = tfShift (-a, -b) (reflectionLI f)
-  apply Lp.ext
-  filter_upwards [reflectionLI_apply_ae (tfShift (a, b) f),
-    (Measure.measurePreserving_neg volume).quasiMeasurePreserving.ae_eq_comp
-      (tfShift_apply_ae (a, b) f),
-    tfShift_apply_ae (-a, -b) (reflectionLI f),
-    (measurePreserving_sub_right volume (-a)).quasiMeasurePreserving.ae_eq_comp
-      (reflectionLI_apply_ae f)] with t h₁ h₂ h₃ h₄
-  simp only [Function.comp_apply] at h₂ h₄
-  rw [h₁, h₂, h₃, h₄]
-  congr 2
-  <;> ring
-
 theorem chirp_tfShift (z a b : ℝ) (f : L2R) :
     chirp z (tfShift (a, b) f) = e (-(z * a ^ 2 / 2)) • tfShift (a, b + z * a) (chirp z f) := by
   change chirpLI z (tfShift (a, b) f) =

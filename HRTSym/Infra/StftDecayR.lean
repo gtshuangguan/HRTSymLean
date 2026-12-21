@@ -47,13 +47,6 @@ theorem s3_stft_eq_conj_mul_stft (g f : L2R) (z w : (ℝ × ℝ)) :
   conv_lhs => rw [← (tfShift w).inner_map_map (tfShift z g) f]
   rw [s3_tfShift_comm, inner_smul_left]
 
-/-- `|V_g f(w)| ≤ ‖g‖ ‖f‖`. -/
-theorem s3_norm_stft_le (g f : L2R) (w : (ℝ × ℝ)) : ‖s3_stft g f w‖ ≤ ‖g‖ * ‖f‖ := by
-  unfold s3_stft
-  calc ‖inner ℂ (tfShift w g) f‖ ≤ ‖tfShift w g‖ * ‖f‖ := norm_inner_le_norm _ _
-    _ = ‖g‖ * ‖f‖ := by rw [LinearIsometry.norm_map]
-
-
 theorem s3_norm_sq_le (z : ℝ × ℝ) : ‖z‖^2 ≤ z.1^2+z.2^2 := by
   rw [Prod.norm_def]
   rcases le_total ‖z.1‖ ‖z.2‖ with h | h

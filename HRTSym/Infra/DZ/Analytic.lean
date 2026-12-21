@@ -53,18 +53,6 @@ lemma dz_ineq9 (z : ℝ) (hz : |z| < 1 / 10) (hz0 : z ≠ 0) :
     have hu' : ‖e z - 1‖ ≤ 2 * Real.pi * |z| := by simpa [e] using hu
     linarith
 
-/-- A quantitative second-order phase expansion for the Taylor reduction. -/
-lemma dz_phase_taylor (u : ℝ) (hu : 2 * Real.pi * |u| ≤ 1) :
-    ‖e u - 1 - 2 * Real.pi * Complex.I * (u : ℂ)‖ ≤
-      (2 * Real.pi * |u|) ^ 2 := by
-  have hn : ‖2 * (Real.pi : ℂ) * Complex.I * (u : ℂ)‖ =
-      2 * Real.pi * |u| := by
-    simp [Real.norm_eq_abs, abs_of_pos Real.pi_pos]
-  have hw := Complex.norm_exp_sub_one_sub_id_le
-    (x := 2 * (Real.pi : ℂ) * Complex.I * (u : ℂ)) (by rw [hn]; exact hu)
-  rw [hn] at hw
-  exact hw
-
 /-- The exact identity behind the comparison factors in (8). -/
 lemma dz_ratio_identity (x a b : ℝ) (hb : e (x - b) ≠ 1) :
     (e x - e a) / (e x - e b) =

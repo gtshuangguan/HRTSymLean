@@ -52,15 +52,6 @@ theorem tfShift_apply_ae (z : ℝ × ℝ) (f : L2R) :
     translation_apply_ae z.1 f] with t hm ht
   rw [hm, ht]
 
-theorem norm_tfShift (z : ℝ × ℝ) (f : L2R) : ‖tfShift z f‖ = ‖f‖ :=
-  (tfShift z).norm_map f
-
-theorem tfShift_ne_zero (z : ℝ × ℝ) {f : L2R} (hf : f ≠ 0) : tfShift z f ≠ 0 := by
-  intro h
-  apply hf
-  apply norm_eq_zero.mp
-  rw [← norm_tfShift z f, h, norm_zero]
-
 theorem continuous_translation_apply (f : L2R) :
     Continuous fun a : ℝ => translation a f := by
   haveI : Fact (1 ≤ (2 : ENNReal)) := ⟨by norm_num⟩
@@ -142,50 +133,6 @@ theorem continuous_tfShift_apply (f : L2R) :
               (modulation z.2 g - modulation b₀ g)‖ := by rw [sub_add_sub_cancel]
         _ ≤ _ := norm_add_le _ _
         _ = _ := by rw [← map_sub, LinearIsometry.norm_map]
-
-theorem translation_comp (a c : ℝ) (f : L2R) :
-    translation a (translation c f) = translation (a + c) f := by
-  apply Lp.ext
-  have h₂ := (measurePreserving_sub_right volume a).quasiMeasurePreserving.ae_eq_comp
-    (translation_apply_ae c f)
-  filter_upwards [translation_apply_ae a (translation c f), h₂,
-    translation_apply_ae (a + c) f] with t h₁ h₂ h₃
-  simp only [Function.comp_apply] at h₂
-  rw [h₁, h₂, h₃]
-  congr 1; ring
-
-theorem modulation_comp (b d : ℝ) (f : L2R) :
-    modulation b (modulation d f) = modulation (b + d) f := by
-  apply Lp.ext
-  filter_upwards [modulation_apply_ae b (modulation d f), modulation_apply_ae d f,
-    modulation_apply_ae (b + d) f] with t h₁ h₂ h₃
-  rw [h₁, h₂, h₃]
-  have hphase : e ((b + d) * t) = e (b * t) * e (d * t) := by
-    rw [← w1_e_add]
-    congr 1
-    ring
-  calc
-    e (b * t) * (e (d * t) * f t) = (e (b * t) * e (d * t)) * f t := by ring
-    _ = e ((b + d) * t) * f t := by rw [← hphase]
-
-theorem modulation_translation_comm (a b : ℝ) (f : L2R) :
-    modulation b (translation a f) = e (a * b) • translation a (modulation b f) := by
-  apply Lp.ext
-  have h₄ := (measurePreserving_sub_right volume a).quasiMeasurePreserving.ae_eq_comp
-    (modulation_apply_ae b f)
-  filter_upwards [modulation_apply_ae b (translation a f), translation_apply_ae a f,
-    translation_apply_ae a (modulation b f), h₄,
-    Lp.coeFn_smul (e (a * b)) (translation a (modulation b f))] with t h₁ h₂ h₃ h₄ h₅
-  simp only [Function.comp_apply] at h₄
-  rw [h₅, Pi.smul_apply, smul_eq_mul]
-  rw [h₁, h₂, h₃, h₄]
-  have hphase : e (a * b) * e (b * (t - a)) = e (b * t) := by
-    rw [← w1_e_add]
-    congr 1
-    ring
-  calc
-    e (b * t) * f (t - a) = (e (a * b) * e (b * (t - a))) * f (t - a) := by rw [← hphase]
-    _ = e (a * b) * (e (b * (t - a)) * f (t - a)) := by ring
 
 theorem tfShift_zero (f : L2R) : tfShift (0, 0) f = f := by
   apply Lp.ext
@@ -282,61 +229,6 @@ theorem linearIndependent_tfShift_translate (Λ : Finset (ℝ × ℝ)) (ν : ℝ
     _ ↔ LinearIndependent ℂ (fun z : ↥Λ => tfShift ν (tfShift (z : ℝ × ℝ) g)) := by
       rw [hfamily, LinearIndependent.units_smul_iff]
     _ ↔ LinearIndependent ℂ (fun z : ↥Λ => tfShift (z : ℝ × ℝ) g) := hmap
-
-theorem tfShift_mem_span_translate (Λ : Finset (ℝ × ℝ)) (ν l : ℝ × ℝ) (g : L2R) :
-    tfShift (l + ν) g ∈ Submodule.span ℂ
-        ((fun z : ℝ × ℝ => tfShift z g) '' (↑(Λ.image (· + ν)) : Set (ℝ × ℝ))) ↔
-      tfShift l g ∈ Submodule.span ℂ
-        ((fun z : ℝ × ℝ => tfShift z g) '' (↑Λ : Set (ℝ × ℝ))) := by
-  classical
-  let c (z : ℝ × ℝ) : ℂˣ := Units.mk0 (e (ν.1 * z.2)) (by
-    intro h
-    have hn := norm_e (ν.1 * z.2)
-    rw [h, norm_zero] at hn
-    norm_num at hn)
-  let S : Set L2R := (fun z : ℝ × ℝ => tfShift z g) '' (↑Λ : Set (ℝ × ℝ))
-  let T : Set L2R := (fun z : ℝ × ℝ => tfShift z g) ''
-    (↑(Λ.image (· + ν)) : Set (ℝ × ℝ))
-  have hST : Submodule.span ℂ T =
-      Submodule.map (tfShift ν).toLinearMap (Submodule.span ℂ S) := by
-    rw [Submodule.map_span]
-    apply le_antisymm
-    · refine Submodule.span_le.2 ?_
-      rintro y ⟨z, hz, rfl⟩
-      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hz
-      change tfShift (x + ν) g ∈ _
-      rw [w1_tfShift_add_index]
-      apply Submodule.smul_mem
-      exact Submodule.subset_span ⟨tfShift x g, ⟨x, hx, rfl⟩, rfl⟩
-    · refine Submodule.span_le.2 ?_
-      rintro y ⟨x, hx, rfl⟩
-      obtain ⟨x₀, hx₀, rfl⟩ := hx
-      have hgen : tfShift (x₀ + ν) g ∈ Submodule.span ℂ T :=
-        Submodule.subset_span
-          ⟨x₀ + ν, Finset.mem_image.mpr ⟨x₀, hx₀, rfl⟩, rfl⟩
-      have hgen' : e (ν.1 * x₀.2) • tfShift ν (tfShift x₀ g) ∈ Submodule.span ℂ T := by
-        rw [← w1_tfShift_add_index]
-        exact hgen
-      exact (Submodule.smul_mem_iff_of_isUnit (p := Submodule.span ℂ T)
-        (r := (c x₀ : ℂ)) (c x₀).isUnit).1 hgen'
-  have hmem :
-      tfShift (l + ν) g ∈ Submodule.span ℂ T ↔
-        tfShift l g ∈ Submodule.span ℂ S := by
-    have hmap : Function.Injective ((tfShift ν).toLinearMap : L2R →ₗ[ℂ] L2R) :=
-      (tfShift ν).injective
-    have hmap_mem (x : L2R) :
-        (tfShift ν).toLinearMap x ∈
-            Submodule.map (tfShift ν).toLinearMap (Submodule.span ℂ S) ↔
-          x ∈ Submodule.span ℂ S := by
-      rw [← Submodule.mem_comap, Submodule.comap_map_eq_of_injective hmap]
-    have hphase := w1_tfShift_add_index l ν g
-    rw [hST, hphase]
-    rw [show e (ν.1 * l.2) • tfShift ν (tfShift l g) =
-        (tfShift ν).toLinearMap (e (ν.1 * l.2) • tfShift l g) by simp]
-    rw [hmap_mem]
-    exact Submodule.smul_mem_iff_of_isUnit (p := Submodule.span ℂ S)
-      (r := (c l : ℂ)) (c l).isUnit
-  exact hmem
 
 end HRTSym
 
