@@ -2,6 +2,9 @@ module
 
 public import HRTSym.Infra.EBasic
 public import HRTSym.Infra.DZAll
+public import HRTSym.Infra.TfShiftBasic
+public import HRTSym.Infra.StftDecayR
+public import HRTSym.Frozen.ThmCIsCompact
 public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
 public import HRTSym.Frozen.Defs.DistInt
 public import HRTSym.Frozen.Defs.E

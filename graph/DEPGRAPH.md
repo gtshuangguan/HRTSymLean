@@ -7,7 +7,7 @@ CONVENTIONS: pi(a,b) = M_b T_a with (a,b) = (time, frequency) (D-1); native L2(R
 STANDING_ASSUMPTIONS: -
 EXTERNAL_POLICY: cited results are EXTERNAL leaf nodes; each must be proved in Lean or bypassed by an author-approved route before a dependent node is credited, except ext:besicovitch1952 and ext:marstrand1954, which enter review:extensions.dimH as frozen hypotheses (S-3); textbook facts used in one line (Tonelli, Egorov, IVT, compact-to-Hausdorff bijection, factorization over C, isolated zeros of analytic functions) are not nodes and are named in the consuming step's NOTE; asserted but unproved bridges are steps marked SOURCE_GAP; externals with no hypothesis slot in a frozen statement (ext:linnell1999, ext:heil1996, ext:demeter2012, ext:okoudjou2019.cor2, ext:okoudjou2019.thm6) must be proved in Lean or bypassed by an author-approved route (project routes R-1..R-7, pending SG ruling) before any dependent anchor is credited
 FROZEN_ANCHORS: thm:32, review:real, Sec6, review:two-lines, sec1#tfshift, def:E, review:extensions.compact, review:extensions.null, review:extensions.dimH, review:extensions.totally-disconnected, review:extensions.ae-independent, sec1#counterexample-configs, dz:prop2.1
-FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:c12638b33dc710ac81abea141f272a6cca6945d540875a68bea6c052753c7ee2
+FROZEN_MANIFEST: manifest/frozen-anchors.json | sha256:8697b5e5a8f98e26db3fcf51da61b009d45223edb387cb03d91530216e4d5c46
 WRITER: orchestrator-session-01R5qLAr
 GLOBAL_REVIEWER: global-review-1
 GLOBAL_REVIEW_REF: docs/audits/2026-12-21-graph/global-review-1.md
