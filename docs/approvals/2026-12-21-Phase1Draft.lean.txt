@@ -1,0 +1,211 @@
+import Mathlib
+
+/-!
+# HRTSym Phase 1 draft: exact declarations proposed for freezing
+
+Source: `source/arxiv-2607.26878v2-Revision.tex` (sha256 01e7bf1b…64f2), and for DZ
+Proposition 2.1, `source/demeter-zaharescu-2012-jmaa.pdf` (sha256 b9d2e295…db1b).
+Each declaration becomes one frozen file. Theorem bodies are `by sorry` (DRAFT_SORRY).
+-/
+
+noncomputable section
+
+open MeasureTheory Filter Complex
+
+namespace HRTSym
+
+/-! ## Definitions -/
+
+/-- `L²(ℝ)`, complex-valued, Lebesgue measure. -/
+abbrev L2R := Lp ℂ 2 (volume : Measure ℝ)
+
+/-- `e(x) = e^{2πix}`. -/
+def e (x : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * x)
+
+theorem norm_e (x : ℝ) : ‖e x‖ = 1 := by
+  unfold e
+  rw [show (2 * Real.pi * Complex.I * (x : ℂ)) = ((2 * Real.pi * x : ℝ) : ℂ) * Complex.I by
+    push_cast; ring]
+  exact Complex.norm_exp_ofReal_mul_I _
+
+theorem continuous_e : Continuous e := by unfold e; fun_prop
+
+theorem memLp_e_mul (b : ℝ) (f : L2R) : MemLp (fun t => e (b * t) * f t) 2 volume :=
+  (Lp.memLp f).of_le
+    ((continuous_e.comp (continuous_const.mul continuous_id)).aestronglyMeasurable.mul
+      (Lp.aestronglyMeasurable f))
+    (Eventually.of_forall fun t => by simp [norm_e])
+
+/-- Translation `T_a f(t) = f(t - a)`. -/
+def translation (a : ℝ) : L2R →ₗᵢ[ℂ] L2R :=
+  Lp.compMeasurePreservingₗᵢ ℂ (fun t => t - a) (measurePreserving_sub_right volume a)
+
+/-- Modulation `M_b f(t) = e^{2πibt} f(t)`. -/
+def modulation (b : ℝ) : L2R →ₗᵢ[ℂ] L2R where
+  toFun f := (memLp_e_mul b f).toLp _
+  map_add' f g := by
+    apply Lp.ext
+    filter_upwards [(memLp_e_mul b (f + g)).coeFn_toLp, Lp.coeFn_add f g,
+      Lp.coeFn_add ((memLp_e_mul b f).toLp _) ((memLp_e_mul b g).toLp _),
+      (memLp_e_mul b f).coeFn_toLp, (memLp_e_mul b g).coeFn_toLp]
+      with t h1 h2 h3 h4 h5
+    rw [h1, h3, Pi.add_apply, h4, h5, h2, Pi.add_apply, mul_add]
+  map_smul' c f := by
+    apply Lp.ext
+    filter_upwards [(memLp_e_mul b (c • f)).coeFn_toLp, Lp.coeFn_smul c f,
+      Lp.coeFn_smul c ((memLp_e_mul b f).toLp _),
+      (memLp_e_mul b f).coeFn_toLp] with t h1 h2 h3 h4
+    rw [h1, RingHom.id_apply, h3, Pi.smul_apply, h4, h2, Pi.smul_apply, smul_eq_mul,
+      smul_eq_mul, mul_left_comm]
+  norm_map' f := by
+    change ‖(memLp_e_mul b f).toLp _‖ = ‖f‖
+    rw [Lp.norm_toLp, Lp.norm_def]
+    congr 1
+    exact eLpNorm_congr_norm_ae
+      ((continuous_e.comp (continuous_const.mul continuous_id)).aestronglyMeasurable.mul
+        (Lp.aestronglyMeasurable f))
+      (Lp.aestronglyMeasurable f) (Eventually.of_forall fun t => by simp [norm_e])
+
+/-- The time-frequency shift `π(a,b) = M_b T_a`, `π(a,b) f(t) = e^{2πibt} f(t - a)`. -/
+def tfShift (z : ℝ × ℝ) : L2R →ₗᵢ[ℂ] L2R :=
+  (modulation z.2).comp (translation z.1)
+
+/-- Definition 5.1 (L1604): the extension-failure set
+`𝓔(g,Λ₃) = {λ ∈ ℝ² : π(λ) g ∈ span 𝒢(g,Λ₃)}`. -/
+def extensionFailureSet (g : L2R) (Λ₃ : Finset (ℝ × ℝ)) : Set (ℝ × ℝ) :=
+  {l | tfShift l g ∈ Submodule.span ℂ ((fun z => tfShift z g) '' (Λ₃ : Set (ℝ × ℝ)))}
+
+/-- Distance to the nearest integer, `⟨x⟩ = dist(x, ℤ)`. -/
+def distInt (x : ℝ) : ℝ := |x - round x|
+
+/-- Besicovitch's subset theorem (Besicovitch 1952) for compact sets in the plane (used at
+L1736). Stated on `ℝ × ℝ` (sup metric), bi-Lipschitz equivalent to the Euclidean plane
+(ruling D-3). -/
+def BesicovitchCompactSubsets : Prop :=
+  ∀ (K : Set (ℝ × ℝ)) (t : ℝ), 0 ≤ t → IsCompact K → μH[t] K = ⊤ →
+    ∃ K' ⊆ K, IsCompact K' ∧ 0 < μH[t] K' ∧ μH[t] K' < ⊤
+
+/-- Marstrand's slicing theorem, in the existence form used at L1740: a compact planar set
+with `0 < 𝓗^t(K) < ∞`, `1 < t ≤ 2`, has a line slice of Hausdorff dimension `t - 1`
+(Marstrand 1954; Mattila, Thm 10.10). Sup metric as for `BesicovitchCompactSubsets`. -/
+def MarstrandSlicing : Prop :=
+  ∀ (K : Set (ℝ × ℝ)) (t : ℝ), 1 < t → t ≤ 2 → IsCompact K → 0 < μH[t] K → μH[t] K < ⊤ →
+    ∃ p v : ℝ × ℝ, v ≠ 0 ∧
+      dimH (K ∩ {x | ∃ s : ℝ, x = p + s • v}) = ENNReal.ofReal (t - 1)
+
+/-! ## Main theorems -/
+
+/-- **Theorem A** (L234-L244). -/
+theorem thmA (F : Finset ℤ) (hF : F.Nonempty) (a : ℝ) (ha : a ≠ 0) (b₁ b₂ : ℝ)
+    (hb : b₁ ≠ b₂) (g : L2R) (hg : g ≠ 0) :
+    LinearIndependent ℂ
+      (fun z : ↥(F.image (fun k : ℤ => ((0 : ℝ), (k : ℝ))) ∪ {(a, b₁), (a, b₂)}) =>
+        tfShift (z : ℝ × ℝ) g) := by
+  sorry
+
+/-- **Theorem 3.1** (L847-L850), read with the hypothesised configuration `Λ₀`. -/
+theorem thm31 (a b : ℝ) (hab : a * b ≠ 0) (g : L2R) (hg : g ≠ 0) :
+    LinearIndependent ℂ
+      (fun z : ↥({(0, 0), (0, 1), (0, -1), (a, b), (a, -b)} : Finset (ℝ × ℝ)) =>
+        tfShift (z : ℝ × ℝ) g) := by
+  sorry
+
+/-- **Corollary B** (L289-L297). -/
+theorem corB (g : L2R) (hg : g ≠ 0) (hreal : ∀ᵐ t ∂volume, (g t).im = 0) (s a b : ℝ)
+    (habs : a * b * s ≠ 0) :
+    LinearIndependent ℂ
+      (fun z : ↥({(0, 0), (0, 1), (s, 0), (a, b)} : Finset (ℝ × ℝ)) =>
+        tfShift (z : ℝ × ℝ) g) := by
+  sorry
+
+/-- Counterexample configurations `Λ_{α,β}` (L307-L325): no dependence with a nonzero
+real-valued window. The hypotheses `α ≠ 0`, `β ≠ 0` are not printed at L307-L325; they are
+what Corollary B needs after the dilation (`s = 1/2`, `a = -α/2`, `b = -β`) (ruling D-2). -/
+theorem corCounterexampleConfig (α β : ℝ) (hα : α ≠ 0) (hβ : β ≠ 0) (g : L2R) (hg : g ≠ 0)
+    (hreal : ∀ᵐ t ∂volume, (g t).im = 0) :
+    LinearIndependent ℂ
+      (fun z : ↥({(0, 0), (α, β / 2), (α + 1, β / 2), (α, (β + 1) / 2)} :
+          Finset (ℝ × ℝ)) =>
+        tfShift (z : ℝ × ℝ) g) := by
+  sorry
+
+/-- **Theorem C**, part 1 (L338-L347): `𝓔(g,Λ₃)` is compact. -/
+theorem thmC_isCompact (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ × ℝ)) (hΛ : Λ₃.card = 3) :
+    IsCompact (extensionFailureSet g Λ₃) := by
+  sorry
+
+/-- **Theorem C**, part 2: `𝓔(g,Λ₃)` has Lebesgue measure zero. -/
+theorem thmC_measure_zero (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ × ℝ))
+    (hΛ : Λ₃.card = 3) :
+    volume (extensionFailureSet g Λ₃) = 0 := by
+  sorry
+
+/-- **Theorem C**, part 3: Hausdorff dimension at most one, relative to Besicovitch's
+subset theorem and Marstrand's slicing theorem (ruling S-3). -/
+theorem thmC_dimH_le_one_of_marstrand (hBes : BesicovitchCompactSubsets)
+    (hMar : MarstrandSlicing) (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ × ℝ))
+    (hΛ : Λ₃.card = 3) :
+    dimH (extensionFailureSet g Λ₃) ≤ 1 := by
+  sorry
+
+/-- **Theorem C**, part 4: `𝓔(g,Λ₃)` is totally disconnected. -/
+theorem thmC_totallyDisconnected (g : L2R) (hg : g ≠ 0) (Λ₃ : Finset (ℝ × ℝ))
+    (hΛ : Λ₃.card = 3) :
+    IsTotallyDisconnected (extensionFailureSet g Λ₃) := by
+  sorry
+
+/-- **Theorem C**, part 5: for each fixed nonzero `g`, `𝒢(g,Λ)` is linearly independent for
+Lebesgue-almost every ordered four-point configuration in `(ℝ²)⁴` (`volume` is the product
+Lebesgue measure `Measure.pi`). -/
+theorem thmC_ae_linearIndependent (g : L2R) (hg : g ≠ 0) :
+    ∀ᵐ μ : Fin 4 → ℝ × ℝ ∂volume, LinearIndependent ℂ (fun i => tfShift (μ i) g) := by
+  sorry
+
+/-! ## Gate anchors -/
+
+/-- **DZ Proposition 2.1** (DZ p.153, eqs. (1)-(5); cited at L501-L505). `N_k`, `p_k` are the
+denominators and numerators of the regular continued-fraction convergents of `α`; `E` and `D`
+satisfy DZ (3), with `j` from 1 as at L484 (DZ print no lower limit; the readings agree up to
+`D`). The constants depend on `α`, `E`, `D`, `δ`, not on `k` or `x`. -/
+theorem dz_prop21 (α : ℝ) (hα : Irrational α) (hα0 : 0 < α) (hα1 : α < 1) (E : Set ℕ)
+    (D : ℝ)
+    (hE : ∀ k ∈ E, ∀ j ∈ Finset.Icc 1 k,
+      ((α.convergent k).den : ℝ) / (α.convergent (k + 1)).den ≤
+        D * (((α.convergent j).den : ℝ) / (α.convergent (j + 1)).den))
+    (δ : ℝ) (hδ0 : 0 < δ) (hδ1 : δ < 1 / 100) :
+    ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧
+      ∀ k ∈ E, Odd k → 100 < (α.convergent k).den →
+        ∀ x ∈ Set.Icc (0 : ℝ) 1,
+          (δ / (α.convergent k).den ≤ distInt x / (α.convergent k).den ∧
+            ∀ n ∈ Finset.Icc 1 (α.convergent k).den,
+              δ / (α.convergent k).den ≤ distInt (x - (n : ℝ) * α) ∧
+              δ / (α.convergent k).den ≤ distInt (x - (n : ℝ) / ((α.convergent k).den : ℝ))) →
+          c₂ ≤ ∏ n ∈ Finset.Icc 1 (α.convergent k).den, ‖e x - e (α * (n : ℝ))‖ ∧
+          ∏ n ∈ Finset.Icc 1 (α.convergent k).den, ‖e x - e (α * (n : ℝ))‖ ≤ c₁ := by
+  sorry
+
+/-- **Lemma 4.1** (`Sec6`, L1253-L1270), with `𝒩(a) = {N_k : k ∈ E, N_k > 100}` (L475-L497)
+for any `E`, `D` as at L484-L489. Subsumes Lemma 2.4 (`Sec3`). -/
+theorem lemma41 (a : ℝ) (ha : 0 < a) (hirr : Irrational a) (n : ℕ) (hn : 1 ≤ n)
+    (c : ℤ → ℂ)
+    (hP : ∃ t : ℝ, ∑ k ∈ Finset.Icc (-(n : ℤ)) n, c k * e (k * a * t) ≠ 0)
+    (E : Set ℕ) (D : ℝ)
+    (hE : ∀ k ∈ E, ∀ j ∈ Finset.Icc 1 k,
+      ((a.convergent k).den : ℝ) / (a.convergent (k + 1)).den ≤
+        D * (((a.convergent j).den : ℝ) / (a.convergent (j + 1)).den))
+    (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε < 1 / 2) :
+    ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧
+      ∀ k ∈ E, 100 < (a.convergent k).den →
+        ∃ Pset ⊆ Set.Icc (0 : ℝ) 1, MeasurableSet Pset ∧ ENNReal.ofReal (1 - ε) ≤ volume Pset ∧
+          ∀ t₀ ∈ Pset, ∀ t₁ ∈ Pset,
+            C₂ ≤ (∏ m ∈ Finset.Icc (-((a.convergent k).den : ℤ)) (-1),
+                    ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e (j * a * (t₁ + m))‖) /
+                  (∏ m ∈ Finset.Icc (1 : ℤ) (a.convergent k).den,
+                    ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e (j * a * (t₀ + m))‖) ∧
+            (∏ m ∈ Finset.Icc (-((a.convergent k).den : ℤ)) (-1),
+                    ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e (j * a * (t₁ + m))‖) /
+                  (∏ m ∈ Finset.Icc (1 : ℤ) (a.convergent k).den,
+                    ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e (j * a * (t₀ + m))‖) ≤ C₁ := by
+  sorry
+
+end HRTSym

@@ -17,3 +17,6 @@ Deliberate differences from the pinned source `source/arxiv-2607.26878v2-Revisio
 | R-5 | L1786-L1810 | route | a.e. independence by Tonelli recursion using only vertical-line independence, not three-point HRT. | same |
 | R-6 | L1183-L1202 | route | Corollary B degenerate cases via Theorem 3.1 and s-periodicity of |g|. | same |
 | R-7 | L998-L1006 | route | Mean ergodic step replaced by the cheapest Mathlib route (von Neumann mean ergodic theorem is in Mathlib). | same |
+| D-2 | L307-L325 | statement | Λ_{α,β} corollary assumes α ≠ 0, β ≠ 0 (needed for Cor B after dilation; not printed). | PROPOSED (freeze card) |
+| D-3 | L1730-L1747 | carrier | Besicovitch and Marstrand Props stated on ℝ × ℝ with the sup metric (bi-Lipschitz to Euclidean). | PROPOSED (freeze card) |
+| D-4 | L484, DZ (3) | statement | Condition (3) with j from 1 (as in the paper), quantified over all E, D; Lemma 4.1 quantified over all E, D satisfying (3). | PROPOSED (freeze card) |
