@@ -36,9 +36,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -63,9 +63,9 @@ DEPS: sec2#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L400-L408 | the relation is written for the normalized configuration Lambda (time points 0 and 1, frequencies 0,+-a at time 0 and +-v at time 1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -78,7 +78,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L408-L4
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L408-L408
 CONTRACT_ID: S2.relationNonzero
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: relation of sec2#relation-derive holds; G(g,.) of the equally spaced collinear (2,2) and (1,3) configurations are already known to be linearly independent
+SOURCE_HYPOTHESES: relation of sec2#relation-derive holds for the nontrivial dependence (contradiction hypothesis); Lambda normalized as in sec2#normalization
 SOURCE_QUANTIFIERS: same c1..d2 as in the relation
 SOURCE_CONCLUSION: c1,c2,c3,d1,d2 are all nonzero
 CONSTANT_SCOPE: none
@@ -93,13 +93,13 @@ EDGE: sec2#relation-derive | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relat
 EDGE: ext:demeter2012 | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L408-L408 | (2,2) configurations are resolved by DZ; a vanishing coefficient reduces to such a configuration
 EDGE: ext:heil1996 | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L408-L408 | collinear three-point configurations (equally spaced) are independent
 EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L408-L408 | Linnell covers collinear (1,3) type configurations with integer lattice structure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: the case-by-case reduction (which vanishing coefficient yields which (2,2) or (1,3) collinear equally spaced configuration, and the exact hypotheses of heil1996/linnell1999 used) is a single sentence. Cross-slice: lem:vanish (slice B, L1370) treats vanishing coefficients for the extended polynomial P_n; record only, no edge.
+NOTE: SOURCE_GAP: the case-by-case reduction (which vanishing coefficient yields which (2,2) or (1,3) collinear equally spaced configuration, and the exact hypotheses of heil1996/linnell1999 used) is a single sentence. Cross-slice: lem:vanish (slice B, L1370) treats vanishing coefficients for the extended polynomial P_n; record only, no edge. SOURCE_GAP (review slice-review-A): the vanishing cases are not all equally spaced collinear: c1=0 or c2=0/c3=0 leaves a general (2,2) set (covered by DZ Thm 1.4 for all (2,2)); d1=0 or d2=0 leaves 3 equally spaced collinear points plus 1 off-line point, a (3,1) set, which is not obviously Heil/Linnell; several coefficients vanishing simultaneously is also unaddressed. The known (2,2)/(1,3) independence results are proof ingredients carried by the ext DEPS, not statement hypotheses.
 
 NODE: sec2#relation
 KIND: display
@@ -121,9 +121,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation-derive | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L400-L408 | the display is the output of the derivation
 EDGE: sec2#relation-coeffs-nonzero | source/arxiv-2607.26878v2-Revision.tex#eq:ch3_relation@L408-L408 | the display records nonzero coefficients
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -136,7 +136,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec2-omega@L409-L430
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec2-omega@L409-L430
 CONTRACT_ID: S2.omegaA
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: relation sec2#relation holds off a null set N_0; P,Q are nonzero exponential polynomials (so have null zero sets); g nonzero in L2(R)
+SOURCE_HYPOTHESES: relation g P_*=g(.-1) Q holds off a null set N_0 (P_*=P of sec2#relation, or P_n of eq:ch6_relation); P_*,Q are nonzero exponential polynomials (so have null zero sets); g nonzero in L2(R)
 SOURCE_QUANTIFIERS: N_0 enlarged to contain zeros of P and Q; Omega=R minus union over m in Z of (N_0+m); then A
 SOURCE_CONCLUSION: Omega has full measure and is Z-invariant; on Omega the recurrence holds and P,Q != 0; g(t)=0 iff g(t-1)=0 on Omega; {t in Omega: g(t)!=0} is Z-invariant; A={t in Omega cap [0,1]: g(t)!=0} has positive measure
 CONSTANT_SCOPE: none
@@ -148,13 +148,13 @@ DEPS: sec2#relation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#sec2-omega@L409-L430 | N_0 is the exceptional set of the relation and P,Q nonvanishing is taken from the relation with nonzero coefficients
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Standard facts named, not nodes: zeros of a nonzero exponential polynomial are a null set (analytic zeros); countable union of null sets is null. Positivity of |A| uses g!=0 in L2 and Z-invariance (unstated one-line pigeonhole over integer translates).
+NOTE: Standard facts named, not nodes: zeros of a nonzero exponential polynomial are a null set (analytic zeros); countable union of null sets is null. Positivity of |A| uses g!=0 in L2 and Z-invariance (unstated one-line pigeonhole over integer translates). G1 (slice-review-B): contract read for any nonzero exponential polynomials P_*,Q with g P_*=g(.-1)Q a.e. (P_*=P for n=1; P_n in Section 4, L1401-L1405).
 
 NODE: sec2#decay-pointwise
 KIND: step
@@ -175,9 +175,9 @@ DEPS: sec2#omega
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#omega | source/arxiv-2607.26878v2-Revision.tex#sec2-decay-pointwise@L432-L442 | works inside the set A of positive measure produced there
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -202,9 +202,9 @@ DEPS: sec2#decay-pointwise
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#decay-pointwise | source/arxiv-2607.26878v2-Revision.tex#eq:L2decay@L443-L452 | Egorov applied to H_N converging pointwise on A of positive finite measure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -217,7 +217,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec2-good-set@L409-L462
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec2-good-set@L409-L462
 CONTRACT_ID: S2.goodSet
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: sec2#omega, eq:L2decay constructions; g nonzero in L2(R); G(g,Lambda) dependent with recurrence
+SOURCE_HYPOTHESES: g nonzero in L2(R); relation and its nonzero coefficients hold (Omega, A, S as constructed in the section) [P_*=P (n=1) or P_n (Section 4)]
 SOURCE_QUANTIFIERS: S subset A subset Omega cap [0,1] measurable of positive measure; then for t in S, n in Z
 SOURCE_CONCLUSION: S+Z subset Omega; recurrence holds on S+Z; g(t+n)!=0, P(t+n)!=0, Q(t+n)!=0 for t in S, n in Z; uniform decay eq:L2decay holds on S
 CONSTANT_SCOPE: none
@@ -229,14 +229,14 @@ DEPS: sec2#omega, eq:L2decay
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#omega | source/arxiv-2607.26878v2-Revision.tex#sec2-good-set@L454-L462 | S+Z subset Omega by Z-invariance of Omega and S subset A subset Omega; nonvanishing of g along orbits from invariance of the nonzero set of g
-EDGE: eq:L2decay | source/arxiv-2607.26878v2-Revision.tex#sec2-good-set@L443-L452 | the good set S is the Egorov set on which decay is uniform
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:L2decay | source/arxiv-2607.26878v2-Revision.tex#sec2-good-set@L454-L462 | the good set S is the Egorov set on which decay is uniform
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Packages the facts about Omega, A, S used later as "S as constructed in Section 2" (L850). Both eq:L2decay and sec2#good-set are canonical; slice B may depend on either.
+NOTE: Packages the facts about Omega, A, S used later as "S as constructed in Section 2" (L850). Both eq:L2decay and sec2#good-set are canonical; slice B may depend on either. G1 (slice-review-B): contract read for any nonzero exponential polynomials P_*,Q with g P_*=g(.-1)Q a.e. (P_*=P for n=1; P_n in Section 4, L1401-L1405).
 
 NODE: sec2#cf-setup
 KIND: definition
@@ -245,7 +245,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec2-cf-setup@L468-L497
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec2-cf-setup@L468-L497
 CONTRACT_ID: S2.cfSetup
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: alpha irrational; p_k/N_k regular continued fraction convergents of alpha; N_k<=N_{k+1}
+SOURCE_HYPOTHESES: alpha irrational (used with alpha=a>0 of Sec. 3); p_k/N_k regular continued fraction convergents of alpha; N_k<=N_{k+1}
 SOURCE_QUANTIFIERS: fix alpha; then choose infinite E subset N and D=D(alpha)>0; discard finitely many indices (N_k>100); then k in E and 0<delta<1/100
 SOURCE_CONCLUSION: facts p_kN_{k-1}-p_{k-1}N_k=(-1)^{k-1} and |alpha-p_k/N_k|<=1/(N_kN_{k+1}); E infinite and D with N_k/N_{k+1}<=D min_{1<=j<=k}N_j/N_{j+1} for k in E; N_k>100 on E; 1/M_k:=N_k^2|alpha-p_k/N_k|; N(alpha)={N_k:k in E}
 CONSTANT_SCOPE: E and D depend only on alpha; fixed once (witness choice) before epsilon, delta, N
@@ -253,19 +253,46 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:eq1, dz:eq2, dz:eq3
+DEPS: dz:eq1, dz:eq2, dz:eq3, prop2.1#reduce-mod-one
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:eq1 | source/arxiv-2607.26878v2-Revision.tex#sec2-cf-setup@L475-L478 | approximation bound ∣alpha-p_k/N_k∣<=1/(N_kN_{k+1}) is DZ eq (1)
 EDGE: dz:eq2 | source/arxiv-2607.26878v2-Revision.tex#sec2-cf-setup@L474-L476 | determinant identity is DZ eq (2)
 EDGE: dz:eq3 | source/arxiv-2607.26878v2-Revision.tex#sec2-cf-setup@L480-L486 | existence of infinite E and constant D with the ratio condition is DZ eq (3)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop2.1#reduce-mod-one | source/arxiv-2607.26878v2-Revision.tex#sec2-cf-setup@L468-L486 | dz:eq1/eq2/eq3 are stated for 0<alpha<1 while P uses them for any irrational a>0 (Fix an irrational alpha); the reduction mod 1 bridges this
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
+REVIEWER: slice-review-A
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Source: this is "recalled" from DZ, not reproved. DZ states these for 0<alpha<1; P uses them for alpha=a>0 irrational (denominators N_k are unchanged by integer shift; p_k shifts accordingly). Uses only N_k<=N_{k+1}. The choice of E,D is a nonconstructive witness; "discarding finitely many indices" keeps (3) for the remaining k since the min is over all j<=k. SOURCE_GAP: reduction from irrational alpha>0 to {alpha} in (0,1) is not stated; see prop2.1#reduce-mod-one.
+
+NODE: prop2.1#reduce-mod-one
+KIND: step
+TITLE: Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#prop2.1@L468-L507
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#rem:parity@L508-L512
+CONTRACT_ID: S2.prop21.reduceModOne
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: alpha irrational (alpha>0 arbitrary, as used with alpha=a in Sec. 3); theta={alpha}; p_k/N_k convergents of alpha
+SOURCE_QUANTIFIERS: alpha, then theta={alpha}; then k, x
+SOURCE_CONCLUSION: alpha and theta have the same convergent denominators N_k (p_k(alpha)=p_k(theta)+N_k floor(alpha)); prod_{n=1}^N|e^{2 pi i x}-e^{2 pi i alpha n}| = prod_{n=1}^N|e^{2 pi i x}-e^{2 pi i theta n}| and <x-n alpha>=<x-n theta>, so condition (3) for E,D and the separation hypothesis are identical for alpha and theta, putting P's setting in the range 0<alpha<1 required by dz:prop2.1
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: slice-review-A
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Source: this is "recalled" from DZ, not reproved. DZ states these for 0<alpha<1; P uses them for alpha=a>0 irrational (denominators N_k are unchanged by integer shift; p_k shifts accordingly). Uses only N_k<=N_{k+1}. The choice of E,D is a nonconstructive witness; "discarding finitely many indices" keeps (3) for the remaining k since the min is over all j<=k.
+NOTE: SOURCE_GAP: P never states this reduction for the odd case (it appears only implicitly in rem:parity, which sets theta={alpha} at L510). Needed because dz:prop2.1 (frozen) assumes 0<alpha<1 while Sec. 3 applies Prop 2.1 with alpha=a>0 arbitrary irrational (eq:circle-bounds, L666-L684). Proposed by reviewer slice-review-A; consumers: sec2#cf-setup, prop2.1, rem:parity.
 
 NODE: rem:parity#beta-cf
 KIND: step
@@ -286,9 +313,9 @@ DEPS: sec2#cf-setup
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L509-L522 | works with the convergent denominators N_k of alpha and the set E
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -314,13 +341,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: rem:parity#beta-cf | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L519-L528 | the index shift and denominator identification come from the continued fraction of beta
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L522-L528 | the condition being transferred is the defining condition of E
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Brief assertion: the min over j<=k now includes at most a bounded number of extra/missing initial ratios (1 or two inserted terms), so D only changes by a bounded factor; this detail is not spelled out. Treated as a step because it is the E-membership hypothesis needed to invoke dz:prop2.1 for beta (witness choice of larger D).
+NOTE: SOURCE_GAP: Brief assertion: the min over j<=k now includes at most a bounded number of extra/missing initial ratios (1 or two inserted terms), so D only changes by a bounded factor; this detail is not spelled out. Treated as a step because it is the E-membership hypothesis needed to invoke dz:prop2.1 for beta (witness choice of larger D). (review slice-review-A: the claim that successive denominator ratios agree after the index shift and that the defining condition of E remains valid after increasing D, L519-L528, is an asserted bridge; shift +1 adds the ratio 1/a1 to the min, shift -1 drops the j=1 ratio; both fine by hand.)
 
 NODE: rem:parity#conjugation
 KIND: step
@@ -337,17 +364,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: rem:parity#beta-cf
+DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-EDGE: rem:parity#beta-cf | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L529-L538 | uses e^{2 pi i beta n} = conj of e^{2 pi i alpha n} because beta=-alpha mod 1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Complex conjugation: |z-w|=|conj z - conj w|, e^{-2 pi i x}=e^{2 pi i y}.
+NOTE: Complex conjugation: |z-w|=|conj z - conj w|, e^{-2 pi i x}=e^{2 pi i y}. (review slice-review-A: rem:parity#beta-cf not consumed; only beta=1-{alpha} restated in hypotheses is used.)
 
 NODE: rem:parity#grid
 KIND: step
@@ -364,17 +390,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: rem:parity#beta-cf
+DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-EDGE: rem:parity#beta-cf | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L539-L545 | <y-n beta>=<x-n alpha> needs beta=-alpha mod 1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Routine but explicitly stated and needed to apply the odd-index estimate to y.
+NOTE: Routine but explicitly stated and needed to apply the odd-index estimate to y. (review slice-review-A: rem:parity#beta-cf not consumed; only beta=1-{alpha} restated in hypotheses is used.)
 
 NODE: rem:parity
 KIND: claim
@@ -384,14 +409,14 @@ PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#rem:parity@L508-L547
 CONTRACT_ID: S2.parity
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: alpha irrational; E,D as in sec2#cf-setup; k in E even; N=N_k>100; 0<delta<1/100; x in [0,1] with min{<x>/N,<x-n alpha>,<x-n/N>:1<=n<=N}>=delta/N
-SOURCE_QUANTIFIERS: alpha, E,D, then k in E (even), delta, x
+SOURCE_QUANTIFIERS: alpha, E, D, delta; exists constants c1,c2>0; for all even k in E with N=N_k>100; for all x in [0,1] satisfying the separation hypothesis
 SOURCE_CONCLUSION: prod_{n=1}^N |e^{2 pi i x}-e^{2 pi i alpha n}| ~_delta 1 with constants independent of N
 CONSTANT_SCOPE: constants depend only on delta (and alpha, D), not on N,k,x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1, rem:parity#beta-cf, rem:parity#index-shift, rem:parity#conjugation, rem:parity#grid
+DEPS: dz:prop2.1, rem:parity#beta-cf, rem:parity#index-shift, rem:parity#conjugation, rem:parity#grid, prop2.1#reduce-mod-one
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1 | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L544-L546 | the odd-index estimate is applied to beta and y
@@ -399,9 +424,10 @@ EDGE: rem:parity#beta-cf | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L50
 EDGE: rem:parity#index-shift | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L519-L528 | E-condition transfers so the odd-index proposition applies at the shifted index
 EDGE: rem:parity#conjugation | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L529-L538 | reduces the product for alpha to that for beta
 EDGE: rem:parity#grid | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L539-L545 | separation hypothesis for y holds
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop2.1#reduce-mod-one | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L510-L512 | theta={alpha} in (0,1) is the setting of the frozen anchor; the conjugation identity starts from alpha itself
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -410,31 +436,32 @@ NOTE: Anchor-consumption: dz:prop2.1 is the frozen DZ statement for odd k and 0<
 NODE: prop2.1
 KIND: proposition
 TITLE: P Proposition 2.1 (product estimate; cited from DZ, all indices k in E)
-STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#prop2.1@L501-L507
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#prop2.1@L501-L505
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#rem:parity@L508-L547
 CONTRACT_ID: S2.prop21
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: alpha irrational with E,D as in sec2#cf-setup; k in E; N=N_k>100; p=p_k; M=M_k; 0<delta<1/100; x in [0,1] with min{<x>/N,<x-n alpha>,<x-n/N>:1<=n<=N}>=delta/N
-SOURCE_QUANTIFIERS: alpha, (E,D), then k in E, delta, x
+SOURCE_QUANTIFIERS: alpha, E, D, delta; exists c1,c2>0; for all k in E with N_k>100; for all x in [0,1] satisfying the separation hypothesis
 SOURCE_CONCLUSION: prod_{n=1}^N |e^{2 pi i x}-e^{2 pi i alpha n}| ~_delta 1 (two-sided bound with constants depending on delta, alpha, D but not on N,k,x)
 CONSTANT_SCOPE: implicit constants depend on delta and the fixed data of alpha (E,D) only; independent of N (DZ Remark 2.2)
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1, rem:parity, sec2#cf-setup
+DEPS: dz:prop2.1, rem:parity, sec2#cf-setup, prop2.1#reduce-mod-one
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1 | source/arxiv-2607.26878v2-Revision.tex#prop2.1@L501-L507 | DZ Proposition 2.1 gives the odd-index case
 EDGE: rem:parity | source/arxiv-2607.26878v2-Revision.tex#rem:parity@L508-L547 | P states the proposition for all k in E; even indices are obtained via the parity remark
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#prop2.1@L501-L507 | N_k,p_k,M_k,E,D are those of the continued-fraction setup
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop2.1#reduce-mod-one | source/arxiv-2607.26878v2-Revision.tex#prop2.1@L501-L505 | use of dz:prop2.1 for alpha>1 requires the reduction to {alpha}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: P cites DZ Prop 2.1 but states it without oddness; the even case is justified only by rem:parity. DZ states it for 0<alpha<1; P applies it with alpha=a>0 (reduction mod 1 implicit).
+NOTE: P cites DZ Prop 2.1 but states it without oddness; the even case is justified only by rem:parity. DZ states it for 0<alpha<1; P applies it with alpha=a>0 (reduction mod 1 implicit). SOURCE_GAP: odd case needs alpha in (0,1); P applies it to arbitrary irrational alpha>0 with no reduction. The odd/even split (dz:prop2.1 for odd k, rem:parity for even k) is a legitimate conjunction: both cases are needed to cover all k in E.
 
 NODE: Sec3#factorization
 KIND: step
@@ -455,9 +482,9 @@ DEPS: sec2#relation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#Sec3@L589-L600 | P and its nonzero coefficients c2,c3 are those of the recurrence
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -481,9 +508,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -509,9 +536,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#circle-measure-Ca | source/arxiv-2607.26878v2-Revision.tex#Sec3@L649-L665 | transfers the measure bound for B-tilde through t->{+-(s_j-at)} with factor C_a each (two sets give 2 C_a)
 EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L602-L610 | rho_j=e^{2 pi i s_j} is a root from the factorization
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -537,9 +564,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#circle-bad-sets | source/arxiv-2607.26878v2-Revision.tex#Sec3@L666-L668 | t outside B_{delta,j,N} means exactly that u and v are outside B-tilde, i.e. satisfy the separation condition
 EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L602-L610 | rewrites each factor with the root rho_j of modulus one
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -566,9 +593,9 @@ ROUTE_FOR: -
 EDGE: prop2.1 | source/arxiv-2607.26878v2-Revision.tex#Sec3@L676-L684 | applied to u and v with alpha=a to bound each forward product
 EDGE: Sec3#circle-reduce | source/arxiv-2607.26878v2-Revision.tex#Sec3@L666-L675 | supplies the rewrite and the hypotheses of Prop 2.1 for u,v
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec3@L611-L615 | N=N_k with k in E and N_k>100 as required by the proposition
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -583,7 +610,7 @@ CONTRACT_ID: S2.Sec3.offcircleSetup
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: |rho_j| != 1; phi_j(x)=log|e^{2 pi i x}-rho_j|; N=N_k in N(a); p=p_k
 SOURCE_QUANTIFIERS: j in J_2 then N in N(a)
-SOURCE_CONCLUSION: phi_j is C^1 and 1-periodic on R; L_j=||phi_j||_inf<=2 pi/|1-|rho_j||; I_j=int_0^1 phi_j; |a-p/N|<=1/(N N_{k+1})<=1/N^2 and gcd(p,N)=1
+SOURCE_CONCLUSION: phi_j is C^1 and 1-periodic on R; L_j=||phi_j'||_inf<=2 pi/|1-|rho_j||; I_j=int_0^1 phi_j; |a-p/N|<=1/(N N_{k+1})<=1/N^2 and gcd(p,N)=1
 CONSTANT_SCOPE: L_j, I_j depend only on rho_j; no dependence on N
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -594,9 +621,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec3@L698-L706 | approximation bound ∣a-p_k/N_k∣<=1/(N_kN_{k+1}) and N_k<=N_{k+1} give 1/N^2; coprimality of convergent numerators and denominators
 EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L687-L692 | rho_j is a root from the factorization
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -621,9 +648,9 @@ DEPS: Sec3#offcircle-setup
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#offcircle-setup | source/arxiv-2607.26878v2-Revision.tex#Sec3@L707-L720 | uses periodicity, L_j and I_j, and coprimality of p and N
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -648,9 +675,9 @@ DEPS: Sec3#offcircle-setup
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#offcircle-setup | source/arxiv-2607.26878v2-Revision.tex#Sec3@L721-L735 | uses the Lipschitz constant L_j and the bound ∣a-p/N∣<=1/N^2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -676,9 +703,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:riemsum | source/arxiv-2607.26878v2-Revision.tex#Sec3@L736-L743 | first of two terms in the triangle inequality
 EDGE: eq:riemansumcomponent | source/arxiv-2607.26878v2-Revision.tex#Sec3@L736-L743 | second term in the triangle inequality
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -703,9 +730,9 @@ DEPS: Sec3#offcircle-sum-bound
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#offcircle-sum-bound | source/arxiv-2607.26878v2-Revision.tex#Sec3@L744-L758 | apply sum bound at (t_0,+1) and (t_1,-1), subtract, exponentiate (∣prod∣=exp of sum of phi_j)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -726,13 +753,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec3#circle-bad-sets
+DEPS: Sec3#circle-bad-sets, Sec3#factorization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#circle-bad-sets | source/arxiv-2607.26878v2-Revision.tex#Sec3@L774-L781 | union bound over ∣J_1∣<=2 bad sets of measure at most 12 C_a delta each
-TOPOLOGY_STATUS: PROPOSED
+EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L760-L766 | J_1 (indices with modulus-1 roots) is defined from the roots rho_j of the factorization
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -760,9 +788,9 @@ EDGE: Sec3#factorization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L795-L797
 EDGE: eq:circle-bounds | source/arxiv-2607.26878v2-Revision.tex#Sec3@L798-L805 | bounds on R_{j,N} for j in J_1 by p_2/p_1 and p_1/p_2
 EDGE: eq:offcircle-ratio-2 | source/arxiv-2607.26878v2-Revision.tex#Sec3@L806-L811 | bounds on R_{j,N} for j in J_2
 EDGE: Sec3#combine-delta | source/arxiv-2607.26878v2-Revision.tex#Sec3@L782-L784 | t_0,t_1 in P(N) places both outside every circle-case bad set B_{delta,j,N}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -771,11 +799,11 @@ NOTE: Dependence of p_1^{(j)},p_2^{(j)} on delta (hence epsilon) is what makes C
 NODE: Sec3
 KIND: lemma
 TITLE: Lemma 2.4 (Sec3): uniform ratio bound for P along forward and backward orbits
-STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#Sec3@L572-L584
-PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#Sec3@L586-L835
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#Sec3@L572-L582
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#Sec3@L587-L834
 CONTRACT_ID: S2.Sec3
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: a not in Q; P as in eq:ch3_relation; N(a) subset N the infinite set of denominators N_k, k in E, N_k>100 (from Prop 2.1)
+SOURCE_HYPOTHESES: a not in Q; P as in eq:ch3_relation; N(a) subset N the infinite set of denominators N_k, k in E, N_k>100 (from Prop 2.1); a>0 (normalization of sec2#normalization; used in C_a=ceil(a)/a)
 SOURCE_QUANTIFIERS: a; then epsilon in (0,1/2); then constants C_1,C_2>0; then for each N in N(a) a set P(N) subset [0,1]; then all t_0,t_1 in P(N)
 SOURCE_CONCLUSION: exist C_1,C_2>0 depending only on epsilon,c_1,c_2,c_3,a (not N), and for each N in N(a) a set P(N) subset [0,1] with |P(N)|>=1-epsilon such that for all N in N(a), t_0,t_1 in P(N): C_2 <= prod_{n=-N}^{-1}|P(t_1+n)| / prod_{n=1}^N|P(t_0+n)| <= C_1
 CONSTANT_SCOPE: C_1,C_2 depend only on epsilon,c_1,c_2,c_3,a and precede N; P(N) may depend on N
@@ -783,16 +811,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec3#combine-delta, Sec3#combine-constants, sec2#relation, sec2#cf-setup
+DEPS: Sec3#combine-delta, Sec3#combine-constants, sec2#relation, sec2#cf-setup, sec2#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3#combine-delta | source/arxiv-2607.26878v2-Revision.tex#Sec3@L760-L781 | supplies the sets P(N) and the bound ∣P(N)∣>=1-epsilon
 EDGE: Sec3#combine-constants | source/arxiv-2607.26878v2-Revision.tex#Sec3@L782-L834 | supplies C_1,C_2 and the two-sided bound for t_0,t_1 in P(N)
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#Sec3@L572-L584 | P and its coefficients are those of eq:ch3_relation
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec3@L572-L584 | N(a) is the set of denominators defined in the cf-setup
-TOPOLOGY_STATUS: PROPOSED
+EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#Sec3@L649-L662 | C_a=ceil(a)/a requires a>0; the lemma text itself prints only a not in Q
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -805,7 +834,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sequence@L836-L838
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sequence@L836-L838
 CONTRACT_ID: S2.sequence
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: C_1,C_2 independent of N (Sec3); eq:L2decay holds along the full sequence in Z
+SOURCE_HYPOTHESES: C_1,C_2 independent of N (Sec3, or Sec6 for P_n); eq:L2decay holds along the full sequence in Z
 SOURCE_QUANTIFIERS: subsequence of N(a)
 SOURCE_CONCLUSION: it suffices to contradict eq:L2decay along a subsequence of N(a), since eq:L2decay holds along every subsequence
 CONSTANT_SCOPE: none
@@ -818,9 +847,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#sequence@L836-L838 | N-independence of C_1,C_2 lets the argument be run along any subsequence
 EDGE: eq:L2decay | source/arxiv-2607.26878v2-Revision.tex#sequence@L836-L838 | a limit along all integers is a limit along every subsequence of N(a)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-A
-REVIEWER: -
+REVIEWER: slice-review-A
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -841,7 +870,7 @@ FROZEN_FILE: HRTSym/Frozen/Thm31.lean
 FROZEN_DECL: HRTSym.thm31
 FROZEN_ANCHOR_ID: Thm31_v1
 FROZEN_ABI_SHA256: ec1a2be106f1eeef6c371be403a03b2623dcd8a2e55e226e8be65b6fd28d544f
-DEPS: sec2#normalization, thm:32#case-split, subsec3.1, subsec3.2, subsec3.3, ext:okoudjou2019.thm6
+DEPS: sec2#normalization, thm:32#case-split, subsec3.1, subsec3.2, subsec3.3, thm:32#case-a-rational
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L851-L860 | theorem is proved for the normalized (a,b>0, dilated) configuration; regimes are stated in normalized a,b,v=ab
@@ -849,14 +878,14 @@ EDGE: thm:32#case-split | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855
 EDGE: subsec3.1 | source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L868-L886 | regime (1): b rational
 EDGE: subsec3.2 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L889-L975 | regime (2): a,b irrational, v rational
 EDGE: subsec3.3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L979-L1133 | regime (3): a,b,v irrational
-EDGE: ext:okoudjou2019.thm6 | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L858-L860 | cases of the (3,2) configuration settled in the cited paper are used for the residual case a rational
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:32#case-a-rational | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860 | residual regime a rational (any b) is the part attributed to the cited paper; modeled as its own step
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Statement prints Lambda where Lambda_0 is meant (Lambda is the normalized configuration of Section 2). FROZEN anchor ThmA 31 identity only.
+NOTE: Statement prints Lambda where Lambda_0 is meant (Lambda is the normalized configuration of Section 2). FROZEN anchor ThmA 31 identity only. SOURCE_GAP: which cases OP19 settles is not printed (L858-L860); the a-rational regime is read by complement and modeled by thm:32#case-a-rational (project route R-1).
 
 NODE: thm:32#case-split
 KIND: step
@@ -867,7 +896,7 @@ CONTRACT_ID: B.thm32.casesplit
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: a,b>0, v=ab; regimes: (R0) a rational; (R1) a irrational, b rational; (R2) a,b irrational, v rational; (R3) a,b,v irrational
 SOURCE_QUANTIFIERS: forall a,b>0
-SOURCE_CONCLUSION: every a,b>0 lies in exactly one of R0,R1,R2,R3 (if a irrational and b irrational then v rational gives R2, else R3)
+SOURCE_CONCLUSION: every a,b>0 lies in at least one of R0,R1,R2,R3 (R0 := a rational, the residual regime attributed to OP19 by complement, L857-L860; if a irrational and b rational then R1, if a,b irrational and v rational then R2, else R3)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -877,13 +906,40 @@ DEPS: sec2#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860 | parameters a,b>0 come from the normalization
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: SOURCE_GAP: the source never states which cases ext:okoudjou2019.thm6 settles; the text lists only regimes (1)-(3) as left open, so the residual case is read as a rational (any b). Wording 'Together with the cases settled in [OP]' (L859). Note sec4#case4 (n=1) would also prove a rational, b irrational; that alternative is not modeled. Exhaustion is elementary logic.
+
+NODE: thm:32#case-a-rational
+KIND: step
+TITLE: Residual regime R0 (a rational, any b>0, a>0) of Theorem 3.1
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L855-L860
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L858-L860
+CONTRACT_ID: B.thm32.caseA
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: 0 != g in L^2(R); normalized Lambda with a,b>0, a rational, v=ab
+SOURCE_QUANTIFIERS: forall nonzero g; forall a in Q, b>0
+SOURCE_CONCLUSION: G(g,Lambda) linearly independent
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: ext:okoudjou2019.thm6
+ROUTES: -
+ROUTE_FOR: -
+EDGE: ext:okoudjou2019.thm6 | source/arxiv-2607.26878v2-Revision.tex#sec3-intro@L858-L860 | cases of the (3,2) configuration settled in the cited paper are used for the residual a-rational regime
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: slice-review-B
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP: P attributes the a-rational regime to ext:okoudjou2019.thm6 only by complement (L267-L269, L855-L858); see project route R-1
 
 NODE: eq:ch4_ab_modulus
 KIND: display
@@ -905,9 +961,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#eq:ch4_ab_modulus@L861-L865 | taking moduli of the recurrence
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#eq:ch4_ab_modulus@L861-L865 | recurrence holds on S+Z (S+Z subset Omega)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -932,13 +988,13 @@ DEPS: sec2#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L871-L874 | form of the normalized configuration Lambda
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Routine but isolates the exact hypothesis of Linnell's theorem; also reused in sec4#case1.
+NOTE: Routine but isolates the exact hypothesis of Linnell's theorem. NOT reused in Section 4: sec4#case1 prints its own lattice inclusion for Lambda^_n (sec4#case1#lattice).
 
 NODE: subsec3.1
 KIND: claim
@@ -947,7 +1003,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L868-L870
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L870-L886
 CONTRACT_ID: B.subsec31
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: 0!=g in L^2(R); normalized Lambda; b rational (a>0)
+SOURCE_HYPOTHESES: 0!=g in L^2(R); normalized Lambda; b rational (a>0); a irrational (printed in heading L868, unused in the proof L870-L886)
 SOURCE_QUANTIFIERS: forall g; a,b>0, b rational
 SOURCE_CONCLUSION: G(g,Lambda) linearly independent
 CONSTANT_SCOPE: none
@@ -960,9 +1016,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.1#lattice | source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L871-L882 | lattice inclusion
 EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#subsec3.1@L882-L885 | Linnell: finite subset of full-rank lattice gives independence for nonzero L^2 g
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -988,9 +1044,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#eq:q-periodic@L892-L898 | Q is the two-term factor of the recurrence
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#eq:q-periodic@L892-L898 | S+Z contains no zero of Q
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1003,7 +1059,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L915
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L915
 CONTRACT_ID: B.subsec32.select
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: a irrational; epsilon<∣S∣/2; sets P(N_l) from Sec3 with measure >=1-epsilon, N={N_l}
+SOURCE_HYPOTHESES: a irrational; v=p/q, p,q coprime (q defines the residue classes, L891, L910-L915); epsilon<|S|/2; a family P_*(N_l) of measurable subsets of [0,1] with measure >=1-epsilon, N={N_l} (the sets P(N_l) of Sec3 for n=1; P_n(N_l) of Sec6 in Section 4)
 SOURCE_QUANTIFIERS: fixed epsilon; N enumerated N_l
 SOURCE_CONCLUSION: exists t0 in S, infinite L subset N, r in {0..q-1} with t0 in S cap P(N_l), N_l=k_l q+r, k_l->infinity along L
 CONSTANT_SCOPE: none
@@ -1017,13 +1073,13 @@ ROUTE_FOR: -
 EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L906 | sets P(N_l) of measure >=1-epsilon give ∣S cap P(N_l)∣>=∣S∣-epsilon>0
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L906 | S has positive measure
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L911-L915 | working along a subsequence of N is harmless
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Reverse Fatou (∣limsup A_l∣>=limsup∣A_l∣ on finite measure) and pigeonhole on residues named here; textbook facts.
+NOTE: Reverse Fatou (∣limsup A_l∣>=limsup∣A_l∣ on finite measure) and pigeonhole on residues named here; textbook facts. G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case2#select, sec4#case4#select say "using the point-and-residue subsequence selection from Section 3.2" L1426-L1432, L1494).
 
 NODE: subsec3.2#orbit
 KIND: step
@@ -1032,7 +1088,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:4.1.2forward@L917-L9
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:4.1.2forward@L917-L944
 CONTRACT_ID: B.subsec32.orbit
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: t0 in S; recurrence modulus holds on S+Z; N=N_l
+SOURCE_HYPOTHESES: t0 in S; P_* a function nonvanishing on S+Z and Q with |P_*(t) g(t)|=|Q(t) g(t-1)| on S+Z (P_*=P for n=1, P_*=P_n in Section 4); N=N_l
 SOURCE_QUANTIFIERS: l in L
 SOURCE_CONCLUSION: eqs 4.1.2forward, 4.1.2backward and their product (4.1.2backfor), separating ∣P(t0)∣
 CONSTANT_SCOPE: none
@@ -1044,13 +1100,13 @@ DEPS: eq:ch4_ab_modulus
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:ch4_ab_modulus | source/arxiv-2607.26878v2-Revision.tex#eq:4.1.2forward@L917-L931 | iterating the modulus relation forward and backward along the orbit of t0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (L1434 "the same orbit iteration"; sec4#case2#lower-bound, sec4#case4#orbit use P_n).
 
 NODE: subsec3.2#block-cancel
 KIND: step
@@ -1059,9 +1115,9 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L945-L955
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L945-L955
 CONTRACT_ID: B.subsec32.blockcancel
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: ∣Q∣ q-periodic; N_l=k_l q+r with r fixed
+SOURCE_HYPOTHESES: h an arbitrary positive q-periodic function on S+Z (h=|Q| in Section 3.2 and case (2); h=|P_n| in case (4), "roles exchanged"); N_l=k_l q+r with r fixed
 SOURCE_QUANTIFIERS: l in L
-SOURCE_CONCLUSION: prod_{j=0}^{N_l}∣Q(t0+j)∣ / prod_{j=-N_l}^{-1}∣Q(t0+j)∣ = prod_{j=0}^{r}∣Q(t0+j)∣ / prod_{j=-r}^{-1}∣Q(t0+j)∣, positive and independent of l
+SOURCE_CONCLUSION: prod_{j=0}^{N_l} h(t0+j) / prod_{j=-N_l}^{-1} h(t0+j) = prod_{j=0}^{r} h(t0+j) / prod_{j=-r}^{-1} h(t0+j), positive and independent of l (in Section 3.2 h=|Q|)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -1072,13 +1128,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.2#periodicity | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L945-L955 | complete q-blocks cancel
 EDGE: subsec3.2#select | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L945-L955 | residue r fixed along L
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case4#P-cancel EDGE: same block cancellation with the roles of P and Q exchanged, L1532-L1542).
 
 NODE: subsec3.2#lower-bound
 KIND: step
@@ -1102,9 +1158,9 @@ EDGE: subsec3.2#orbit | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L956-L
 EDGE: subsec3.2#block-cancel | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L956-L962 | Q-ratio is a fixed positive constant
 EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L956-L958 | P-ratio bounded below by C2 since t0 in P(N_l) (t0=t1)
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L968-L969 | nonvanishing of g,P,Q on S+Z gives c_*>0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1133,9 +1189,9 @@ EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L969-L97
 EDGE: subsec3.2#select | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L900-L915 | choice of t0, L, r
 EDGE: subsec3.2#lower-bound | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L956-L968 | fixed positive lower bound
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#subsec:3.2@L969-L972 | contradiction along subsequence L suffices
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1160,9 +1216,9 @@ DEPS: sec2#relation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L981-L987 | coefficients d1,d2 are nonzero (Section 2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1189,9 +1245,9 @@ ROUTE_FOR: -
 EDGE: subsec3.3#Q-polar | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L993-L996 | theta' defining F_n
 EDGE: ext:mean-ergodic | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L997-L1004 | Cesaro averages of ∣S cap F_n^{-1}(S)∣ tend to ∣S∣^2
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L997-L1004 | S has positive measure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1204,7 +1260,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1012-L1034
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1012-L1034
 CONTRACT_ID: B.subsec33.selectpoints
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: epsilon<∣A∣/4; sets P(N) from Sec3; G_N=P(N) cap F^{-1}P(N)
+SOURCE_HYPOTHESES: epsilon<|A|/4; a family P_*(N) of measurable subsets of [0,1] with measure >=1-epsilon (P(N) of Sec3 for n=1; P_n(N) of Sec6 in Section 4); G_N=P_*(N) cap F^{-1}P_*(N)
 SOURCE_QUANTIFIERS: fixed epsilon
 SOURCE_CONCLUSION: t0 in A, infinite N_{t0} subset N with t0 in G_N, t1=F(t0) in S, integer m>=0 (m=floor(...)), N>m on N_{t0}; t0,t1 both in P(N)
 CONSTANT_SCOPE: none
@@ -1217,13 +1273,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.3#choose-n | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1012-L1031 | F, A and n'>theta'+v (gives m>=0)
 EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1012-L1017 | P(N) measure >=1-epsilon, so ∣G_N∣>=1-2 epsilon by measure preservation
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Reverse Fatou, floor identity m>=0 are routine; same pattern as subsec3.2#select.
+NOTE: Reverse Fatou, floor identity m>=0 are routine; same pattern as subsec3.2#select. G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#points L1452-L1458 "using P_n(N) in place of P(N) and Lemma Sec6 in place of Lemma Sec3").
 
 NODE: subsec3.3#lem-ratio
 KIND: step
@@ -1245,9 +1301,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#eq:lem-ratio@L1035-L1041 | application with distinct points t0,t1 in P(N)
 EDGE: subsec3.3#select-points | source/arxiv-2607.26878v2-Revision.tex#eq:lem-ratio@L1035-L1041 | t0,t1 in P(N) for N in N_{t0}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1268,19 +1324,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: subsec3.3#Q-polar, subsec3.3#select-points, ext:demeter2010
+DEPS: subsec3.3#Q-polar, subsec3.3#select-points
 ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.3#Q-polar | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1049-L1052 | reality of r1,r2 makes ∣r1+r2e^{i phi}∣ even in phi
 EDGE: subsec3.3#select-points | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1043-L1048 | definitions of t1 and m
-EDGE: ext:demeter2010 | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L988-L990 | conjugate trick
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: The identity is fully derived at L1043-L1052; L988-L990 only attributes the name "conjugate trick" to Demeter (demeter2010linear); citation kept as attribution only.
 
 NODE: subsec3.3#orbit-identities
 KIND: step
@@ -1289,7 +1344,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1055-L1095
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1055-L1095
 CONTRACT_ID: B.subsec33.orbit
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: N in N_{t0}, N>m; K=(prod_{j=0}^{m}∣Q(t1+j)∣)^{-1}
+SOURCE_HYPOTHESES: N in N_{t0}, N>m; K=(prod_{j=0}^{m}|Q(t1+j)|)^{-1}; P_* any function with |P_* g(t)|=|Q g(t-1)| on S+Z (P for n=1; P_n in Section 4, L1465-L1469)
 SOURCE_QUANTIFIERS: N in N_{t0}
 SOURCE_CONCLUSION: ∣g(t0+N)∣∣g(t1-N+m-1)∣ = ∣g(t0-1)∣∣g(t1-1)∣/K * prod_{-N+m}^{-1}∣P(t1+j)∣ / prod_0^N∣P(t0+j)∣
 CONSTANT_SCOPE: none
@@ -1303,13 +1358,13 @@ ROUTE_FOR: -
 EDGE: eq:ch4_ab_modulus | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1056-L1071 | iterating forward from t0 and backward from t1
 EDGE: subsec3.3#conjugate-identity | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1072-L1085 | equates the Q-products at t0 and t1 up to the fixed factor K
 EDGE: subsec3.3#select-points | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1056-L1058 | N in N_{t0}, N>m
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#boundary-estimate).
 
 NODE: subsec3.3#boundary-estimate
 KIND: step
@@ -1318,7 +1373,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1097-L1125
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1097-L1125
 CONTRACT_ID: B.subsec33.boundary
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: ∣∣P∣∣_inf finite; eq:lem-ratio; m fixed
+SOURCE_HYPOTHESES: ||P_*||_inf finite (P for n=1, P_n in Section 4); eq:lem-ratio with C2 (Sec3 for n=1, Sec6 in Section 4); m fixed
 SOURCE_QUANTIFIERS: N in N_{t0}
 SOURCE_CONCLUSION: ∣g(t0+N)∣∣g(t1-N+m-1)∣ >= C2∣g(t0-1)∣∣g(t1-1)∣/(K∣∣P∣∣_inf^m ∣P(t0)∣)=:c_*>0
 CONSTANT_SCOPE: none
@@ -1326,19 +1381,20 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: subsec3.3#orbit-identities, subsec3.3#lem-ratio, sec2#good-set
+DEPS: subsec3.3#orbit-identities, subsec3.3#lem-ratio, sec2#good-set, subsec3.3#select-points
 ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.3#orbit-identities | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1097-L1117 | starting identity thm2final
 EDGE: subsec3.3#lem-ratio | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1109-L1116 | ratio >= C2 after separating ∣P(t0)∣
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1126-L1127 | nonvanishing of g,P,Q on S+Z gives c_*>0
-TOPOLOGY_STATUS: PROPOSED
+EDGE: subsec3.3#select-points | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1097-L1100 | m and N>m are fixed by the selection of t0,t1; used directly in the estimate
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Omitted m boundary factors bounded by ∣∣P∣∣_inf^m (m=0 empty product).
+NOTE: Omitted m boundary factors bounded by ∣∣P∣∣_inf^m (m=0 empty product). G1 (review slice-review-B): contract generalized from the n=1 objects to the abstract form so that Section 4 can consume it (sec4#case3#boundary-estimate L1465-L1469 "the corrected boundary-factor estimate").
 
 NODE: subsec3.3
 KIND: claim
@@ -1362,9 +1418,9 @@ EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L979-L98
 EDGE: subsec3.3#boundary-estimate | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1117-L1125 | fixed positive lower bound
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1127-L1131 | decay at t0,t1 in S with m fixed
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#subsec:3.3@L1127-L1131 | contradiction along N_{t0} suffices
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1379,7 +1435,7 @@ CONTRACT_ID: B.corB.coefnorm
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: g real nonzero; Lambda~ four distinct points; dependence of G(g,Lambda~)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: after normalizing, T_s g = c1 g + c2 M_1 g + c3 M_b T_a g with (c2,c3) != (0,0)
+SOURCE_CONCLUSION: after normalizing the coefficient of T_s g to 1, T_s g = c1 g + c2 M_1 g + c3 M_b T_a g with all of c1,c2,c3 nonzero (each 3-subset of the four distinct points {(0,0),(0,1),(s,0),(a,b)} is independent, L1171-L1172, L1598)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -1389,20 +1445,20 @@ DEPS: ext:okoudjou2019.cor4, ext:heil1996, ext:linnell1999
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:okoudjou2019.cor4 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1168-L1171 | restriction principle for extension of three-point systems
-EDGE: ext:heil1996 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1174 | independence of three distinct time-frequency shifts
-EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1174 | three-point (collinear) independence
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:heil1996 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1174 | Heil-Ramanathan-Topiwala: collinear triples and systems with at most three shifts; every 3-subset gives independence
+EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1171-L1174 | Linnell covers noncollinear triples (lie in a full-rank lattice)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (minor): proof text L1194 assumes nonzero c1,c2,c3, whereas the discussion only justifies a nonzero coefficient for T_s g; only (c2,c3)!=(0,0) is needed for nontriviality of the five-point relation. The three-point independence needed (g, M_1 g, M_b T_a g without the T_s g term) is cited, not proved.
+NOTE: SOURCE_GAP: role of OP19 Cor.4 not derivable from the printed text (L1171-L1172 only names the restriction principle); the dependence-normalization (all three coefficients nonzero) follows from 3-point independence alone. Cor.4 edge retained to match the printed citation.
 
 NODE: review:real#conjugate-eliminate
 KIND: step
 TITLE: Conjugate the relation, reflect b->-b, subtract to get a five-point dependence
-STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1195-L1200
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1173-L1181
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1195-L1200
 CONTRACT_ID: B.corB.conj
 CONTRACT_VERSION: 1
@@ -1418,9 +1474,9 @@ DEPS: review:real#coefficient-normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:real#coefficient-normalization | source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1194-L1199 | coefficients with (c2,c3)!=(0,0) make the final dependence nontrivial
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1447,9 +1503,9 @@ ROUTE_FOR: -
 EDGE: thm:32 | source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1199-L1200 | the produced five-point dependence contradicts Theorem 3.1
 EDGE: review:real#conjugate-eliminate | source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1195-L1200 | produces the five-point dependence
 EDGE: review:real#coefficient-normalization | source/arxiv-2607.26878v2-Revision.tex#proof-corB@L1194-L1195 | nontriviality of the dependence
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1473,9 +1529,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1496,18 +1552,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:lambdan, sec2#normalization
+DEPS: eq:lambdan
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:lambdan | source/arxiv-2607.26878v2-Revision.tex#sec4#normalization@L1227-L1233 | configuration being normalized
-EDGE: sec2#normalization | source/arxiv-2607.26878v2-Revision.tex#sec4#normalization@L1227-L1239 | same reflection and dilation argument as Section 2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Source says 'again'; identical to Section 2 for n=1.
+NOTE: Source says 'again'; identical to Section 2 for n=1. G1 (slice-review-B): Section 4 prints its own reflection+dilation argument (L1227-L1239); edge to the n=1 node sec2#normalization dropped, this node is self-contained.
 
 NODE: eq:ch6_relation
 KIND: display
@@ -1524,18 +1579,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec4#normalization, sec2#relation
+DEPS: sec4#normalization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#normalization | source/arxiv-2607.26878v2-Revision.tex#eq:ch6_relation@L1240-L1250 | dilated configuration
-EDGE: sec2#relation | source/arxiv-2607.26878v2-Revision.tex#eq:ch6_relation@L1240-L1250 | same derivation of the relation from a dependence as in Section 2
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: slice-B
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Derivation not written; analogous to sec2#relation. Coefficients are only 'not all zero' here (nonvanishing handled by lem:vanish).
+NOTE: SOURCE_GAP: the derivation of the relation from a nontrivial dependence of G(g,Lambda^_n) is not written (L1240-L1250 only says it takes this form); analogous to sec2#relation-derive, which is n=1-specific. Edge to sec2#relation dropped (G1). Coefficients are only "not all zero" here (nonvanishing handled by lem:vanish). Status left PROPOSED: final form (edge to the n=1 node sec2#relation dropped, derivation marked SOURCE_GAP) differs from the reviewer proposal (generalize sec2#relation-derive or add a P_n node); needs re-review.
 
 NODE: Sec6#factor
 KIND: step
@@ -1555,9 +1609,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1578,19 +1632,22 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec6#factor, Sec3, sec2#cf-setup
+DEPS: Sec6#factor, sec2#cf-setup, Sec3#circle-measure-Ca, Sec3#circle-bad-sets, Sec3#circle-reduce, eq:circle-bounds
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec6#factor | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1298-L1311 | roots rho_j and index sets J1,J2
-EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1315-L1323 | construction in the proof of Lemma Sec3 (case ∣rho∣=1, via DZ Prop 2.1) reused verbatim
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1315-L1323 | N(a), E, D from the continued-fraction setup
-TOPOLOGY_STATUS: PROPOSED
+EDGE: Sec3#circle-measure-Ca | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1315-L1323 | measure bound of B_{delta,j,N} by 12 C_a delta uses C_a=ceil(a)/a
+EDGE: Sec3#circle-bad-sets | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1315-L1323 | construction of the bad set B_{delta,j,N} in the proof of Lemma Sec3
+EDGE: Sec3#circle-reduce | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1315-L1323 | reduction of the circle products to the Prop 2.1 form
+EDGE: eq:circle-bounds | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1315-L1323 | positive upper and lower product bounds outside the bad set
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Cross-slice: depends on internal steps of Sec3's proof (circle case, eq:circle-bounds); slice A may expose them as sub-nodes of Sec3. Edge kept to Sec3.
+NOTE: Re-pointed from the Sec3 lemma statement to the internal Sec3 constructions actually invoked ("the construction in the proof of Lemma Sec3", L1313-L1316); these slice-A nodes are stated for arbitrary |rho|=1 roots, so no generalization is needed. No edge from Sec6 to Sec3 itself.
 
 NODE: Sec6#offcircle-roots
 KIND: step
@@ -1607,19 +1664,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec6#factor, Sec3, sec2#cf-setup
+DEPS: Sec6#factor, sec2#cf-setup, eq:offcircle-ratio-2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec6#factor | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1324-L1328 | roots in J2
-EDGE: Sec3 | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1328-L1340 | estimate eq:offcircle-ratio-2 from the proof of Lemma Sec3 (uniform Riemann sums)
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1328-L1340 | N(a)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:offcircle-ratio-2 | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1328-L1340 | the estimate eq:offcircle-ratio-2 gives e^{-4L_j}<=ratio<=e^{4L_j}
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Cross-slice: eq:offcircle-ratio-2 is a display inside Sec3's proof; slice A may expose it. Edge kept to Sec3.
+NOTE: Re-pointed from the Sec3 lemma statement to eq:offcircle-ratio-2 (uniform Riemann sums) which is what L1328-L1340 invokes.
 
 NODE: Sec6#assemble
 KIND: step
@@ -1642,9 +1699,9 @@ ROUTE_FOR: -
 EDGE: Sec6#factor | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1352-L1357 | factored form eq:factored; powers of ∣c_{k_+}∣ cancel
 EDGE: Sec6#circle-roots | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1341-L1357 | bad sets and circle-root bounds
 EDGE: Sec6#offcircle-roots | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1352-L1357 | off-circle root bounds
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1657,10 +1714,10 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#Sec6@L1253-L1271
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#Sec6@L1273-L1357
 CONTRACT_ID: paper.lemma41
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: a>0 irrational; n>=1; P_n(t)=sum_{k=-n}^{n} c_k e^{2 pi i k a t} not identically 0; N(a) from the continued-fraction setup for any admissible (E,D)
+SOURCE_HYPOTHESES: a>0 irrational; n>=1; P_n(t)=sum_{k=-n}^{n} c_k e^{2 pi i k a t} not identically 0; N(a) from the continued-fraction setup for any admissible (E,D); E infinite, D>0 as in sec2#cf-setup (Lean: E,D arbitrary, stronger)
 SOURCE_QUANTIFIERS: forall a,n,coefficients with P_n!=0; forall 0<epsilon<1/2; exist C1,C2>0 (dependent on epsilon,a,coefficients); forall N in N(a): exists measurable P_n(N) in [0,1]
 SOURCE_CONCLUSION: ∣P_n(N)∣>=1-epsilon and C2 <= prod_{m=-N}^{-1}∣P_n(t1+m)∣ / prod_{m=1}^{N}∣P_n(t0+m)∣ <= C1 for all t0,t1 in P_n(N)
-CONSTANT_SCOPE: C1,C2 depend only on epsilon,a,c_k and not on N; may depend on degree (rem:notuniform)
+CONSTANT_SCOPE: C1,C2 depend only on epsilon, a, c_k (and on the fixed admissible E,D of D-4, as in HRTSym.lemma41 where exists C1 C2 follows E,D); not on N
 FROZEN_FILE: HRTSym/Frozen/Lemma41.lean
 FROZEN_DECL: HRTSym.lemma41
 FROZEN_ANCHOR_ID: Lemma41_v1
@@ -1670,9 +1727,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec6#assemble | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1341-L1357 | all steps
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#Sec6@L1253-L1271 | definition of N(a) over all admissible E,D (D-4)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1697,9 +1754,9 @@ DEPS: Sec6
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec6 | source/arxiv-2607.26878v2-Revision.tex#rem:notuniform@L1359-L1363 | remark about the statement and proof of Sec6
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1724,9 +1781,9 @@ DEPS: eq:ch6_relation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:ch6_relation | source/arxiv-2607.26878v2-Revision.tex#lem:vanish@L1377-L1382 | if one side vanishes identically, the relation forces g=0 a.e.
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1752,9 +1809,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:vanish#nonzero-PQ | source/arxiv-2607.26878v2-Revision.tex#lem:vanish@L1383-L1385 | Q not identically zero so at least one d_j nonzero
 EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#lem:vanish@L1386-L1390 | Linnell rules out a dependence supported on a full-rank lattice
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1780,9 +1837,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:vanish#nonzero-PQ | source/arxiv-2607.26878v2-Revision.tex#lem:vanish@L1377-L1382 | nonvanishing of P_n and Q
 EDGE: lem:vanish#one-coefficient | source/arxiv-2607.26878v2-Revision.tex#lem:vanish@L1383-L1390 | both d1,d2 nonzero
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1803,19 +1860,20 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec2#good-set, eq:ch6_relation, lem:vanish
+DEPS: sec2#good-set, eq:ch6_relation, lem:vanish, eq:L2decay
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec2#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1401-L1405 | construction as in Section 2 (Omega, A, Tonelli, Egorov)
 EDGE: eq:ch6_relation | source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1401-L1405 | relation replacing eq:ch3_relation
 EDGE: lem:vanish | source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1396-L1400 | P_n and Q nonzero exponential polynomials so zero sets are null
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:L2decay | source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1401-L1405 | decay statement is independent of P_n
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: G1 (slice-review-B): sec2#omega/sec2#good-set contracts generalized to abstract nonzero exponential polynomials P_*,Q (source L1401: "as in Section 2").
 
 NODE: sec4#case-split
 KIND: step
@@ -1835,9 +1893,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1858,19 +1916,46 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: sec4#normalization, subsec3.1#lattice, ext:linnell1999
+DEPS: sec4#normalization, ext:linnell1999, sec4#case1#lattice
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#normalization | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1415 | Lambda^_n form
-EDGE: subsec3.1#lattice | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1418 | same lattice inclusion argument as Section 3.1, now for 2n+3 points
 EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1418-L1420 | Linnell's theorem for full-rank lattices
-TOPOLOGY_STATUS: PROPOSED
+EDGE: sec4#case1#lattice | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1418 | Lambda^_n inside the full-rank lattice Z x (a/q)Z; Linnell then applies
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Source label HRT 'in this case'.
+
+NODE: sec4#case1#lattice
+KIND: step
+TITLE: Lambda^_n lies in the full-rank lattice Z x (a/q)Z when b=p/q
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1417
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1417
+CONTRACT_ID: B.sec4.case1.lattice
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: b=p/q, q in N, a>0, v=ab=ap/q; Lambda^_n={(0,ka):-n<=k<=n} cup {(1,v),(1,-v)}
+SOURCE_QUANTIFIERS: none
+SOURCE_CONCLUSION: Lambda^_n subset Z x (a/q)Z (full rank since a>0)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: sec4#normalization
+ROUTES: -
+ROUTE_FOR: -
+EDGE: sec4#normalization | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1417 | form of Lambda^_n
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: slice-review-B
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Proposed by slice-review-B (G1): the Section 4 lattice inclusion is printed directly (L1411-L1417) and is for 2n+3 points, so it is not the n=1 statement of subsec3.1#lattice.
 
 NODE: sec4#case2#select
 KIND: step
@@ -1887,17 +1972,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: Sec6, lem:vanish, rem:notuniform, sec4#good-set, subsec3.2#select
+DEPS: Sec6, lem:vanish, sec4#good-set, subsec3.2#select
 ROUTES: -
 ROUTE_FOR: -
 EDGE: Sec6 | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1424-L1426 | sets P_n(N_l) of measure >=1-epsilon
 EDGE: lem:vanish | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1424-L1426 | supplies hypothesis P_n not identically 0 of Sec6
-EDGE: rem:notuniform | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1424-L1426 | P_n may have vanishing coefficients and degree-dependent constants
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1424-L1432 | S of positive measure
 EDGE: subsec3.2#select | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1426-L1432 | point-and-residue subsequence selection from Section 3.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1928,9 +2012,9 @@ EDGE: sec4#case2#select | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L143
 EDGE: Sec6 | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1436-L1445 | lower bound C2 on the P_n-ratio with t0=t1
 EDGE: eq:ch6_relation | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1433-L1436 | relation iterated
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1445-L1449 | nonvanishing on S+Z gives positivity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1957,9 +2041,9 @@ ROUTE_FOR: -
 EDGE: sec4#case2#lower-bound | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1433-L1449 | fixed positive lower bound
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1447-L1450 | decay at t0 in S
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1447-L1450 | contradiction along subsequence suffices
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1980,7 +2064,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: subsec3.3#choose-n, subsec3.3#select-points, subsec3.3#conjugate-identity, Sec6, lem:vanish, rem:notuniform, sec4#good-set
+DEPS: subsec3.3#choose-n, subsec3.3#select-points, subsec3.3#conjugate-identity, Sec6, lem:vanish, sec4#good-set
 ROUTES: -
 ROUTE_FOR: -
 EDGE: subsec3.3#choose-n | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1452-L1458 | measure-preserving map F and A=S cap F^{-1}S depend only on Q
@@ -1988,15 +2072,14 @@ EDGE: subsec3.3#select-points | source/arxiv-2607.26878v2-Revision.tex#sec4#case
 EDGE: subsec3.3#conjugate-identity | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1456-L1462 | conjugate identity depends only on the two-term Q
 EDGE: Sec6 | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1452-L1455 | sets P_n(N) replace P(N)
 EDGE: lem:vanish | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1452-L1455 | supplies P_n not identically 0 and d1 d2 != 0
-EDGE: rem:notuniform | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1452-L1455 | vanishing coefficients and degree-dependent constants allowed
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1452-L1469 | S and its properties
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: The d1d2!=0 premise for Q-polar comes from lem:vanish here (edge subsec3.3#Q-polar -> sec2#relation is the n=1 discharge).
 
 NODE: sec4#case3#boundary-estimate
 KIND: step
@@ -2021,9 +2104,9 @@ EDGE: subsec3.3#boundary-estimate | source/arxiv-2607.26878v2-Revision.tex#sec4#
 EDGE: sec4#case3#points | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1465-L1469 | fixed points and constants
 EDGE: Sec6 | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1465-L1469 | ratio >=C2 for t0,t1 in P_n(N)
 EDGE: eq:ch6_relation | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1465-L1469 | relation iterated
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2050,9 +2133,9 @@ ROUTE_FOR: -
 EDGE: sec4#case3#boundary-estimate | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1465-L1473 | fixed positive lower bound
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1470-L1473 | decay at t0,t1 in S
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1470-L1473 | contradiction along subsequence suffices
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2079,9 +2162,9 @@ ROUTE_FOR: -
 EDGE: Sec6 | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1478-L1493 | applied with n=1, frequency 2v, polynomial R and t0=t1=t
 EDGE: lem:vanish | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1478-L1480 | d1 d2 != 0 so R not identically 0
 EDGE: sec2#cf-setup | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1478-L1480 | N(2v) as defined for alpha=2v
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2094,7 +2177,7 @@ STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1494-L1503
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1494-L1503
 CONTRACT_ID: B.sec4.case4.select
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: a=p/q; sets Q(N) from R-ratio
+SOURCE_HYPOTHESES: a=p/q; sets Q(N) from R-ratio; epsilon<|S|/2
 SOURCE_QUANTIFIERS: fixed epsilon
 SOURCE_CONCLUSION: t0 in S, increasing N_l in N(2v) with t0 in Q(N_l), N_l=k_l q+r, r fixed, k_l->infinity
 CONSTANT_SCOPE: none
@@ -2108,9 +2191,9 @@ ROUTE_FOR: -
 EDGE: sec4#case4#R-ratio | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1494-L1503 | sets Q(N_l) of measure >=1-epsilon
 EDGE: subsec3.2#select | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1494-L1503 | same reverse-Fatou and residue-class selection
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1494-L1503 | S of positive measure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2137,9 +2220,9 @@ ROUTE_FOR: -
 EDGE: eq:ch6_relation | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1505-L1519 | modulus iterated forward and backward
 EDGE: subsec3.2#orbit | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1505-L1531 | same orbit iteration with P_n for P
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1505-L1519 | relation holds on S+Z
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2166,9 +2249,9 @@ ROUTE_FOR: -
 EDGE: subsec3.2#block-cancel | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1532-L1542 | same block cancellation with the roles of P and Q exchanged
 EDGE: sec4#case4#select | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1532-L1542 | fixed residue r
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1532-L1542 | P_n nonvanishing on S+Z
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2194,9 +2277,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#case4#R-ratio | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1543-L1558 | eq:Qratio at t=t0
 EDGE: sec4#case4#select | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1543-L1548 | t0 in Q(N_l)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2225,9 +2308,9 @@ EDGE: sec4#case4#P-cancel | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1
 EDGE: sec4#case4#Q-lower | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1546-L1558 | Q-quotient lower bound
 EDGE: sec4#good-set | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1559-L1564 | decay at t0 in S
 EDGE: rem:sequence | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1559-L1564 | contradiction along subsequence suffices
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2236,7 +2319,7 @@ NOTE: For n=1 this duplicates the residual case a rational of thm:32 (alternativ
 NODE: sec4#proof-thmA
 KIND: claim
 TITLE: Linear independence of G(g,Lambda_n) for all n>=1, ab!=0
-STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#eq:lambdan@L1218-L1225
+STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1565-L1567
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1393-L1566
 CONTRACT_ID: B.sec4.proofthmA
 CONTRACT_VERSION: 1
@@ -2248,7 +2331,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:lambdan, sec4#normalization, eq:ch6_relation, lem:vanish, sec4#good-set, sec4#case-split, sec4#case1, sec4#case2, sec4#case3, sec4#case4
+DEPS: eq:lambdan, sec4#normalization, eq:ch6_relation, lem:vanish, sec4#good-set, sec4#case-split, sec4#case1, sec4#case2, sec4#case3, sec4#case4, rem:notuniform
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:lambdan | source/arxiv-2607.26878v2-Revision.tex#sec4#proof-thmA@L1565-L1567 | family under consideration
@@ -2261,13 +2344,14 @@ EDGE: sec4#case1 | source/arxiv-2607.26878v2-Revision.tex#sec4#case1@L1411-L1420
 EDGE: sec4#case2 | source/arxiv-2607.26878v2-Revision.tex#sec4#case2@L1422-L1449 | case (2)
 EDGE: sec4#case3 | source/arxiv-2607.26878v2-Revision.tex#sec4#case3@L1451-L1473 | case (3)
 EDGE: sec4#case4 | source/arxiv-2607.26878v2-Revision.tex#sec4#case4@L1474-L1564 | case (4)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: rem:notuniform | source/arxiv-2607.26878v2-Revision.tex#rem:notuniform@L1359-L1363 | Sec6 is applied to P_n with possibly vanishing coefficients and degree-dependent constants
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: -
+NOTE: Statement is implicit (no printed theorem): the conclusion is printed at L1565-L1567 ("no nontrivial dependence exists for \hat\Lambda_n, and hence none exists for \Lambda_n"); hypotheses (n, a, b, Lambda_n) at eq:lambdan L1218-L1225.
 
 NODE: sec4#subsystem
 KIND: step
@@ -2289,9 +2373,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#proof-thmA | source/arxiv-2607.26878v2-Revision.tex#sec4#subsystem@L1567-L1572 | independence of the system for Lambda_n, n with F subset {-n..n}
 EDGE: eq:lambdan | source/arxiv-2607.26878v2-Revision.tex#sec4#subsystem@L1567-L1572 | containment in Lambda_n
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2301,12 +2385,12 @@ NODE: sec4#shear
 KIND: step
 TITLE: Shear S_z and metaplectic covariance giving general (a,b1,b2)
 STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#shear@L1573-L1581
-PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#sec4#shear@L1573-L1581
+PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1150-L1161
 CONTRACT_ID: B.sec4.shear
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: a != 0; b1 != b2 real; z=-(b1+b2)/(2a); S_z(x,y)=(x,y+zx)
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: S_z fixes the line x=0 pointwise, maps {(a,b1),(a,b2)} to {(a,b),(a,-b)}, b=(b1-b2)/2 != 0; G(g,Lambda) independent iff G(U g,S_z Lambda) independent
+SOURCE_CONCLUSION: S_z fixes the line x=0 pointwise, maps {(a,b1),(a,b2)} to {(a,b),(a,-b)}, b=(b1-b2)/2 != 0; G(g,Lambda) independent iff G(U g,S_z Lambda) independent (metaplectic equivalence printed at L1150-L1161, invoked at L1580-L1581 as "Metaplectic covariance therefore gives")
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -2316,10 +2400,10 @@ DEPS: sec4#subsystem, ext:groc2001.metaplectic
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#subsystem | source/arxiv-2607.26878v2-Revision.tex#sec4#shear@L1573-L1580 | independence for the sheared configuration
-EDGE: ext:groc2001.metaplectic | source/arxiv-2607.26878v2-Revision.tex#sec4#shear@L1580-L1581 | shear implemented by a unitary metaplectic operator (chirp) preserving independence
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:groc2001.metaplectic | source/arxiv-2607.26878v2-Revision.tex#review:real-discussion@L1157-L1157 | citation site [Groc2001, Section 9.4] of the metaplectic unitary U_A; invoked at L1580-L1581 for independence transfer
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2344,9 +2428,9 @@ DEPS: sec4#shear
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec4#shear | source/arxiv-2607.26878v2-Revision.tex#sec4#shear@L1573-L1581 | reduces general (a,b1,b2) to the symmetric case and delivers the full statement
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-B
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2370,9 +2454,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2396,9 +2480,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2422,9 +2506,9 @@ FROZEN_ABI_SHA256: 7e880080a72aa8c64be9363614d031692cb9bebaa80f616c86cfad2f6bfd5
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2449,9 +2533,9 @@ DEPS: sec1#tfshift
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec1#tfshift | source/arxiv-2607.26878v2-Revision.tex#def-E@L1608-L1608 | E is defined through pi(lambda)g and V=span of pi(mu)g
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2477,9 +2561,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:heil1996 | source/arxiv-2607.26878v2-Revision.tex#three-points@L1597-L1598 | cited for HRT conjecture with three distinct points
 EDGE: ext:linnell1999 | source/arxiv-2607.26878v2-Revision.tex#three-points@L1597-L1598 | cited with heil1996 for HRT conjecture with three distinct points
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2505,9 +2589,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:E | source/arxiv-2607.26878v2-Revision.tex#fourth-points@L1610-L1612 | unfolds membership pi(lambda)g in V
 EDGE: sec5#three-points-independent | source/arxiv-2607.26878v2-Revision.tex#fourth-points@L1610-L1612 | dependence of the four vectors forces the new vector into the span only because the first three are independent
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2532,9 +2616,9 @@ DEPS: sec1#tfshift
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec1#tfshift | source/arxiv-2607.26878v2-Revision.tex#continuity@L1636-L1637 | continuity statement is about the map lambda -> pi(lambda)g
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2560,9 +2644,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:E | source/arxiv-2607.26878v2-Revision.tex#Ebasic-i-closed@L1636-L1637 | E is the zero set of lambda -> dist(pi(lambda)g,V)
 EDGE: sec5#tfshift-continuous | source/arxiv-2607.26878v2-Revision.tex#Ebasic-i-closed@L1636-L1636 | continuity of the distance map follows from continuity of lambda -> pi(lambda)g; V finite-dimensional hence closed
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2588,9 +2672,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:E | source/arxiv-2607.26878v2-Revision.tex#Ebasic-i-bounded@L1637-L1638 | boundedness is of the set E
 EDGE: ext:okoudjou2019.cor2 | source/arxiv-2607.26878v2-Revision.tex#Ebasic-i-bounded@L1637-L1638 | cited for boundedness
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2616,9 +2700,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:Ebasic.i#closed | source/arxiv-2607.26878v2-Revision.tex#Ebasic-proof@L1636-L1637 | closedness
 EDGE: prop:Ebasic.i#bounded | source/arxiv-2607.26878v2-Revision.tex#Ebasic-proof@L1637-L1638 | boundedness; Heine-Borel in R^2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2643,9 +2727,9 @@ DEPS: def:E
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:E | source/arxiv-2607.26878v2-Revision.tex#Ebasic-proof@L1639-L1640 | each pi(lambda_j)g lies in V by membership in E; V has dimension at most three so m>=4 vectors are dependent
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2670,9 +2754,9 @@ DEPS: sec1#tfshift
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec1#tfshift | source/arxiv-2607.26878v2-Revision.tex#Ebasic-iii-cocycle@L1642-L1643 | commutation relation computed from pi=M T
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2698,9 +2782,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:heil1996 | source/arxiv-2607.26878v2-Revision.tex#Econstraints-proof@L1666-L1667 | four collinear points generate an independent Gabor system
 EDGE: prop:Ebasic.ii | source/arxiv-2607.26878v2-Revision.tex#Econstraints-proof@L1669-L1670 | four points of E would give a dependent system, contradiction
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2726,9 +2810,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:demeter2012 | source/arxiv-2607.26878v2-Revision.tex#Econstraints-proof@L1667-L1668 | two distinct parallel lines with two points each form a (2,2) configuration with independent Gabor system
 EDGE: prop:Ebasic.ii | source/arxiv-2607.26878v2-Revision.tex#Econstraints-proof@L1669-L1670 | such four points of E would give a dependent system, contradiction
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2753,9 +2837,9 @@ DEPS: prop:Ebasic.i
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:Ebasic.i | source/arxiv-2607.26878v2-Revision.tex#Ebasic-proof@L1636-L1638 | compactness is exactly Prop 5.2(i)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2781,9 +2865,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:Ebasic.i | source/arxiv-2607.26878v2-Revision.tex#null-fibres@L1694-L1694 | compact implies Borel, needed for Tonelli
 EDGE: prop:Econstraints.C1 | source/arxiv-2607.26878v2-Revision.tex#null-fibres@L1697-L1698 | vertical line meets E in at most three points
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2791,14 +2875,14 @@ NOTE: -
 
 NODE: review:extensions.null#tonelli
 KIND: step
-TITLE: Tonelli: Lebesgue measure of E equals integral of fibre cardinalities, which is 0
+TITLE: Tonelli: Lebesgue measure of E equals the integral of the Lebesgue measure of vertical fibres, which is 0
 STATEMENT_SOURCE: source/arxiv-2607.26878v2-Revision.tex#null-tonelli@L1698-L1701
 PROOF_SOURCE: source/arxiv-2607.26878v2-Revision.tex#null-tonelli@L1698-L1701
 CONTRACT_ID: paper.thmC.null.tonelli
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: g in L2(R) nonzero; Lambda_3 subset R^2 with three distinct points
 SOURCE_QUANTIFIERS: g, Lambda_3
-SOURCE_CONCLUSION: volume(E)=integral over x of card(E_x) dx = 0
+SOURCE_CONCLUSION: volume(E)=integral over x of volume(E_x) dx = 0 (E_x finite hence Lebesgue-null; P L1700 writes |E|=int|E_x|dx with |E_x| the 1-D Lebesgue measure)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -2808,9 +2892,9 @@ DEPS: review:extensions.null#fibre-bound
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.null#fibre-bound | source/arxiv-2607.26878v2-Revision.tex#null-tonelli@L1698-L1701 | countable (finite) fibres have measure zero; Tonelli on the Borel set E
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2835,9 +2919,9 @@ DEPS: review:extensions.null#tonelli
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.null#tonelli | source/arxiv-2607.26878v2-Revision.tex#null@L1698-L1701 | the displayed Tonelli computation is the proof
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2858,17 +2942,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:Ebasic.i
+DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-EDGE: prop:Ebasic.i | source/arxiv-2607.26878v2-Revision.tex#dimH-choose@L1707-L1708 | compactness of E is used for Besicovitch (and its subsets for Marstrand)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Textbook: t<dimH implies H^t=infinity. SOURCE_GAP (minor): t<=2 (needed for frozen Marstrand form) follows from dimH(E)<=2 in the plane; not stated.
+NOTE: Textbook: t<dimH implies H^t=infinity. SOURCE_GAP (minor): t<=2 (needed for frozen Marstrand form) follows from dimH(E)<=2 in the plane; not stated. Uses only dimH E>1, dimH E<=2 and H^t=infinity below dimH (textbook: t<dimH implies H^t=infinity); compactness is first invoked at review:extensions.dimH#besicovitch (L1707-L1708).
 
 NODE: review:extensions.dimH#besicovitch
 KIND: application
@@ -2885,14 +2968,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: review:extensions.dimH#choose-t, ext:besicovitch1952
+DEPS: review:extensions.dimH#choose-t, ext:besicovitch1952, prop:Ebasic.i
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.dimH#choose-t | source/arxiv-2607.26878v2-Revision.tex#dimH-bes@L1707-L1709 | supplies t with H^t(E)=infinity and E compact
 EDGE: ext:besicovitch1952 | source/arxiv-2607.26878v2-Revision.tex#dimH-bes@L1708-L1709 | cited theorem applied to E
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:Ebasic.i | source/arxiv-2607.26878v2-Revision.tex#dimH-bes@L1707-L1708 | Since E is compact is the hypothesis of Besicovitch theorem (frozen hBes requires IsCompact K)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2918,9 +3002,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.dimH#besicovitch | source/arxiv-2607.26878v2-Revision.tex#dimH-mar@L1713-L1713 | supplies K
 EDGE: ext:marstrand1954 | source/arxiv-2607.26878v2-Revision.tex#dimH-mar@L1713-L1714 | cited slicing theorem applied to K
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2946,9 +3030,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.dimH#marstrand | source/arxiv-2607.26878v2-Revision.tex#dimH-contra@L1718-L1718 | slice has dimension t-1>0
 EDGE: prop:Econstraints.C1 | source/arxiv-2607.26878v2-Revision.tex#dimH-contra@L1718-L1718 | E cap ell has at most three points so K cap ell is finite of dimension 0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2973,9 +3057,9 @@ DEPS: review:extensions.dimH#contradiction
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.dimH#contradiction | source/arxiv-2607.26878v2-Revision.tex#dimH@L1718-L1719 | contradiction closes the indirect argument
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3000,9 +3084,9 @@ DEPS: prop:Ebasic.i
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:Ebasic.i | source/arxiv-2607.26878v2-Revision.tex#td-C@L1723-L1724 | closure stays in E since E is closed, and is compact
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3028,9 +3112,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.totally-disconnected#compact-connected | source/arxiv-2607.26878v2-Revision.tex#td-proj@L1724-L1725 | continuous image of compact connected set is a compact interval
 EDGE: prop:Econstraints.C1 | source/arxiv-2607.26878v2-Revision.tex#td-proj@L1725-L1727 | a degenerate projection puts C on a vertical line, hence at most three points; connected finite set is a singleton
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3051,15 +3135,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: review:extensions.totally-disconnected#projection, prop:Econstraints.C2, prop:Econstraints.C1
+DEPS: review:extensions.totally-disconnected#projection, prop:Econstraints.C2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.totally-disconnected#projection | source/arxiv-2607.26878v2-Revision.tex#td-graph@L1731-L1738 | surjectivity of p onto J inside p(C)
 EDGE: prop:Econstraints.C2 | source/arxiv-2607.26878v2-Revision.tex#td-graph@L1729-L1731 | at most one vertical fibre has two or more points; J avoids its abscissa
-EDGE: prop:Econstraints.C1 | source/arxiv-2607.26878v2-Revision.tex#td-graph@L1737-L1738 | fibres over J are single points (needs fibre cardinality control)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3085,9 +3168,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.totally-disconnected#graph | source/arxiv-2607.26878v2-Revision.tex#td-ivt@L1744-L1754 | works with the continuous function f whose graph lies in E
 EDGE: prop:Econstraints.C1 | source/arxiv-2607.26878v2-Revision.tex#td-ivt@L1749-L1750 | if h were constant the infinite graph would lie on one line meeting E in at most three points
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3108,14 +3191,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: review:extensions.totally-disconnected#chord-ivt, prop:Econstraints.C2
+DEPS: review:extensions.totally-disconnected#chord-ivt, prop:Econstraints.C2, review:extensions.totally-disconnected#graph
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.totally-disconnected#chord-ivt | source/arxiv-2607.26878v2-Revision.tex#td-chords@L1754-L1760 | supplies the two chords: points at s,t on y=mx+h(s), points at x1,x2 on y=mx+c, c different from h(s)
 EDGE: prop:Econstraints.C2 | source/arxiv-2607.26878v2-Revision.tex#td-chords@L1760-L1761 | two distinct lines of slope m each contain two points of E
-TOPOLOGY_STATUS: PROPOSED
+EDGE: review:extensions.totally-disconnected#graph | source/arxiv-2607.26878v2-Revision.tex#td-chords@L1754-L1760 | the four chord endpoints lie on C_J which is a subset of E, as established by the graph step
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3140,9 +3224,9 @@ DEPS: review:extensions.totally-disconnected#parallel-chords
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.totally-disconnected#parallel-chords | source/arxiv-2607.26878v2-Revision.tex#td@L1761-L1762 | the contradiction concludes
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3167,9 +3251,9 @@ DEPS: sec5#tfshift-continuous
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec5#tfshift-continuous | source/arxiv-2607.26878v2-Revision.tex#ae-gram@L1772-L1773 | Gram entries and determinant are continuous in mu
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3193,9 +3277,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3222,13 +3306,13 @@ ROUTE_FOR: -
 EDGE: sec5#three-points-independent | source/arxiv-2607.26878v2-Revision.tex#ae-fibre@L1775-L1777 | first three vectors independent so dependence of four means the fourth lies in their span
 EDGE: def:E | source/arxiv-2607.26878v2-Revision.tex#ae-fibre@L1778-L1781 | identifies the fibre with E via membership pi(mu_4)g in V
 EDGE: def:E#fourth-points | source/arxiv-2607.26878v2-Revision.tex#ae-fibre@L1778-L1781 | fourth points producing dependence are exactly the points of E
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Uses Gram determinant zero iff dependent (textbook).
+NOTE: Uses Gram determinant zero iff dependent (textbook). SOURCE_GAP: P L1775-L1781 treats mu_4 ranging over all of R^2, including mu_4 in {mu_1,mu_2,mu_3}. For such mu_4 the Gram determinant of the indexed 4-tuple vanishes (repeated vector) and mu_4 is in E by Lambda_3 subset E (def:E#fourth-points first clause), but the iff of def:E#fourth-points is only for lambda not in Lambda_3. The Gram criterion is for the indexed family, not for the SET G(g,.). Not written out in the source.
 
 NODE: review:extensions.ae-independent#tonelli
 KIND: step
@@ -3245,16 +3329,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: review:extensions.ae-independent#gram-closed, review:extensions.ae-independent#repeated-null, review:extensions.ae-independent#fibre-identity, review:extensions.null#tonelli
+DEPS: review:extensions.ae-independent#gram-closed, review:extensions.ae-independent#repeated-null, review:extensions.ae-independent#fibre-identity, review:extensions.null
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.ae-independent#gram-closed | source/arxiv-2607.26878v2-Revision.tex#ae-tonelli@L1782-L1783 | measurability of D_g for Tonelli
 EDGE: review:extensions.ae-independent#repeated-null | source/arxiv-2607.26878v2-Revision.tex#ae-tonelli@L1774-L1786 | null set of triples contributes nothing to the integral
 EDGE: review:extensions.ae-independent#fibre-identity | source/arxiv-2607.26878v2-Revision.tex#ae-tonelli@L1782-L1786 | fibres are E-sets for non-repeated triples
-EDGE: review:extensions.null#tonelli | source/arxiv-2607.26878v2-Revision.tex#ae-tonelli@L1782-L1783 | fibres have measure zero by the first part of the proof
-TOPOLOGY_STATUS: PROPOSED
+EDGE: review:extensions.null | source/arxiv-2607.26878v2-Revision.tex#ae-tonelli@L1781-L1782 | fibres have Lebesgue measure zero by the first part of the proof (the Theorem C(2) conclusion for arbitrary Lambda_3)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3269,19 +3353,20 @@ CONTRACT_ID: paper.thmC.aeIndependent
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: g in L2(R) nonzero
 SOURCE_QUANTIFIERS: for all g; a.e. mu in (R^2)^4
-SOURCE_CONCLUSION: G(g,{mu_1..mu_4}) linearly independent for Lebesgue-a.e. mu; exceptional set depends on g
+SOURCE_CONCLUSION: the indexed family (pi(mu_i)g)_{i=1..4} is linearly independent for Lebesgue-a.e. mu in (R^2)^4 (hence mu_i distinct); the exceptional set may depend on g (frozen form: Fin 4 -> R x R; printed statement says G(g,Lambda))
 CONSTANT_SCOPE: none
 FROZEN_FILE: HRTSym/Frozen/ThmCAeLinearIndependent.lean
 FROZEN_DECL: HRTSym.thmC_ae_linearIndependent
 FROZEN_ANCHOR_ID: ThmCAeLinearIndependent_v1
 FROZEN_ABI_SHA256: 8e571c10d011cda0a63f1e984967d90145a676a6b431311b9bfbfab6383d0bc5
-DEPS: review:extensions.ae-independent#tonelli
+DEPS: review:extensions.ae-independent#tonelli, review:extensions.ae-independent#gram-closed
 ROUTES: -
 ROUTE_FOR: -
 EDGE: review:extensions.ae-independent#tonelli | source/arxiv-2607.26878v2-Revision.tex#ae@L1782-L1788 | volume of D_g zero; complement is independent configurations via Gram criterion
-TOPOLOGY_STATUS: PROPOSED
+EDGE: review:extensions.ae-independent#gram-closed | source/arxiv-2607.26878v2-Revision.tex#ae@L1772-L1773 | the complement of D_g consists of independent tuples by the Gram criterion ('D_g records linear dependence'); invoked at the conclusion, not only for measurability
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3306,13 +3391,13 @@ DEPS: prop:Ebasic.iii#cocycle
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:Ebasic.iii#cocycle | source/arxiv-2607.26878v2-Revision.tex#cex-trans@L320-L321 | pi(lambda) is a unimodular multiple of pi(nu)pi(lambda-nu), and pi(nu) is unitary
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Source states it as a one-line fact; cocycle relation from Prop 5.2 proof. SOURCE_GAP (minor): not proved at the site.
+NOTE: Source states it as a one-line fact; cocycle relation from Prop 5.2 proof. SOURCE_GAP (minor): not proved at the site. SOURCE_GAP: P L320-L321 does not cite Prop 5.2 or its cocycle remark (L1642-L1643); the edge to prop:Ebasic.iii#cocycle is inferred, not source-invoked. Kept because it is the only place the unimodular-multiple fact is written (alternative: DEPS sec1#tfshift with the same gap). Forward reference: the Introduction uses Section 5 material.
 
 NODE: sec1#counterexample-configs#dilation-covariance
 KIND: step
@@ -3333,9 +3418,9 @@ DEPS: sec1#tfshift
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec1#tfshift | source/arxiv-2607.26878v2-Revision.tex#cex-dil@L321-L322 | covariance computed from pi=M T
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3360,9 +3445,9 @@ DEPS: sec1#counterexample-configs#dilation-covariance
 ROUTES: -
 ROUTE_FOR: -
 EDGE: sec1#counterexample-configs#dilation-covariance | source/arxiv-2607.26878v2-Revision.tex#cex-real@L321-L322 | U is composition with scaling times a positive constant
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3386,9 +3471,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3417,9 +3502,9 @@ EDGE: sec1#counterexample-configs#translation | source/arxiv-2607.26878v2-Revisi
 EDGE: sec1#counterexample-configs#dilation-covariance | source/arxiv-2607.26878v2-Revision.tex#cex@L314-L322 | second transformation: dilation D
 EDGE: sec1#counterexample-configs#dilation-real | source/arxiv-2607.26878v2-Revision.tex#cex@L321-L322 | window Ug remains real-valued so Corollary B applies
 EDGE: review:real | source/arxiv-2607.26878v2-Revision.tex#cex@L322-L324 | Corollary B applied to the transformed configuration and window
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-C
-REVIEWER: -
+REVIEWER: slice-review-C
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3434,7 +3519,7 @@ CONTRACT_ID: ext.niven1966
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: alpha irrational
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: standard facts: convergents p_k/N_k, p_i=a_i p_{i-1}+p_{i-2}, N_i=a_i N_{i-1}+N_{i-2}, N_k<=N_{k+1}, gcd(p_k,N_k)=1, abs(alpha-p_k/N_k)<=1/(N_k N_{k+1}), relation (2), convergent approximation abs(x-c_l/M_l)<=1/(M_l M_{l+1}), reciprocal convergents shift index by one
+SOURCE_CONCLUSION: standard facts: convergents p_k/N_k, p_i=a_i p_{i-1}+p_{i-2}, N_i=a_i N_{i-1}+N_{i-2}, N_k<=N_{k+1}, gcd(p_k,N_k)=1, abs(alpha-p_k/N_k)<=1/(N_k N_{k+1}), relation (2), convergent approximation abs(x-c_l/M_l)<=1/(M_l M_{l+1}), reciprocal convergents shift index by one; for EVERY finite or infinite regular continued fraction the convergent numerators/denominators satisfy h_m=a_m h_{m-1}+h_{m-2} (used for the reversed CF in eq12/eq13); gcd(h_m,q_m)=1 for every convergent; index conventions a_0=0 (alpha in (0,1)), N_0=1, N_1=a_1, N_{-1}=0, and the l-th convergent of p^{-1}/N is c_{l-1}/M_{l-1} (DZ L570); N_k<=N_{k+1}
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -3443,13 +3528,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: DZ cite [7] 'for details' (L151) and 'See [7]' (near L553). Reference list entry [7] is on PDF page index 8 (omitted from the txt extraction). Used for the standard facts listed; the exact statements used are named in each consuming step.
+NOTE: DZ cite [7] 'for details' (L151) and 'See [7]' (near L553). Reference list entry [7] is on PDF page index 8 (omitted from the txt extraction). Used for the standard facts listed; the exact statements used are named in each consuming step. Reference [7] = Niven-Zuckerman 1966 (txt L1121). Review slice-review-D: statement extended with the facts consumers actually use.
 
 NODE: dz:eq1
 KIND: display
@@ -3470,9 +3555,9 @@ DEPS: ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#eq1@L131-L151 | DZ state (1) as a standard continued-fraction fact with reference [7]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3486,7 +3571,7 @@ PROOF_SOURCE: -
 CONTRACT_ID: dz.eq2
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: same as (1)
-SOURCE_QUANTIFIERS: k>=1
+SOURCE_QUANTIFIERS: k in N (printed without range; the indices k-1 force k>=1, implicit)
 SOURCE_CONCLUSION: p_k N_{k-1} - p_{k-1} N_k = (-1)^(k-1)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
@@ -3497,9 +3582,9 @@ DEPS: ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#eq2@L147-L151 | DZ state (2) as standard with reference [7]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3524,9 +3609,9 @@ DEPS: ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#eq3@L152-L153 | uses N_k<=N_{k+1} so ratios r_j=N_j/N_{j+1} lie in (0,1]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3547,13 +3632,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:eq1
+DEPS: dz:eq1, ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:eq1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#def-Mk@L161-L162 | M_k>=1 'of course' follows from (1) and N_{k+1}>=N_k
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#def-Mk@L161-L162 | M_k>=1 needs N_k<=N_{k+1} in addition to (1); that monotonicity is a standard fact not a consequence of dz:eq1
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3578,9 +3664,9 @@ DEPS: dz:eq2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:eq2 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L203-L230 | gcd(p_k,N_k)=1 and p^-1 mod N exist from the determinant identity (2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3605,9 +3691,9 @@ DEPS: dz:prop2.1#coprime-perm
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L221-L230 | reindexing n->np mod N turns the product over e(np/N) into the product over all Nth roots of unity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3623,7 +3709,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: c_delta <= abs(e(Nx)-1) <= 2 with c_delta>0 depending only on delta
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: c_delta depends only on delta
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3632,9 +3718,9 @@ DEPS: dz:prop2.1#roots-of-unity
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#roots-of-unity | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L221-L230 | the benchmark product equals abs(e(Nx)-1), whose size is then estimated
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3655,13 +3741,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:eq1
+DEPS: dz:eq1, ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:eq1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L231-L244 | multiply (1) by n<=N and use N_{k+1}>=N_k
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L231-L244 | N_{k+1}>=N_k is used and is not a consequence of (1) alone
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3676,7 +3763,7 @@ CONTRACT_ID: dz.prop21.window
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: x as in (4); N>100
-SOURCE_CONCLUSION: set I={n in [1,N]: dist(x-np/N,Z)<=100/N}; for the n_i the bound dist(x-n_i p/N,Z)<=100/N holds; all other n have dist>100/N
+SOURCE_CONCLUSION: printed claim (L245-L248): let 1<=n_1,...,n_200<=N be such that dist(x-n_i p/N,Z)<=100/N (no distinctness and no exhaustiveness printed)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -3686,13 +3773,41 @@ DEPS: dz:prop2.1#coprime-perm
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L245-L258 | points np/N mod 1 are distinct grid points j/N, so counting grid points in a window of length 200/N bounds the number of n_i
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
+REVIEWER: slice-review-D
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP (substantive): distinctness of the n_i and exhaustiveness (every n not among the n_i has dist(x-np/N,Z)>100/N; used at ratio-identity L300, A, harmonic-sum, zn-square-sum) are not printed. For N>=200 the closed window of length 200/N has exactly 200 grid points j/N since Nx is not an integer (third clause of (4), delta>0), and for N=200 these are 200 distinct residues. The failure regime is 100<N<200 (NOT N<=200): there the window exceeds a full period, only N<200 distinct indices exist, 200 distinct n_i do not; repetitions would double count the later product over n!=n_i. Benign: for N<200 all n are near indices and (7) holds with N factors (constants depend on delta); see dz:prop2.1#small-N.
+
+NODE: dz:prop2.1#small-N
+KIND: step
+TITLE: Regime 100<N<200: all n are near indices; no 200 distinct n_i exist
+STATEMENT_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#window@L245-L258
+PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#window@L245-L258
+CONTRACT_ID: dz.prop21.small-N
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: setting of dz:prop2.1 with 100<N<200
+SOURCE_QUANTIFIERS: fixed k, delta, x
+SOURCE_CONCLUSION: every n in [1,N] has dist(x-np/N,Z)<=100/N (window length 200/N>1); the near group is all N indices, A and the group {n not n_i, dist>=delta} are empty; prod_{n<=N}abs(e(x)-e(alpha n))/abs(e(Nx)-1) is between c_delta^N and C_delta^N with N<200, constants depending on delta
+CONSTANT_SCOPE: delta only
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: dz:prop2.1#ineq6, dz:prop2.1#root-product-size
+ROUTES: -
+ROUTE_FOR: -
+EDGE: dz:prop2.1#ineq6 | source/demeter-zaharescu-2012-jmaa.extracted.txt#est7@L259-L267 | same per-factor perturbation estimate as (7), now for N<200 factors
+EDGE: dz:prop2.1#root-product-size | source/demeter-zaharescu-2012-jmaa.extracted.txt#proof-prop2.1@L221-L230 | benchmark product
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: slice-review-D
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): DZ say 'let 1<=n_1..n_200<=N be such that ...' as if exactly 200 indices exist. For N>200 the closed window of length 200/N around x contains exactly 200 grid points j/N (x is not itself a grid point by (4), third clause). For 100<N<=200 (allowed by the hypothesis N_k>100) the window covers a whole period, there are only N<200 indices, and every n qualifies; the later arguments (A=empty; distances>=100/N) then degenerate, and this regime needs a separate (finite-range, constants depending on delta) treatment or a hypothesis N>200. Source never addresses it. Also later text uses 'n not equal n_i' for all n in I.
+NOTE: SOURCE_GAP (substantive): not in print; the anchor hypotheses (N_k>100 only) require it. N=200 and N>200 give exactly 200 distinct n_i, so only 101<=N<=199 is concerned. Proposed by slice-review-D.
 
 NODE: dz:prop2.1#est7
 KIND: step
@@ -3703,8 +3818,8 @@ CONTRACT_ID: dz.prop21.est7
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
-SOURCE_CONCLUSION: constants c<=C depending on delta: c <= prod_{i=1}^{200} abs(e(x)-e(alpha n_i))/abs(e(x)-e(n_i p/N)) <= C
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+SOURCE_CONCLUSION: printed (7), L259-L267, universal implicit constants: delta^3 <~ prod_{i=1}^{200} abs(e(x)-e(alpha n_i))/abs(e(x)-e(n_i p/N)) <~ delta^{-1}
+CONSTANT_SCOPE: delta only
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3714,13 +3829,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#ineq6 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L259-L267 | abs(alpha n_i - n_i p/N)<=1/N bounds the perturbation of e(alpha n_i) against e(n_i p/N)
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L259-L267 | n_i are the near indices; number of factors is 200
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: printed '(7): delta^3 <~ prod <~ delta^-1' is not justified as written: each factor is >= c*delta and <= C/delta using abs(e(x)-e(n_i alpha))>=4 dist(x-n_i alpha,Z)>=4delta/N (second clause of (4)), abs(e(x)-e(n_i p/N))<=2pi*100/N, abs(e(x)-e(n_i p/N))>=4delta/N (third clause of (4)), perturbation <=2pi/N; product of 200 factors gives delta^200-type exponents with universal constants^200. The final claim ~_delta 1 is unaffected since constants may depend on delta.
+NOTE: SOURCE_GAP: the printed exponents are unjustified: factor-by-factor bounds (each factor >= c*delta and <= C/delta via the second and third clauses of (4); perturbation <=2pi/N) give c^200 delta^{+-200}-type bounds, NOT delta^3 and delta^-1; to get the printed exponents one would also have to count that only O(1) of the 200 factors can be near the critical scale (alpha n_i = n_i p/N + O(1/N) and the n_i p/N are 1/N-separated). Only the weaker form consumed by the assembly is used: constants c<=C depending on delta, c <= product ratio <= C. The final claim ~_delta 1 is unaffected.
 
 NODE: dz:prop2.1#ratio-identity
 KIND: step
@@ -3732,7 +3847,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: for n in [1,N]: abs(e(x)-e(alpha n))/abs(e(x)-e(np/N)) = abs(1+z_n) with z_n=(1-e(alpha n-np/N))/(e(x-np/N)-1); for n not equal n_i: abs(z_n)<=10/(N*dist(x-np/N,Z))<1/2
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: absolute
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3742,9 +3857,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#ineq6 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L300-L316 | numerator abs(1-e(alpha n-np/N))<=2pi/N from (6)
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L300-L316 | n not equal n_i means dist(x-np/N,Z)>100/N so denominator abs(e(y)-1)>=4*dist(y,Z) is not small
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3760,7 +3875,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: sum over n in [1,N], n not in {n_i}, dist(x-np/N,Z)>=delta of 1/(N*dist(x-np/N,Z)) <= C*log(1/delta)
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: absolute
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3770,9 +3885,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L317-L355 | the points np/N mod 1 are N distinct grid points, so at most two lie in each interval of length 1/N at a given distance from x
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L317-L355 | excluded n_i leave only distances >=100/N from x
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3788,7 +3903,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: exist c<=C depending on delta: c <= prod_{n not n_i, dist(x-np/N,Z)>=delta} abs(1+z_n) <= C
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: delta only
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3798,9 +3913,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#ratio-identity | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L317-L356 | abs(1+z_n) factors with abs(z_n)<1/2
 EDGE: dz:prop2.1#harmonic-sum | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L317-L356 | sum of abs(z_n) bounded by 10*C*log(1/delta), exponentiated via 1+t<=e^t (upper) and e^{-10t}<=1-t, 0<t<1/2 (lower)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3824,9 +3939,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3842,7 +3957,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: A={n in [1,N]: n not in {n_i}, dist(x-np/N,Z)<delta}; for n in A: abs(z_n)<1/10
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3854,13 +3969,41 @@ EDGE: dz:prop2.1#eq9 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L377
 EDGE: dz:prop2.1#ratio-identity | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L377-L395 | z_n is the ratio from the identity
 EDGE: dz:Mk | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L377-L395 | abs(alpha n-np/N)=n abs(alpha-p/N)=n/(N^2 M)
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L377-L395 | n in A is not an n_i so dist>100/N
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: SOURCE_GAP (minor): displayed numerics '2n/(N^2 M) / (100/(2N)) < 1/10' do not follow literally from (9) (numerator should carry 2*2pi, denominator pi*100/N); the final inequality <1/10 still holds (about 4n/(100 N M)<=1/25). Also A is empty unless N delta>100.
+
+NODE: dz:prop2.1#A-empty
+KIND: step
+TITLE: If N delta<=100 then A is empty and (11)/Taylor sums vanish
+STATEMENT_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574
+PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574
+CONTRACT_ID: dz.prop21.A-empty
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: setting of dz:prop2.1
+SOURCE_QUANTIFIERS: fixed k, delta, x
+SOURCE_CONCLUSION: A={n!=n_i: dist(x-np/N,Z)<delta} requires 100/N<dist<delta, hence is empty when N delta<=100; also, when N delta>100 but M_1^{3/2}>=N delta, the near range of near-rewrite is empty (l0 base case M_0:=1) and far-part alone gives (11)
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: dz:prop2.1#window, dz:prop2.1#A-small
+ROUTES: -
+ROUTE_FOR: -
+EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | n not n_i means dist>100/N
+EDGE: dz:prop2.1#A-small | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | definition of A
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: slice-review-D
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP (substantive): print never treats these cases; choose-l0, eq11, exp-sum-bounded, assembly should depend on it. Proposed by slice-review-D.
 
 NODE: dz:prop2.1#log-elem
 KIND: step
@@ -3880,9 +4023,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3898,7 +4041,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: for n in A: abs(z_n)<=4n/(M N^2 dist(x-np/N,Z)) <= C/(N dist(x-np/N,Z))
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: absolute (4n/(M N^2 dist)<=4/(N dist) uses only n<=N, M>=1)
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3909,9 +4052,9 @@ ROUTE_FOR: -
 EDGE: dz:prop2.1#eq9 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L413-L428 | (9) upper bound on numerator and lower bound on denominator
 EDGE: dz:Mk | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L413-L428 | abs(alpha n-np/N)=n/(N^2 M) and M>=1, n<=N
 EDGE: dz:prop2.1#A-small | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L413-L428 | abs(z_n)<1/10 setting and z_n definition
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3927,7 +4070,7 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: sum_{n in A} abs(z_n)^2 <= C
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: absolute (shells i>=100, at most 2 grid points per shell)
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
@@ -3938,9 +4081,9 @@ ROUTE_FOR: -
 EDGE: dz:prop2.1#zn-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L429-L438 | insert abs(z_n)<=C/(N dist) and square
 EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L429-L438 | points np/N distinct so at most 2 per shell of width 1/N
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L429-L438 | all points of A are at distance >=100/N from x so shell index i>=100
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3961,15 +4104,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#log-elem, dz:prop2.1#zn-square-sum, dz:prop2.1#A-small
+DEPS: dz:prop2.1#log-elem, dz:prop2.1#zn-square-sum, dz:prop2.1#A-small, dz:prop2.1#ratio-identity
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#log-elem | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L439-L468 | apply the two-sided bound to each z_n and multiply
 EDGE: dz:prop2.1#zn-square-sum | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L439-L468 | total exponent error sum abs(z_n)^2 is O(1)
 EDGE: dz:prop2.1#A-small | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L439-L468 | hypothesis abs(z_n)<1/10
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#ratio-identity | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L439-L468 | z_n and the identity ratio=abs(1+z_n) for n in A are defined there
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -3994,9 +4138,9 @@ DEPS: dz:Mk
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:Mk | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L469-L483 | M abs(t)=1 is the definition of M_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4024,9 +4168,9 @@ EDGE: dz:prop2.1#t-and-eq10 | source/demeter-zaharescu-2012-jmaa.extracted.txt#u
 EDGE: dz:prop2.1#A-small | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L484-L510 | z_n expressed via 1-e(s) and e(y)-1
 EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L484-L510 | distinct points at distance >=100/N make the error sum finite
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L484-L510 | y>=100/N in absolute value
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4047,18 +4191,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#coprime-perm, dz:prop2.1#taylor
+DEPS: dz:prop2.1#coprime-perm, dz:prop2.1#taylor, dz:prop2.1#t-and-eq10
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#coprime-perm | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L511-L549 | substitute m=np mod N (bijection), so {np/N}=m/N and original n equals m*=p^-1 m mod N
 EDGE: dz:prop2.1#taylor | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L511-L549 | rewrites the main term produced by the Taylor step
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#t-and-eq10 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L511-L549 | t is defined there and the statement is expressed in t
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (minor): index range conventions ('delta >= abs(x-n/N) >= 100/N' with closed endpoints and real distance, versus A defined with strict dist<delta and n not n_i; residue 0 versus N; n* in 1..N) are not reconciled; boundary terms are O(1) in the later normalization. Uses (10) to replace dist by abs.
+NOTE: SOURCE_GAP (minor): index range conventions ('delta >= abs(x-n/N) >= 100/N' with closed endpoints and real distance, versus A defined with strict dist<delta and n not n_i; residue 0 versus N; n* in 1..N) are not reconciled; boundary terms are O(1) in the later normalization. Uses (10) to replace dist by abs. Review slice-review-D: the residue 0 versus N worry does not arise (abs(x-m/N)<delta and x in [delta,1-delta] force 0<m<N); only the closed range <=delta in (11) versus strict <delta in A is real and costs at most 2 terms.
 
 NODE: dz:prop2.1#pinv
 KIND: step
@@ -4079,9 +4224,9 @@ DEPS: dz:eq2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:eq2 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L551-L551 | (2) with (-1)^(k-1)=1 for odd k gives p_k N_{k-1} - p_{k-1} N_k = 1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4097,23 +4242,24 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: k in E; E, D satisfy (3)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: for 1<=i<=k+1: a_i <= C*D*M
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: depends on D and on alpha (a_1=floor(1/alpha)); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:eq1, dz:Mk
+DEPS: dz:eq1, dz:Mk, ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:eq1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L552-L558 | (1) gives M >= N_{k+1}/N_k
 EDGE: dz:Mk | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L552-L558 | M=M_k definition
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L552-L558 | a_i<=N_i/N_{i-1} uses N_i=a_i N_{i-1}+N_{i-2} (See [7], L553)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: 'Due to (3) we have a_i <~ DM' is not derived. Derivation: a_i<=N_i/N_{i-1} (recurrence N_i=a_i N_{i-1}+N_{i-2}); with (3) for j=i-1<=k: N_{j+1}/N_j <= D N_{k+1}/N_k (taking the reciprocal in (3)) and N_{k+1}/N_k<=M by (1). Consumes the hypothesis k in E with D satisfying (3) (statement hypothesis of dz:prop2.1, not an existence node). Index range 'i<=k+1' with j from 1.
+NOTE: SOURCE_GAP: 'Due to (3) we have a_i <~ DM' is not derived. Derivation: a_i<=N_i/N_{i-1} (recurrence N_i=a_i N_{i-1}+N_{i-2}); with (3) for j=i-1<=k: N_{j+1}/N_j <= D N_{k+1}/N_k (taking the reciprocal in (3)) and N_{k+1}/N_k<=M by (1). Consumes the hypothesis k in E with D satisfying (3) (statement hypothesis of dz:prop2.1, not an existence node). Index range 'i<=k+1' with j from 1. SOURCE_GAP: i=1 under the frozen reading j>=1 of (3): a_i<~DM for i<=k+1 follows only for i>=2 (j=i-1>=1; i=k+1 needs D>=1, which follows from j=k). For i=1, a_1<=D M is not derivable; one has a_1<=a_1 M with a_1=floor(1/alpha) depending on alpha, hence the alpha-dependence of the constant.
 
 NODE: dz:prop2.1#cf-ratio
 KIND: step
@@ -4124,7 +4270,7 @@ CONTRACT_ID: dz.prop21.cf-ratio
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
-SOURCE_CONCLUSION: rho_i=N_i/N_{i-1} satisfies rho_i=a_i+1/rho_{i-1}, rho_1=a_1; hence N/p^{-1} = N_k/N_{k-1} = [a_k,a_{k-1},...,a_1] as a regular continued fraction, with last convergent N_k/N_{k-1}
+SOURCE_CONCLUSION: rho_i=N_i/N_{i-1} satisfies rho_i=a_i+1/rho_{i-1}, rho_1=a_1; hence N/p^{-1} = N_k/N_{k-1} = [a_k,a_{k-1},...,a_1] as a regular continued fraction, with last convergent N_k/N_{k-1}; consequences consumed downstream (eq12, eq13, Cl-count, convergent-approx): numerator recurrence M_{l+1}=a_{k-l}M_l+M_{l-1}; gcd(c_l,M_l)=1; indexing convention: l is 1-based, the convergents of N/p^{-1} are M_l/c_l with M_1=a_k and M_k=N=N_k (the only reading consistent with DZ L566-L571)
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4135,13 +4281,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#pinv | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L559-L565 | identifies p^-1 with N_{k-1} so N/p^-1 is N_k/N_{k-1}
 EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L559-L565 | recurrences N_i=a_i N_{i-1}+N_{i-2}, N_0=1, N_1=a_1 and continued fraction convergent theory
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Recurrence display is cited from [7]; the identification with the reversed continued fraction is stated without argument. SOURCE NOTATION CLASH: later 'M_l/c_l' denote the convergents of N/p^-1 (numerators M_l, denominators c_l, so M_k=N) and are not the earlier M_k:=1/(N_k^2 abs(alpha-p_k/N_k)); the M in 'M^5', 'M^4' is the earlier M.
+NOTE: Recurrence display is cited from [7]; the identification with the reversed continued fraction is stated without argument. SOURCE NOTATION CLASH: later 'M_l/c_l' denote the convergents of N/p^-1 (numerators M_l, denominators c_l, so M_k=N) and are not the earlier M_k:=1/(N_k^2 abs(alpha-p_k/N_k)); the M in 'M^5', 'M^4' is the earlier M. Review slice-review-D: DZ l-index (L566-L571) is unpinned; stated 1-based here.
 
 NODE: dz:prop2.1#eq12
 KIND: step
@@ -4151,21 +4297,22 @@ PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#eq12@L566-L569
 CONTRACT_ID: dz.prop21.eq12
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
-SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
+SOURCE_QUANTIFIERS: for 1<=l<=k-1 (1-based l as in dz:prop2.1#cf-ratio; M_0:=1 convention), M_l/c_l the convergents of N/p^{-1}
 SOURCE_CONCLUSION: for 0<=l<=k-1: M_{l+1} <= C*D*M*M_l where M_l/c_l are the convergents of N/p^{-1}
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: depends on D (and on alpha via a_1; see dz:prop2.1#ai-bound); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#ai-bound, dz:prop2.1#cf-ratio
+DEPS: dz:prop2.1#ai-bound, dz:prop2.1#cf-ratio, ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#ai-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L566-L569 | all partial quotients of N/p^-1 are a_1..a_k <~ DM
 EDGE: dz:prop2.1#cf-ratio | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L566-L569 | convergents of the reversed continued fraction satisfy M_{l+1}=a_{k-l}M_l+M_{l-1}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L566-L569 | numerator recurrence M_{l+1}=a_{k-l}M_l+M_{l-1} for the reversed continued fraction
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4186,17 +4333,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#cf-ratio
+DEPS: dz:prop2.1#cf-ratio, ext:niven1966
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#cf-ratio | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L779-L787 | recurrence M_i=a M_{i-1}+M_{i-2} with partial quotient a>=1 (all a_i are positive integers)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L779-L787 | numerator recurrence with partial quotients a>=1 and positive numerators
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (minor): inequality displayed with no derivation (a_i>=1, M_{i-1}>=M_{i-2}); initial indices not specified.
+NOTE: SOURCE_GAP (minor): inequality displayed with no derivation (a_i>=1, M_{i-1}>=M_{i-2}); initial indices not specified. Review slice-review-D: M_{i-1}>=M_{i-2} needs the initial convention M_0:=1 (or l>=2); state it.
 
 NODE: dz:prop2.1#choose-l0
 KIND: step
@@ -4207,23 +4355,24 @@ CONTRACT_ID: dz.prop21.choose-l0
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
-SOURCE_CONCLUSION: if N delta>100 there is l0 with C*N*delta/M^{3/2} <= M_{l0}^{3/2} < N delta
+SOURCE_CONCLUSION: printed (L570-L574), unconditional: choose l0 such that N delta/M^{3/2} <~ M_{l0}^{3/2} < N delta
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#eq12
+DEPS: dz:prop2.1#eq12, dz:prop2.1#A-empty
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#eq12 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L570-L574 | (12) means consecutive M_l grow at most by factor <~ M, so the largest l with M_l^{3/2}<N delta satisfies M_{l0+1}^{3/2}>=N delta, giving the lower bound
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#A-empty | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | regime N delta<=100 / empty base case not covered by the printed choice
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): existence needs M_0=1 (or M_1=a_k) < N delta, and l0<k (M_k=N, N^{3/2}>=N delta). With only N>100 and delta<1/100, N delta can be <1, so l0 may not exist; the case N delta<=100 is exactly the case A empty, where (11) is vacuous - never said. Also 'this is possible due to (12)' is the whole justification.
+NOTE: SOURCE_GAP (substantive): existence of l0 is asserted for all N,delta. It can fail: it needs some convergent numerator M_l with M_l^{3/2}<N delta, but M_1=a_k can be as large as ~DM and a_k^{3/2}>=N delta is possible even with N delta>100 (e.g. N=10^6, delta=10^-3, a_k=150). One must then allow the empty base case (M_0:=1, empty near range); the lower bound N delta/M^{3/2}<~1 then holds because a_k<=DM gives M^{3/2}>=(a_k/D)^{3/2}>~N delta. Also l0<=k-1 holds since M_k=N, N^{3/2}>=N delta. Regimes N delta<=100 handled by dz:prop2.1#A-empty.
 
 NODE: dz:prop2.1#far-part
 KIND: step
@@ -4234,7 +4383,7 @@ CONTRACT_ID: dz.prop21.far-part
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
-SOURCE_CONCLUSION: (1/M)*abs(sum_{n in [1,N], abs(x-n/N)>=M_{l0}^{3/2}/N} (n*/N)/(Nx-n)) <= C_delta
+SOURCE_CONCLUSION: (1/M) * sum over n in [1,N] with abs(x-n/N)>=M_{l0}^{3/2}/N of abs((n*/N)/(Nx-n)) <= C_delta (the printed display L574-L576 bounds the sum of absolute values, (1/M) sum 1/i; valid for any sub-range of [0,1])
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4245,13 +4394,13 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#choose-l0 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L574-L606 | cutoff M_{l0}^{3/2} with N delta/M^{3/2} <~ M_{l0}^{3/2} gives log(N/M_{l0}^{3/2}) <~ log M + log(1/delta)
 EDGE: dz:prop2.1#reindex | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L574-L606 | the sum is the one produced by the rewriting
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: 'Reasoning as before' (grouping integer n by i=abs(Nx-n) with n*/N<=1) and the final step (log M+log(1/delta))/M <=_delta 1 not written out.
+NOTE: SOURCE_GAP: 'Reasoning as before' (grouping integer n by i=abs(Nx-n) with n*/N<=1) and the final step (log M+log(1/delta))/M <=_delta 1 not written out. Review slice-review-D: a bound on the absolute sum is what transfers to the sub-range delta>=abs(x-n/N)>=100/N used in (11); a bound on abs(sum) would not.
 
 NODE: dz:prop2.1#near-rewrite
 KIND: step
@@ -4274,13 +4423,13 @@ ROUTE_FOR: -
 EDGE: dz:prop2.1#pinv | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L607-L617 | n*/N={N_{k-1} n/N} when p^-1=N_{k-1}
 EDGE: dz:prop2.1#choose-l0 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L607-L617 | sets the truncation range M_{l0}^{3/2}
 EDGE: dz:prop2.1#reindex | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L607-L617 | starts from the rewritten sum
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): 'can be written as ... + O(1), where u is irrelevant' is asserted. Needs: j=n-n0 with n0 nearest integer to Nx so Nx-n=-(j-theta), abs(theta)<=1/2, u=N_{k-1} n0/N mod 1; replacement of 1/(j-theta) by 1/j costs sum 1/j^2 over j (O(1)) after dropping terms abs(j)<100 (the range excludes abs(x-n/N)<100/N) and the j=0 term, which the displayed formula leaves undefined; sign convention.
+NOTE: SOURCE_GAP (substantive): 'can be written as ... + O(1), where u is irrelevant' is asserted. Needs: j=n-n0 with n0 nearest integer to Nx so Nx-n=-(j-theta), abs(theta)<=1/2, u=N_{k-1} n0/N mod 1; replacement of 1/(j-theta) by 1/j costs sum 1/j^2 over j (O(1)) after dropping terms abs(j)<100 (the range excludes abs(x-n/N)<100/N) and the j=0 term, which the displayed formula leaves undefined; sign convention. u=N_{k-1} n_0/N mod 1 depends on x,N,k; every downstream estimate (Cl-count ... main-sum) must hold uniformly in u. The terms 0<abs(j)<100 added back cost (1/M) sum 1/abs(j)=O(1), absolute.
 
 NODE: dz:prop2.1#small-j-bound
 KIND: step
@@ -4291,7 +4440,7 @@ CONTRACT_ID: dz.prop21.small-j-bound
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: M>=1
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
-SOURCE_CONCLUSION: (1/M) sum_{0<abs(j)<=M^5} 1/abs(j) <= C (hence also for ranges abs(j)<=M_{l1}^{3/2} with M_{l1}<M^5)
+SOURCE_CONCLUSION: (1/M) sum_{0<abs(j)<=M^{15/2}} 1/abs(j) <= C (absolute; trivially 2(1+7.5 log M)/M); covers both uses: the trivial case abs(j)<M_{l0}^{3/2}<N<M^5 and abs(j)<=M_{l1}^{3/2}
 CONSTANT_SCOPE: C absolute
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4300,13 +4449,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Trivial harmonic bound 2(1+5 log M)/M; fractional-part numerators are bounded by 1. SOURCE_GAP (minor): j=0 term excluded silently.
+NOTE: Trivial harmonic bound. Review slice-review-D: the earlier claim "also |j|<=M_{l1}^{3/2} since M_{l1}<M^5" was wrong (M_{l1}<M^5 gives M_{l1}^{3/2}<M^{15/2}, not M^5); range corrected to M^{15/2}. SOURCE_GAP (minor): j=0 term excluded silently.
 
 NODE: dz:prop2.1#choose-l1
 KIND: step
@@ -4317,7 +4466,7 @@ CONTRACT_ID: dz.prop21.choose-l1
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
-SOURCE_CONCLUSION: either M_{l0}^{3/2}<=M^{15/2} (then the near sum is O(1) by small-j-bound) or there is l1<l0 with c M^4<=M_{l1}<M^5
+SOURCE_CONCLUSION: printed dichotomy (L618-L622): either M^5>N (trivial case) or otherwise there is l1<l0 with M^4 <~ M_{l1} < M^5
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4329,13 +4478,13 @@ ROUTE_FOR: -
 EDGE: dz:prop2.1#eq12 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L618-L624 | jumps of M_l by factor <~ M let one land M_l in [c M^4, M^5)
 EDGE: dz:prop2.1#choose-l0 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L618-L624 | l1<l0 and M_{l0} lower bound control which case applies
 EDGE: dz:prop2.1#small-j-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L618-L624 | trivial case and restriction abs(j)<=M_{l1}^{3/2}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): DZ split on 'M^5>N' versus 'otherwise l1 exists'. If N>=M^5 but N delta is not much larger than M^5 then M_{l0}<~(N delta)^{2/3}<M^4 and no l1<l0 with M_{l1}>=M^4 exists; the correct dichotomy is on M_{l0} (or M_{l0}^{3/2} vs M^5), not on N. Also 'M^4 <~ M_{l1}' lower constant depends on D via (12).
+NOTE: SOURCE_GAP (substantive): the printed dichotomy on N is wrong: for N>=M^5 one only has M_{l0}>~(delta N)^{2/3}/M, and at N~M^5 M_{l0}<~M^{10/3}<M^4, so no l1<l0 with M_{l1}>=cM^4 exists, while the printed "otherwise" asserts it. The correct dichotomy is on M_{l0}: M_{l0}<M^5 (then abs(j)<M_{l0}^{3/2}<M^{15/2}, trivial by dz:prop2.1#small-j-bound) versus M_{l0}>=M^5 (then l1:=largest l with M_l<M^5 satisfies M_{l1}>~M^4 by (12), provided the first numerator a_k<M^5; if a_k>=M^5 then M^4<=D, a bounded case). Also the closed ranges M_l^{3/2}<=abs(j)<=M_{l+1}^{3/2} overlap at endpoints. The extractor graph models the repaired dichotomy.
 
 NODE: dz:prop2.1#convergent-approx
 KIND: step
@@ -4357,13 +4506,39 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#cf-ratio | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L625-L631 | p^-1/N=N_{k-1}/N has convergents c_l/M_l (index shift) from the reversed continued fraction
 EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L625-L631 | best-approximation bound abs(x-c/M)<=1/(M_l M_{l+1}) for a convergent
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: SOURCE_GAP (minor): the index shift 'lth convergent of p^-1/N is c_{l-1}/M_{l-1}' is asserted ('It is known'), and the last convergent equals p^-1/N.
+
+NODE: dz:prop2.1#Cl-def
+KIND: definition
+TITLE: Definition of C_l (with its constant K)
+STATEMENT_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#Cl-def@L662-L670
+PROOF_SOURCE: -
+CONTRACT_ID: dz.prop21.Cl-def
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: u real; l1<=l<=l0-1
+SOURCE_QUANTIFIERS: u, l
+SOURCE_CONCLUSION: C_l := {j : M_l^{3/2}<=abs(j)<=M_{l+1}^{3/2}, dist(u+c_l j/M_l,Z) >~ M^{1/2} M_l^{-1/2}} (the implicit constant K is unspecified in print)
+CONSTANT_SCOPE: K absolute, must be chosen >= 2*(constant of dz:prop2.1#shift-bound); one K shared by Cl-count and frac-stability
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: -
+ROUTES: -
+ROUTE_FOR: -
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: slice-review-D
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP (minor): print says ">~" without constant; Cl-count counts the complement with "<~" and frac-stability needs ">=K eps" with K above the shift-bound constant, so the constant is a shared witness. Proposed by slice-review-D.
 
 NODE: dz:prop2.1#shift-bound
 KIND: step
@@ -4385,9 +4560,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#convergent-approx | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L632-L644 | multiply by abs(j)
 EDGE: dz:prop2.1#eq12 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L632-L661 | M_{l+1}<~M M_l turns M_{l+1}^{1/2}/M_l into M^{1/2}M_l^{-1/2}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4401,26 +4576,27 @@ PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#Cl-count@L662-L70
 CONTRACT_ID: dz.prop21.Cl-count
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
-SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
+SOURCE_QUANTIFIERS: for every real u; l1<=l<=l0-1
 SOURCE_CONCLUSION: with C_l={M_l^{3/2}<=abs(j)<=M_{l+1}^{3/2}: dist(u+c_l j/M_l,Z) >~ M^{1/2}M_l^{-1/2}}: card of block minus C_l <= C*M_{l+1}^{3/2} M^{1/2} M_l^{-1/2}
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#cf-ratio, dz:prop2.1#choose-l1, dz:prop2.1#eq12
+DEPS: dz:prop2.1#cf-ratio, dz:prop2.1#eq12, ext:niven1966, dz:prop2.1#Cl-def
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#cf-ratio | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L682-L708 | gcd(c_l,M_l)=1 for convergents so j->c_l j mod M_l is a bijection on residues
-EDGE: dz:prop2.1#choose-l1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L682-L708 | l>=l1 gives M_l>=M^4>=M, needed to dominate the additive error terms in the count
 EDGE: dz:prop2.1#eq12 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L682-L708 | M_{l+1}<~M M_l relates block length to M_l
-TOPOLOGY_STATUS: PROPOSED
+EDGE: ext:niven1966 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L682-L708 | gcd(c_l,M_l)=1 for every convergent; cf-ratio does not state it separately
+EDGE: dz:prop2.1#Cl-def | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L662-L708 | C_l is defined there and its complement is counted here
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (substantive): 'It follows that' with no argument. Needs coprimality of c_l, M_l, counting j in a window of length L with dist(u+c_l j/M_l,Z)<=eps is <=(L/M_l+1)(2 eps M_l+1), and verifying this is <~ L eps using L>=M_l^{3/2}, eps=M^{1/2}M_l^{-1/2}, M_l>=M. The definition of C_l uses '>~' with an unspecified constant (must be at least twice the constant in shift-bound).
+NOTE: SOURCE_GAP (substantive): 'It follows that' with no argument. Needs coprimality of c_l, M_l, counting j in a window of length L with dist(u+c_l j/M_l,Z)<=eps is <=(L/M_l+1)(2 eps M_l+1), and verifying this is <~ L eps using L>=M_l^{3/2}, eps=M^{1/2}M_l^{-1/2}, M_l>=M. The definition of C_l uses '>~' with an unspecified constant (must be at least twice the constant in shift-bound). Review slice-review-D: M_l>=M^4>=M is NOT needed (the count (L/M_l+1)(2 eps M_l+1)<~L eps needs only M_{l+1}^{3/2}>=M_l and eps M_l=M^{1/2}M_l^{1/2}>=1, both automatic); edge to choose-l1 removed.
 
 NODE: dz:prop2.1#frac-stability
 KIND: step
@@ -4430,20 +4606,21 @@ PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#frac-stability@L6
 CONTRACT_ID: dz.prop21.frac-stability
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
-SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
+SOURCE_QUANTIFIERS: for every real u; j in C_l
 SOURCE_CONCLUSION: for j in C_l: abs({u+N_{k-1}j/N}-{u+c_l j/M_l}) <= C*M^{1/2}M_l^{-1/2}
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#shift-bound
+DEPS: dz:prop2.1#shift-bound, dz:prop2.1#Cl-def
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#shift-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L682-L708 | perturbation of the argument by <~ M^{1/2}M_l^{-1/2} while the distance of u+c_l j/M_l to Z is >~ the same scale, so the fractional parts do not jump
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#Cl-def | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L662-L708 | the constant K in C_l must be at least twice the shift-bound constant (shared-constant coordination)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4457,26 +4634,27 @@ PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#error-block@L709-
 CONTRACT_ID: dz.prop21.error-block
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
-SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
+SOURCE_QUANTIFIERS: for every real u; l1<=l<=l0-1
 SOURCE_CONCLUSION: abs(sum_{M_l^{3/2}<abs(j)<M_{l+1}^{3/2}} {u+N_{k-1}j/N}/j - sum {u+c_l j/M_l}/j) <= C*M^2 M_l^{-1/2}
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#Cl-count, dz:prop2.1#frac-stability, dz:prop2.1#eq12
+DEPS: dz:prop2.1#Cl-count, dz:prop2.1#frac-stability, dz:prop2.1#eq12, dz:prop2.1#Cl-def
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#Cl-count | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L741-L778 | terms with j outside C_l: count times 1/M_l^{3/2}
 EDGE: dz:prop2.1#frac-stability | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L741-L778 | terms with j in C_l: sum of difference times 1/abs(j)
 EDGE: dz:prop2.1#eq12 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L741-L778 | M_{l+1}^{3/2}/M_l^{3/2}<=(C M)^{3/2} gives M^{3/2}M^{1/2}=M^2 and log(M_{l+1}/M_l)<~log M<=M^{1/2}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#Cl-def | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L741-L778 | j in C_l versus its complement split the block sum
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP (minor): the harmonic sums over C_l (M^{1/2}M_l^{-1/2} log M) and over the complement (count/M_l^{3/2}) are summarized in one display.
+NOTE: SOURCE_GAP (minor): the harmonic sums over C_l (M^{1/2}M_l^{-1/2} log M) and over the complement (count/M_l^{3/2}) are summarized in one display. Uses elementary sum over a block of 1/abs(j) <~ log(M_{l+1}/M_l) <~ log M <= M^{1/2}; closed versus strict range noted.
 
 NODE: dz:prop2.1#error-sum
 KIND: step
@@ -4499,9 +4677,9 @@ ROUTE_FOR: -
 EDGE: dz:prop2.1#error-block | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L779-L787 | each block error is <~ M^2 M_l^{-1/2}
 EDGE: dz:prop2.1#eq13 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L779-L787 | geometric growth M_l>=2^{(l-l1)/2}M_{l1}
 EDGE: dz:prop2.1#choose-l1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L779-L787 | M_{l1}>=c M^4 so first term is M^2/M^2<=C
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4525,9 +4703,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4541,7 +4719,7 @@ PROOF_SOURCE: source/demeter-zaharescu-2012-jmaa.extracted.txt#main-block@L788-L
 CONTRACT_ID: dz.prop21.main-block
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
-SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
+SOURCE_QUANTIFIERS: for every real u (u arbitrary; the class weights {u+c_l r/M_l}<=1); l1<=l<=l0-1
 SOURCE_CONCLUSION: abs(sum_{M_l^{3/2}<abs(j)<M_{l+1}^{3/2}} {u+c_l j/M_l}/j) <= C*M_l^{-1/2}
 CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
 FROZEN_FILE: -
@@ -4552,9 +4730,9 @@ DEPS: dz:prop2.1#residue-harmonic
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#residue-harmonic | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L811-L835 | group j by residue class r mod M_l; fractional part depends only on r; multiply each class sum O(M_l^{-3/2}) by weight <=1 and sum over M_l classes
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4581,9 +4759,9 @@ ROUTE_FOR: -
 EDGE: dz:prop2.1#main-block | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L836-L856 | each block is O(M_l^{-1/2})
 EDGE: dz:prop2.1#eq13 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L836-L856 | geometric growth of M_l makes sum_l M_l^{-1/2} bounded
 EDGE: dz:prop2.1#choose-l1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L836-L856 | summation starts at l1
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4599,12 +4777,12 @@ CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: setting of dz:prop2.1 (k in E odd, N=N_k>100, 0<delta<1/100, x in [0,1] with (4), p=p_k, M=M_k)
 SOURCE_QUANTIFIERS: fixed k, delta, x as in dz:prop2.1
 SOURCE_CONCLUSION: (1/M)*abs(sum_{n in [1,N], delta>=abs(x-n/N)>=100/N} (n*/N)/(Nx-n)) <= C (C depends on delta and D)
-CONSTANT_SCOPE: implicit constants depend only on delta and on alpha via D=D(alpha) (and E); independent of k, N, M, x
+CONSTANT_SCOPE: C depends on delta, on D and on alpha (via a_1); uniform in u
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#far-part, dz:prop2.1#near-rewrite, dz:prop2.1#choose-l1, dz:prop2.1#small-j-bound, dz:prop2.1#error-sum, dz:prop2.1#main-sum
+DEPS: dz:prop2.1#far-part, dz:prop2.1#near-rewrite, dz:prop2.1#choose-l1, dz:prop2.1#small-j-bound, dz:prop2.1#error-sum, dz:prop2.1#main-sum, dz:prop2.1#A-empty
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#far-part | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L574-L606 | contributes the part abs(x-n/N)>=M_{l0}^{3/2}/N
@@ -4613,13 +4791,14 @@ EDGE: dz:prop2.1#choose-l1 | source/demeter-zaharescu-2012-jmaa.extracted.txt#us
 EDGE: dz:prop2.1#small-j-bound | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L618-L624 | abs(j)<=M_{l1}^{3/2} part is O(1)
 EDGE: dz:prop2.1#error-sum | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L779-L787 | replacement of N_{k-1}/N by c_l/M_l costs O(1) in total
 EDGE: dz:prop2.1#main-sum | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L836-L856 | the c_l/M_l sums are O(1) in total
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#A-empty | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | regimes N delta<=100 and empty near range where (11) is vacuous or reduces to the far part
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Labeled target display; closes with 'By putting everything together we conclude that (11) holds'. Constant depends on delta (far part) and on D (via (12)). Note: in the l0 undefined regime (A empty) (11) is vacuous.
+NOTE: Labeled target display; closes with 'By putting everything together we conclude that (11) holds'. Constant depends on delta (far part) and on D (via (12)). Note: in the l0 undefined regime (A empty) (11) is vacuous. SOURCE_GAP: the final assembly "By putting everything together we conclude that (11) holds" (L856) hides a block decomposition and case split not written in print: (11) range = far part | near part; near part = j-sum + O(1); j-sum split into abs(j)<=M_{l1}^{3/2} (small-j) and blocks l1..l0-1, each block = (N_{k-1}/N-term) = (c_l/M_l-term) + error; the trivial case bypasses l1. The closed range <=delta in (11) versus the strict <delta in A is recorded.
 
 NODE: dz:prop2.1#exp-sum-bounded
 KIND: step
@@ -4636,16 +4815,17 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#taylor, dz:prop2.1#reindex, dz:prop2.1#eq11, dz:prop2.1#t-and-eq10
+DEPS: dz:prop2.1#taylor, dz:prop2.1#reindex, dz:prop2.1#eq11, dz:prop2.1#t-and-eq10, dz:prop2.1#A-empty
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#taylor | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L484-L510 | sum z_n = -t*Sigma' + O(1) with Sigma' the n*-sum (after reindexing)
 EDGE: dz:prop2.1#reindex | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L511-L549 | identifies Sigma' with the sum in (11)
 EDGE: dz:prop2.1#eq11 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L550-L550 | abs(t*Sigma')=M abs(t)*(1/M)abs(Sigma')<=C by M abs(t)=1
 EDGE: dz:prop2.1#t-and-eq10 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L469-L483 | M abs(t)=1, t real so exponent is real and abs(exp(w))=exp(Re w)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#A-empty | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L550-L550 | sum over A vanishes when A is empty
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4666,7 +4846,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: dz:prop2.1#root-product-size, dz:prop2.1#est7, dz:prop2.1#est8, dz:prop2.1#A-product-exp, dz:prop2.1#exp-sum-bounded, dz:prop2.1#window
+DEPS: dz:prop2.1#root-product-size, dz:prop2.1#est7, dz:prop2.1#est8, dz:prop2.1#A-product-exp, dz:prop2.1#exp-sum-bounded, dz:prop2.1#window, dz:prop2.1#ratio-identity, dz:prop2.1#small-N, dz:prop2.1#A-empty
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#root-product-size | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L197-L230 | benchmark prod abs(e(x)-e(np/N)) = abs(e(Nx)-1) ~_delta 1
@@ -4675,13 +4855,16 @@ EDGE: dz:prop2.1#est8 | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L31
 EDGE: dz:prop2.1#A-product-exp | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L439-L468 | ratio over the group A reduces to abs(exp(sum z_n))
 EDGE: dz:prop2.1#exp-sum-bounded | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L484-L856 | abs(exp(sum z_n)) ~ 1
 EDGE: dz:prop2.1#window | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L245-L258 | partition [1,N]={n_i} + {n not n_i, dist>=delta} + A
-TOPOLOGY_STATUS: PROPOSED
+EDGE: dz:prop2.1#ratio-identity | source/demeter-zaharescu-2012-jmaa.extracted.txt#use@L300-L356 | ratio over n not n_i equals abs(1+z_n); est8 and A-product-exp state the products
+EDGE: dz:prop2.1#small-N | source/demeter-zaharescu-2012-jmaa.extracted.txt#window@L245-L258 | regime 100<N<200 is discharged by the separate argument
+EDGE: dz:prop2.1#A-empty | source/demeter-zaharescu-2012-jmaa.extracted.txt#l0@L570-L574 | regime N delta<=100 discharged separately
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: DZ never state the final multiplication of the four ratios (n_i group, dist>=delta group, A group, benchmark product) nor that N-independence of the constants follows because each bound is uniform in N and x; also the case N<=200 / A empty (see window, choose-l0). Remark 2.2 (constant independent of N) is recorded in CONSTANT_SCOPE of the root.
+NOTE: SOURCE_GAP: DZ never state the final multiplication of the four ratios (n_i group, dist>=delta group, A group, benchmark product) nor that N-independence of the constants follows because each bound is uniform in N and x; also the case N<=200 / A empty (see window, choose-l0). Remark 2.2 (constant independent of N) is recorded in CONSTANT_SCOPE of the root. The partition [1,N]={n_i} + {n!=n_i, dist>=delta} + A has an equality overlap at dist=delta between (8) <= and A strict <; harmless.
 
 NODE: dz:prop2.1
 KIND: proposition
@@ -4702,13 +4885,13 @@ DEPS: dz:prop2.1#assembly
 ROUTES: -
 ROUTE_FOR: -
 EDGE: dz:prop2.1#assembly | source/demeter-zaharescu-2012-jmaa.extracted.txt#proof-prop2.1@L197-L856 | the proof ends by comparing the product to abs(e(Nx)-1) via the three ratio groups
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: slice-D
-REVIEWER: -
+REVIEWER: slice-review-D
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: FROZEN anchor DZProp21_v1. Printed (3) takes j<=k without lower limit; frozen reading j from 1 (decision D-2..D-4). Remark 2.2: constants c1,c2 independent of N (and k, x). Implicit constants in DZ ('no parameter specified') depend on 'fundamental parameters of Thm 1.4' i.e. alpha, E, D; frozen statement makes this explicit. Hypothesis (3) (k in E) is consumed inside ai-bound, not through the existence node dz:eq3.
+NOTE: FROZEN anchor DZProp21_v1. Printed (3) takes j<=k without lower limit; frozen reading j from 1 (decision D-2..D-4). Remark 2.2: constants c1,c2 independent of N (and k, x). Implicit constants in DZ ('no parameter specified') depend on 'fundamental parameters of Thm 1.4' i.e. alpha, E, D; frozen statement makes this explicit. Hypothesis (3) (k in E) is consumed inside ai-bound, not through the existence node dz:eq3. CONSTANT_SCOPE reading "alpha,E,D,delta" is an author-approved interpretation (D-2..D-4) of DZ "depend on the (harmless) fundamental parameters introduced in the proof of Thm 1.4" (txt L128; the printed list at L918 is D, alpha, beta, A, B, F, eps_i, c1, c2, d, m, gamma). Hypothesis E not required infinite, D not D(alpha): more general than print.
 
 NODE: ext:demeter2012
 KIND: external
@@ -4717,9 +4900,9 @@ STATEMENT_SOURCE: external:demeter2012proof#Theorem-1.4
 PROOF_SOURCE: -
 CONTRACT_ID: ext:demeter2012
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: HRT holds for all (2,2) configurations
+SOURCE_HYPOTHESES: 0 != g in L2(R); Lambda a (2,2) configuration: four distinct points of R x R such that two distinct parallel lines each contain exactly two of them (DZ Definition 1.2)
+SOURCE_QUANTIFIERS: forall nonzero g in L2(R); forall (2,2) configurations Lambda
+SOURCE_CONCLUSION: Theorem 1.4 (DZ, J. Math. Anal. Appl. 388 (2012) p.152): Conjecture 1.1 holds for all (2,2) configurations, i.e. G(g,Lambda) is linearly independent; moreover for the special (2,2) configuration (0,0),(1,0),(0,alpha),(1,beta) no nontrivial solution f satisfies the minimal decay lim_{|n|->infinity, n in Z} |f(x+n)|=0 for a.e. x
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4728,13 +4911,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: Statement as printed in DZ Theorem 1.4 (txt L113; PDF p.152). Cited by P at L218 (with demeter2010linear), L1667-L1668. It is a full theorem, strictly larger than the frozen dz:prop2.1, which is only one ingredient of its proof; per EXTERNAL_POLICY it must be proved or bypassed before dependents are credited.
 
 NODE: ext:heil1996
 KIND: external
@@ -4743,9 +4926,9 @@ STATEMENT_SOURCE: external:heil1996linear#collinear-and-three-point-cases
 PROOF_SOURCE: -
 CONTRACT_ID: ext:heil1996
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: finite collinear Gabor systems, and any three time-frequency shifts, of a nonzero L2 window are linearly independent
+SOURCE_HYPOTHESES: 0 != g in L2(R); Lambda a finite set of distinct points of R x R that is collinear, or Lambda has at most three points
+SOURCE_QUANTIFIERS: forall nonzero g; forall such finite Lambda
+SOURCE_CONCLUSION: G(g,Lambda) is linearly independent: (a) finite collinear configurations (P L215-L216, L190 "collinear configurations", also DZ txt L62 "follows trivially when collinear"); (b) systems with at most three distinct shifts (P L190-L191; P L1598 cites heil1996linear together with linnell1999neumann for three distinct points)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4754,13 +4937,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: SOURCE_GAP: P pins the statement only through its citations (L190-L191, L215-L216, L1598, L1666-L1667); noncollinear triples are also covered by ext:linnell1999 (they lie in a full-rank lattice). Exact HRT96 statement not printed in the corpus.
 
 NODE: ext:linnell1999
 KIND: external
@@ -4769,9 +4952,9 @@ STATEMENT_SOURCE: external:linnell1999neumann#main-theorem
 PROOF_SOURCE: -
 CONTRACT_ID: ext:linnell1999
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: finite subsets of a full-rank lattice give linearly independent Gabor systems for every nonzero L2 window
+SOURCE_HYPOTHESES: 0 != g in L2(R); Lambda a finite subset of a full-rank lattice A Z^2 (A in GL_2(R)) in R x R
+SOURCE_QUANTIFIERS: forall nonzero g in L2(R); forall finite Lambda subset A Z^2
+SOURCE_CONCLUSION: G(g,Lambda) is linearly independent (Linnell 1999: finite subsets of translates of lattices; P L215, L882-L885, L1388-L1390, L1418-L1420; DZ txt L62)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4780,13 +4963,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: Statement as consumed in P at L882-L885, L1388-L1390, L1418-L1420; in particular covers any three noncollinear points. Exact Linnell theorem statement is not printed in the corpus beyond P and DZ L62.
 
 NODE: ext:okoudjou2019.thm6
 KIND: external
@@ -4795,9 +4978,9 @@ STATEMENT_SOURCE: external:okoudjou2019extension#Theorem-6
 PROOF_SOURCE: -
 CONTRACT_ID: ext:okoudjou2019.thm6
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: symmetric (3,2) configurations independent under arithmetic (and in one case real-valuedness) hypotheses
+SOURCE_HYPOTHESES: 0 != g in L2(R); symmetric (3,2) configuration Lambda_0={(0,0),(0,1),(0,-1),(a,b),(a,-b)} (the n=1 case of Lambda_n); unspecified arithmetic hypotheses on (a,b) and, in one case, real-valued g
+SOURCE_QUANTIFIERS: forall g satisfying the (unprinted) hypotheses; the quantification over (a,b) is not printed
+SOURCE_CONCLUSION: G(g,Lambda_0) is linearly independent in the cases settled by [OP19, Theorem 6] ("completes the symmetric (3,2) case previously treated under arithmetic and, in one case, real-valuedness hypotheses", P L267-L269; "the cases settled in [OP19]", P L859)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4806,13 +4989,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: DISPUTED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: SOURCE_GAP: P does not print the hypotheses of OP19 Theorem 6; the a-rational regime is attributed to it only by complement (L267-L269, L855-L858); see project route R-1. DISPUTED (slice-review-B): the statement cannot be pinned from the corpus; consumed only through thm:32#case-a-rational, which needs an author route ruling.
 
 NODE: ext:okoudjou2019.cor2
 KIND: external
@@ -4821,9 +5004,9 @@ STATEMENT_SOURCE: external:okoudjou2019extension#Corollary-2
 PROOF_SOURCE: -
 CONTRACT_ID: ext:okoudjou2019.cor2
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: boundedness of the extension-failure set
+SOURCE_HYPOTHESES: 0 != g in L2(R) (normalized ||g||_2=1 for the extension function, P L1615-L1616); Lambda_3 three distinct points of R x R
+SOURCE_QUANTIFIERS: forall nonzero g; forall three distinct points Lambda_3
+SOURCE_CONCLUSION: the extension-failure set E(g,Lambda_3)={lambda: pi(lambda)g in span G(g,Lambda_3)} (the level set where the OP19 extension function equals 1) is bounded (P L1637-L1639: "Boundedness follows from [OP19, Corollary 2]")
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4832,13 +5015,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: SOURCE_GAP (minor): the exact OP19 Corollary 2 statement and its hypotheses (e.g. normalization of g) are not printed; the statement above is the form consumed by prop:Ebasic.i.
 
 NODE: ext:okoudjou2019.cor4
 KIND: external
@@ -4847,9 +5030,9 @@ STATEMENT_SOURCE: external:okoudjou2019extension#Corollary-4
 PROOF_SOURCE: -
 CONTRACT_ID: ext:okoudjou2019.cor4
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: restriction principle for real-valued windows
+SOURCE_HYPOTHESES: g in L2(R) (real-valued in the use of Corollary B); G(g,Lambda~) for the four-point set Lambda~={(0,0),(0,1),(s,0),(a,b)}
+SOURCE_QUANTIFIERS: not printed
+SOURCE_CONCLUSION: "restriction principle" of [OP19, Corollary 4]: only its name is printed (P L287, L1171-L1172); in P it is used to reduce a dependence of the four-point system to a dependence supported on the symmetric five-point set after eliminating the translated term (review:real)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4858,39 +5041,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: DISPUTED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
-
-NODE: ext:demeter2010
-KIND: external
-TITLE: conjugate trick (demeter2010linear)
-STATEMENT_SOURCE: external:demeter2010linear#conjugate-trick
-PROOF_SOURCE: -
-CONTRACT_ID: ext:demeter2010
-CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: conjugate-orbit pairing argument for two-term trigonometric polynomials
-CONSTANT_SCOPE: none
-FROZEN_FILE: -
-FROZEN_DECL: -
-FROZEN_ANCHOR_ID: -
-FROZEN_ABI_SHA256: -
-DEPS: -
-ROUTES: -
-ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
-EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: SOURCE_GAP: the printed text does not pin the statement of OP19 Corollary 4, and the printed argument for review:real#coefficient-normalization follows from three-point independence alone (L1171-L1172). DISPUTED (slice-review-B): kept as the printed citation; consumption unverifiable; may be dropped if the author rules that review:real does not consume it.
 
 NODE: ext:groc2001.metaplectic
 KIND: external
@@ -4899,9 +5056,9 @@ STATEMENT_SOURCE: external:Groc2001#Section-9.4
 PROOF_SOURCE: -
 CONTRACT_ID: ext:groc2001.metaplectic
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: metaplectic representation implements symplectic changes of coordinates by unitaries
+SOURCE_HYPOTHESES: A in SL_2(R) (linear symplectic part of an affine change of coordinates of R x R); finite Lambda subset R x R; g in L2(R)
+SOURCE_QUANTIFIERS: forall A in SL_2(R) and forall g
+SOURCE_CONCLUSION: there is a metaplectic unitary U_A on L2(R) with pi(Az)=c(z) U_A pi(z) U_A^{-1} for a unimodular scalar c(z); hence G(g,Lambda) is linearly independent iff G(U_A g,A Lambda) is (P L1150-L1161 citing [Groc2001, Section 9.4])
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4910,13 +5067,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: Statement as consumed at P L1153-L1161 and L1580-L1581; translation invariance of independence is separate (sec1#counterexample-configs#translation / prop:Ebasic.iii#cocycle).
 
 NODE: ext:mean-ergodic
 KIND: external
@@ -4925,9 +5082,9 @@ STATEMENT_SOURCE: external:standard#von-Neumann-mean-ergodic-theorem
 PROOF_SOURCE: -
 CONTRACT_ID: ext:mean-ergodic
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: as in the cited result
-SOURCE_QUANTIFIERS: as in the cited result
-SOURCE_CONCLUSION: Cesaro averages of an irrational rotation converge to the mean (not in the bibliography)
+SOURCE_HYPOTHESES: R an irrational rotation of the circle R/Z; f,h in L2(R/Z)
+SOURCE_QUANTIFIERS: forall such R,f,h
+SOURCE_CONCLUSION: (1/H) sum_{n<H} <f o R^n, h> -> (int f)(int h) as H->infinity (mean ergodic theorem with ergodicity of the irrational rotation); in P: Cesaro averages of |S cap F_n^{-1}(S)| tend to |S|^2 (L997-L1004)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -4936,13 +5093,13 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: orchestrator-session-01R5qLAr
-REVIEWER: -
+REVIEWER: slice-review-B
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: added by the writer for citations consumed in slices A-C
+NOTE: Not in the bibliography (standard von Neumann mean ergodic theorem). SOURCE_GAP (minor): ergodicity of the irrational rotation is a hidden premise; see subsec3.3#choose-n.
 
 ## Dashboard
 
@@ -4951,240 +5108,77 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **176**
+* Total nodes: **181**
 * Frozen anchors: **13**
-* Versioned statement contracts: **176**
-* Total edges: **350**
-* Root-closure nodes: **176**
-* Dependency leaves in root closure: **24**
+* Versioned statement contracts: **181**
+* Total edges: **377**
+* Root-closure nodes: **181**
+* Dependency leaves in root closure: **28**
 * Assumption boundary leaves: **0**
-* External boundary leaves: **12**
+* External boundary leaves: **11**
 * Alternative routes: **0**
-* Topology review queue: **176**
-* Explicit source gaps: **17**
-* Coverage items: **208**; excluded: **36**
+* Topology review queue: **9**
+* Explicit source gaps: **31**
+* Coverage items: **214**; excluded: **40**
 
 ### Roots
 
-* `review:two-lines` [PROPOSED; frozen] — contract `paper.thmA@1`
-* `thm:32` [PROPOSED; frozen] — contract `paper.thm31@1`
-* `review:real` [PROPOSED; frozen] — contract `paper.corB@1`
-* `sec1#counterexample-configs` [PROPOSED; frozen] — contract `paper.cor.counterexampleConfig@1`
-* `review:extensions.compact` [PROPOSED; frozen] — contract `paper.thmC.compact@1`
-* `review:extensions.null` [PROPOSED; frozen] — contract `paper.thmC.null@1`
-* `review:extensions.dimH` [PROPOSED; frozen] — contract `paper.thmC.dimH@1`
-* `review:extensions.totally-disconnected` [PROPOSED; frozen] — contract `paper.thmC.totallyDisconnected@1`
-* `review:extensions.ae-independent` [PROPOSED; frozen] — contract `paper.thmC.aeIndependent@1`
-* `dz:prop2.1` [PROPOSED; frozen] — contract `dz.prop21@1`
-* `Sec6` [PROPOSED; frozen] — contract `paper.lemma41@1`
-* `def:E` [PROPOSED; frozen] — contract `paper.def.E@1`
-* `sec1#tfshift` [PROPOSED; frozen] — contract `paper.def.pi@1`
+* `review:two-lines` [REVIEWED; frozen] — contract `paper.thmA@1`
+* `thm:32` [REVIEWED; frozen] — contract `paper.thm31@1`
+* `review:real` [REVIEWED; frozen] — contract `paper.corB@1`
+* `sec1#counterexample-configs` [REVIEWED; frozen] — contract `paper.cor.counterexampleConfig@1`
+* `review:extensions.compact` [REVIEWED; frozen] — contract `paper.thmC.compact@1`
+* `review:extensions.null` [REVIEWED; frozen] — contract `paper.thmC.null@1`
+* `review:extensions.dimH` [REVIEWED; frozen] — contract `paper.thmC.dimH@1`
+* `review:extensions.totally-disconnected` [REVIEWED; frozen] — contract `paper.thmC.totallyDisconnected@1`
+* `review:extensions.ae-independent` [REVIEWED; frozen] — contract `paper.thmC.aeIndependent@1`
+* `dz:prop2.1` [REVIEWED; frozen] — contract `dz.prop21@1`
+* `Sec6` [REVIEWED; frozen] — contract `paper.lemma41@1`
+* `def:E` [REVIEWED; frozen] — contract `paper.def.E@1`
+* `sec1#tfshift` [REVIEWED; frozen] — contract `paper.def.pi@1`
 
 ### Topology review queue
 
-* `Sec3` [PROPOSED] — Lemma 2.4 (Sec3): uniform ratio bound for P along forward and backward orbits
-* `Sec3#circle-bad-sets` [PROPOSED] — Bad sets B-tilde and B_{delta,j,N} and their measures (6 delta, 12 C_a delta)
-* `Sec3#circle-measure-Ca` [PROPOSED] — Preimage measure bound |{t in [0,1]: {sigma(s-at)} in A}| <= C_a|A|, C_a=ceil(a)/a
-* `Sec3#circle-reduce` [PROPOSED] — Reduction of circle-case products to the Prop 2.1 form (carrier change)
-* `Sec3#combine-constants` [PROPOSED] — Combining the two cases: constants C_1, C_2
-* `Sec3#combine-delta` [PROPOSED] — Choice of delta, definition of P(N), and its measure bound
-* `Sec3#factorization` [PROPOSED] — Factorization of P into two linear factors in e^{2 pi i a t}
-* `Sec3#offcircle-setup` [PROPOSED] — Off-circle data: phi_j, L_j<=2 pi/|1-|rho_j||, I_j, |a-p/N|<=1/N^2, gcd(p,N)=1
-* `Sec3#offcircle-sum-bound` [PROPOSED] — Combined sum estimate |sum phi_j(a(t+sigma n))-N I_j|<=2L_j
-* `Sec6` [PROPOSED] — Lemma 4.1: product estimates for Laurent polynomials P_n
-* `Sec6#assemble` [PROPOSED] — Define P_n(N), measure estimate, multiply root bounds
-* `Sec6#circle-roots` [PROPOSED] — Roots on the unit circle: bad sets B_{delta,j,N} and uniform product bounds
-* `Sec6#factor` [PROPOSED] — Degenerate d=0 case and factorization of P_n in omega=e^{2 pi i a t}
-* `Sec6#offcircle-roots` [PROPOSED] — Roots off the unit circle: ratio bounds e^{-4L_j}<=ratio<=e^{4L_j}
-* `def:E` [PROPOSED] — Extension-failure set E(g,Lambda_3)
-* `def:E#fourth-points` [PROPOSED] — Points of E beyond Lambda_3 are exactly the dependent fourth points
-* `dz:Mk` [PROPOSED] — Definition M_k := 1/(N_k^2 abs(alpha-p_k/N_k)); M_k>=1
-* `dz:eq1` [PROPOSED] — Display (1): convergent approximation
-* `dz:eq2` [PROPOSED] — Display (2): determinant identity
-* `dz:eq3` [PROPOSED] — Existence of infinite E and constant D with (3)
-* `dz:prop2.1` [PROPOSED] — DZ Proposition 2.1: uniform two-sided bound on prod abs(e(x)-e(alpha n))
-* `dz:prop2.1#A-product-exp` [PROPOSED] — prod_{n in A} abs(1+z_n) ~ abs(exp(sum_{n in A} z_n))
-* `dz:prop2.1#A-small` [PROPOSED] — Set A and abs(z_n)<1/10 for n in A
-* `dz:prop2.1#Cl-count` [PROPOSED] — Counting: number of j in the block outside C_l is <~ M_{l+1}^{3/2} M^{1/2} M_l^{-1/2}
-* `dz:prop2.1#ai-bound` [PROPOSED] — a_i <~ D M for all i<=k+1
-* `dz:prop2.1#assembly` [PROPOSED] — Assembly of (5): prod_{n<=N} abs(e(x)-e(alpha n)) ~_delta 1
-* `dz:prop2.1#cf-ratio` [PROPOSED] — N/p^-1 = N_k/N_{k-1} = [a_k,...,a_1] via rho_i=N_i/N_{i-1}=a_i+1/rho_{i-1}
-* `dz:prop2.1#choose-l0` [PROPOSED] — Choice of l0: N delta/M^{3/2} <~ M_{l0}^{3/2} < N delta
-* `dz:prop2.1#choose-l1` [PROPOSED] — Case split and choice of l1<l0 with M^4 <~ M_{l1} < M^5
-* `dz:prop2.1#convergent-approx` [PROPOSED] — Convergent approximation abs(N_{k-1}/N - c_l/M_l)<=1/(M_l M_{l+1})
-* `dz:prop2.1#coprime-perm` [PROPOSED] — gcd(p,N)=1: n -> np mod N permutes residues mod N
-* `dz:prop2.1#eq11` [PROPOSED] — (11): (1/M) abs(sum_{n in [1,N], delta>=abs(x-n/N)>=100/N} (n*/N)/(Nx-n)) = O(1)
-* `dz:prop2.1#eq12` [PROPOSED] — (12): M_{l+1} <~ M M_l for l<=k (convergent numerators of N/p^-1)
-* `dz:prop2.1#eq13` [PROPOSED] — (13): M_i >= M_{i-1}+M_{i-2} >= 2 M_{i-2}
-* `dz:prop2.1#eq9` [PROPOSED] — (9): 1/2 <= abs(e(z)-1)/(2 pi abs(z)) < 2 for real abs(z)<1/10
-* `dz:prop2.1#error-block` [PROPOSED] — Block error estimate <~ M^2 M_l^{-1/2}
-* `dz:prop2.1#error-sum` [PROPOSED] — Sum of block errors for l1<=l<=l0-1 is <~ 1
-* `dz:prop2.1#est7` [PROPOSED] — (7): the 200 near factors have product ratio between delta^3 and delta^-1 up to constants
-* `dz:prop2.1#est8` [PROPOSED] — (8): product over n not n_i, dist>=delta of abs(1+z_n) ~_delta 1
-* `dz:prop2.1#exp-sum-bounded` [PROPOSED] — abs(exp(sum_{n in A} z_n)) ~ 1
-* `dz:prop2.1#far-part` [PROPOSED] — Far part of the sum in (11) is <~_delta 1
-* `dz:prop2.1#frac-stability` [PROPOSED] — For j in C_l: abs({u+N_{k-1}j/N}-{u+c_l j/M_l}) <~ M^{1/2}M_l^{-1/2}
-* `dz:prop2.1#harmonic-sum` [PROPOSED] — Sum_{n not n_i, dist>=delta} 1/(N dist(x-np/N,Z)) <~ log(1/delta)
-* `dz:prop2.1#ineq6` [PROPOSED] — (6): abs(n alpha - np/N) <= 1/N for 1<=n<=N
-* `dz:prop2.1#log-elem` [PROPOSED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
-* `dz:prop2.1#main-block` [PROPOSED] — Main term of a block: sum {u+c_l j/M_l}/j = sum_r {u+c_l r/M_l} * (class sum) is O(M_l^{-1/2})
-* `dz:prop2.1#main-sum` [PROPOSED] — Sum over l1<=l<=l0-1 of main terms is <~ 1
-* `dz:prop2.1#near-rewrite` [PROPOSED] — Near part rewrites as (1/M) sum_{abs(j)<M_{l0}^{3/2}} {u+N_{k-1}j/N}/j + O(1)
-* `dz:prop2.1#pinv` [PROPOSED] — k odd: p^-1 = N_{k-1} mod N
-* `dz:prop2.1#ratio-identity` [PROPOSED] — Ratio identity abs(1 + z_n) and bound abs(z_n)<=10/(N dist(x-np/N)) <1/2 for n not in I
-* `dz:prop2.1#reindex` [PROPOSED] — Rewrite: sum_{n in A} t n/(N^2(x-{np/N})) = t sum_{n in range} (n*/N)/(Nx-n), n*:=p^-1 n mod N
-* `dz:prop2.1#residue-harmonic` [PROPOSED] — sup_P abs(sum_{M_l^{3/2}<abs(j)<=P, j=r mod M_l} 1/j) = O(M_l^{-3/2})
-* `dz:prop2.1#root-product-size` [PROPOSED] — abs(e(Nx)-1) ~_delta 1
-* `dz:prop2.1#roots-of-unity` [PROPOSED] — Identity: prod_{n<=N} abs(e(x)-e(np/N)) = abs(e(Nx)-1)
-* `dz:prop2.1#shift-bound` [PROPOSED] — abs(N_{k-1}j/N - c_l j/M_l) <~ M^{1/2} M_l^{-1/2} for M_l^{3/2}<=abs(j)<=M_{l+1}^{3/2}
-* `dz:prop2.1#small-j-bound` [PROPOSED] — (1/M) sum_{0<abs(j)<R} 1/abs(j) = O(1) for R<=M^5
-* `dz:prop2.1#t-and-eq10` [PROPOSED] — t := N^2(alpha-p/N) with M abs(t)=1; (10): abs(x-{np/N})<1/2 for n in A
-* `dz:prop2.1#taylor` [PROPOSED] — Taylor step: sum_{n in A} z_n = -sum_{n in A} t n/(N^2 (x-{np/N})) + O(1)
-* `dz:prop2.1#window` [PROPOSED] — Choice of the indices n_1..n_200 near x (and the small-N regime)
-* `dz:prop2.1#zn-bound` [PROPOSED] — For n in A: abs(z_n)<=4n/(M N^2 dist(x-np/N,Z)) <~ 1/(N dist(x-np/N,Z))
-* `dz:prop2.1#zn-square-sum` [PROPOSED] — Sum_{n in A} abs(z_n)^2 <~ 1
-* `eq:L2decay` [PROPOSED] — Uniform decay on S (eq:L2decay)
-* `eq:ch4_ab_modulus` [PROPOSED] — Modulus relation ∣P g(t)∣=∣Q g(t-1)∣ on S+Z
+* `dz:prop2.1#A-empty` [PROPOSED] — If N delta<=100 then A is empty and (11)/Taylor sums vanish
+* `dz:prop2.1#Cl-def` [PROPOSED] — Definition of C_l (with its constant K)
+* `dz:prop2.1#small-N` [PROPOSED] — Regime 100<N<200: all n are near indices; no 200 distinct n_i exist
 * `eq:ch6_relation` [PROPOSED] — Dependence relation g(t)P_n(t)=g(t-1)Q(t)
-* `eq:circle-bounds` [PROPOSED] — Circle-case two-sided bound eq:circle-bounds
-* `eq:lambdan` [PROPOSED] — Symmetric family Lambda_n
-* `eq:offcircle-ratio-2` [PROPOSED] — Off-circle ratio bound eq:offcircle-ratio-2 (e^{-4L_j} to e^{4L_j})
-* `eq:riemansumcomponent` [PROPOSED] — Perturbation estimate by mean value theorem (eq:riemansumcomponent)
-* `eq:riemsum` [PROPOSED] — Shifted Riemann-sum estimate (eq:riemsum)
-* `ext:besicovitch1952` [PROPOSED] — Besicovitch subset theorem (compact sets of infinite H^t measure contain compact subsets of positive finite H^t measure)
-* `ext:demeter2010` [PROPOSED] — conjugate trick (demeter2010linear)
-* `ext:demeter2012` [PROPOSED] — Theorem 1.4 (demeter2012proof)
-* `ext:groc2001.metaplectic` [PROPOSED] — Section 9.4 (Groc2001)
-* `ext:heil1996` [PROPOSED] — collinear and three-point cases (heil1996linear)
-* `ext:linnell1999` [PROPOSED] — main theorem (linnell1999neumann)
-* `ext:marstrand1954` [PROPOSED] — Marstrand slicing theorem (existence form)
-* `ext:mean-ergodic` [PROPOSED] — von Neumann mean ergodic theorem (-)
-* `ext:niven1966` [PROPOSED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
-* `ext:okoudjou2019.cor2` [PROPOSED] — Corollary 2 (okoudjou2019extension)
-* `ext:okoudjou2019.cor4` [PROPOSED] — Corollary 4 (okoudjou2019extension)
-* `ext:okoudjou2019.thm6` [PROPOSED] — Theorem 6 (okoudjou2019extension)
-* `lem:vanish` [PROPOSED] — Lemma: P_n not identically zero and d1 d2 != 0
-* `lem:vanish#nonzero-PQ` [PROPOSED] — P_n and Q are not identically zero
-* `lem:vanish#one-coefficient` [PROPOSED] — Exactly one d_j nonzero is excluded by Linnell's lattice theorem
-* `prop2.1` [PROPOSED] — P Proposition 2.1 (product estimate; cited from DZ, all indices k in E)
-* `prop:Ebasic.i` [PROPOSED] — Prop 5.2(i): E is compact
-* `prop:Ebasic.i#bounded` [PROPOSED] — E is bounded (Okoudjou-Heil-Sherwood extension principle Corollary 2)
-* `prop:Ebasic.i#closed` [PROPOSED] — E is closed (zero set of continuous distance function)
-* `prop:Ebasic.ii` [PROPOSED] — Prop 5.2(ii): any m>=4 distinct points of E give a dependent Gabor system
-* `prop:Ebasic.iii#cocycle` [PROPOSED] — pi(lambda+nu) is a unimodular multiple of pi(nu)pi(lambda)
-* `prop:Econstraints.C1` [PROPOSED] — (C1) every line meets E in at most three points
-* `prop:Econstraints.C2` [PROPOSED] — (C2) for each direction at most one line contains two or more points of E
-* `rem:notuniform` [PROPOSED] — Remark: constants may depend on degree; zero coefficients allowed if P_n not identically zero
-* `rem:parity` [PROPOSED] — Prop 2.1 holds also for even indices (parity transfer)
-* `rem:parity#beta-cf` [PROPOSED] — Continued fraction of beta=1-theta, theta={alpha}: same denominators, opposite parity
-* `rem:parity#conjugation` [PROPOSED] — Conjugation identity: product for (alpha,x) equals product for (beta,y), y={-x}
-* `rem:parity#grid` [PROPOSED] — Separation hypothesis is preserved under x->y={-x}, alpha->beta
-* `rem:parity#index-shift` [PROPOSED] — Transfer of the E-condition (3) to beta after index shift and larger D
-* `rem:sequence` [PROPOSED] — Remark: suffices to contradict the decay along a subsequence in N(a)
-* `review:extensions.ae-independent` [PROPOSED] — Theorem C(5): G(g,Lambda) independent for a.e. ordered four-point configuration
-* `review:extensions.ae-independent#fibre-identity` [PROPOSED] — For non-repeated mu', the fibre (D_g)_{mu'} equals E(g,{mu_1,mu_2,mu_3})
-* `review:extensions.ae-independent#gram-closed` [PROPOSED] — D_g={det G_g(mu)=0} is closed (hence Borel) in (R^2)^4
-* `review:extensions.ae-independent#repeated-null` [PROPOSED] — Triples in R^6 with repeated entries form a Lebesgue-null set
-* `review:extensions.ae-independent#tonelli` [PROPOSED] — Tonelli on R^6 x R^2: volume(D_g)=integral of volume of fibres = 0 (eq:TonelliD)
-* `review:extensions.compact` [PROPOSED] — Theorem C(1): E(g,Lambda_3) is compact
-* `review:extensions.dimH` [PROPOSED] — Theorem C(3): dimH E(g,Lambda_3)<=1 (relative to Besicovitch and Marstrand)
-* `review:extensions.dimH#besicovitch` [PROPOSED] — Apply Besicovitch: compact K subset E with 0<H^t(K)<infinity
-* `review:extensions.dimH#choose-t` [PROPOSED] — If dimH E>1 choose 1<t<dimH E, so H^t(E)=infinity (t<=2)
-* `review:extensions.dimH#contradiction` [PROPOSED] — K cap ell has at most three points, so dimension 0, contradicting t-1>0
-* `review:extensions.dimH#marstrand` [PROPOSED] — Apply Marstrand slicing: line ell with dimH(K cap ell)=t-1>0
-* `review:extensions.null` [PROPOSED] — Theorem C(2): E(g,Lambda_3) has Lebesgue measure zero
-* `review:extensions.null#fibre-bound` [PROPOSED] — Vertical fibres of E have at most three points; E Borel
-* `review:extensions.null#tonelli` [PROPOSED] — Tonelli: Lebesgue measure of E equals integral of fibre cardinalities, which is 0
-* `review:extensions.totally-disconnected` [PROPOSED] — Theorem C(4): E(g,Lambda_3) is totally disconnected
-* `review:extensions.totally-disconnected#chord-ivt` [PROPOSED] — Chord slope m, h(x)=f(x)-mx, nonconstant by C1, IVT gives x1<u<x2 with h=c
-* `review:extensions.totally-disconnected#compact-connected` [PROPOSED] — Reduce to a compact connected C subset E with more than one point (closure)
-* `review:extensions.totally-disconnected#graph` [PROPOSED] — Choose J avoiding the multi-point fibre; p restricted to C_J is a homeomorphism onto J, so C_J is a continuous graph
-* `review:extensions.totally-disconnected#parallel-chords` [PROPOSED] — Two distinct parallel lines each contain two points of E, contradicting C2 (fig:chords)
-* `review:extensions.totally-disconnected#projection` [PROPOSED] — p(C)=[alpha,beta] with alpha<beta (else C inside a vertical line, singleton by C1)
-* `review:real` [PROPOSED] — Corollary B: real-valued four-point systems are linearly independent
-* `review:real#coefficient-normalization` [PROPOSED] — Dependence relation among four points has coefficient of T_s g nonzero (restriction principle)
-* `review:real#conjugate-eliminate` [PROPOSED] — Conjugate the relation, reflect b->-b, subtract to get a five-point dependence
-* `review:two-lines` [PROPOSED] — Theorem A: two parallel lines with commensurable spacings
-* `sec1#counterexample-configs` [PROPOSED] — Counterexample configurations Lambda_{alpha,beta} admit no dependence with nonzero real-valued windows
-* `sec1#counterexample-configs#dilation-covariance` [PROPOSED] — Unitary dilation U with U pi(a,b) U^-1 proportional to pi(a/2,2b)
-* `sec1#counterexample-configs#dilation-real` [PROPOSED] — The unitary dilation preserves real-valuedness and nonzeroness
-* `sec1#counterexample-configs#image` [PROPOSED] — D(Lambda_{alpha,beta}-(alpha,beta/2))={(0,0),(0,1),(1/2,0),(-alpha/2,-beta)} and Corollary B hypotheses (s=1/2, a=-alpha/2, b=-beta, abs≠0, four distinct points)
-* `sec1#counterexample-configs#translation` [PROPOSED] — Translating a configuration preserves independence with the same window
-* `sec1#tfshift` [PROPOSED] — Time shift, modulation and time-frequency shift pi(a,b)=M_b T_a
-* `sec2#cf-setup` [PROPOSED] — Continued-fraction setup: convergents, E, D, M_k, N(alpha)
-* `sec2#decay-pointwise` [PROPOSED] — Tonelli: H_N(t)->0 for a.e. t in A
-* `sec2#good-set` [PROPOSED] — Good set S: S+Z in Omega and nonvanishing of g,P,Q along orbits
-* `sec2#normalization` [PROPOSED] — Dilation to the normalized configuration Lambda (a,b>0, v=ab)
-* `sec2#omega` [PROPOSED] — Invariant full-measure set Omega and positive-measure set A
-* `sec2#relation` [PROPOSED] — Recurrence relation (eq:ch3_relation)
-* `sec2#relation-coeffs-nonzero` [PROPOSED] — All five coefficients c1,c2,c3,d1,d2 are nonzero
-* `sec2#relation-derive` [PROPOSED] — Linear dependence of G(g,Lambda) yields the two-term recurrence
-* `sec4#case-split` [PROPOSED] — Four cases exhaust a,b>0
-* `sec4#case1` [PROPOSED] — Case (1): b rational, lattice argument
-* `sec4#case2` [PROPOSED] — Case (2): a irrational, v rational, contradiction
-* `sec4#case2#lower-bound` [PROPOSED] — Case (2): periodic cancellation and Sec6 lower bound
-* `sec4#case2#select` [PROPOSED] — Case (2): point and residue-class selection with sets P_n(N)
-* `sec4#case3` [PROPOSED] — Case (3): a,b,v irrational, contradiction
-* `sec4#case3#boundary-estimate` [PROPOSED] — Case (3): corrected boundary-factor estimate with P_n
-* `sec4#case3#points` [PROPOSED] — Case (3): conjugate-trick points t0,t1,m,K with P_n(N)
-* `sec4#case4` [PROPOSED] — Case (4): a rational, b irrational, contradiction
-* `sec4#case4#P-cancel` [PROPOSED] — Case (4): P_n q-periodic, P-quotient equals D_r(t0)>0 independent of l
-* `sec4#case4#Q-lower` [PROPOSED] — Case (4): Q-quotient bounded below by ∣Q(t0)∣/C_Q
-* `sec4#case4#R-ratio` [PROPOSED] — Case (4): apply Sec6 to R at frequency 2v, ratio bound eq:Qratio
-* `sec4#case4#orbit` [PROPOSED] — Case (4): iterate modulus of eq:ch6_relation and multiply forward/backward identities
-* `sec4#case4#select` [PROPOSED] — Case (4): reverse-Fatou/residue selection with sets Q(N_l)
-* `sec4#good-set` [PROPOSED] — Good set S for eq:ch6_relation: nonvanishing and decay
-* `sec4#normalization` [PROPOSED] — Section 4 normalization: reflection, relabeling and dilation D_a
-* `sec4#proof-thmA` [PROPOSED] — Linear independence of G(g,Lambda_n) for all n>=1, ab!=0
-* `sec4#shear` [PROPOSED] — Shear S_z and metaplectic covariance giving general (a,b1,b2)
-* `sec4#subsystem` [PROPOSED] — Finite F subset Z: subsystem of Lambda_n for large n
-* `sec5#tfshift-continuous` [PROPOSED] — lambda -> pi(lambda)g is continuous R^2 -> L2(R)
-* `sec5#three-points-independent` [PROPOSED] — Three distinct time-frequency shifts are linearly independent (dim V = 3)
-* `subsec3.1` [PROPOSED] — Case a irrational, b rational: linear independence
-* `subsec3.1#lattice` [PROPOSED] — Normalized five-point set lies in a full-rank lattice Z x (a/q)Z
-* `subsec3.2` [PROPOSED] — Case a,b irrational, v rational: linear independence
-* `subsec3.2#block-cancel` [PROPOSED] — Periodic block cancellation of the Q-quotient
-* `subsec3.2#lower-bound` [PROPOSED] — Uniform positive lower bound c_* for ∣g(t0+N_l)∣∣g(t0-N_l-1)∣
-* `subsec3.2#orbit` [PROPOSED] — Orbit iteration identities and their product (∣g(t0+N)∣∣g(t0-N-1)∣)
-* `subsec3.2#periodicity` [PROPOSED] — ∣Q∣ is q-periodic when v=p/q
-* `subsec3.2#select` [PROPOSED] — Reverse-Fatou point and residue-class selection
-* `subsec3.3` [PROPOSED] — Case a,b,v irrational: linear independence via the conjugate trick
-* `subsec3.3#Q-polar` [PROPOSED] — Polar form of Q with real r1,r2>0
-* `subsec3.3#boundary-estimate` [PROPOSED] — Boundary-factor estimate: lower bound c_* for ∣g(t0+N)∣∣g(t1-N+m-1)∣
-* `subsec3.3#choose-n` [PROPOSED] — Mean-ergodic choice of n' with ∣S cap F^{-1}S∣>0, n'>theta'+v
-* `subsec3.3#conjugate-identity` [PROPOSED] — Conjugate trick: ∣Q(t1+m-j)∣=∣Q(t0+j)∣ for all j
-* `subsec3.3#lem-ratio` [PROPOSED] — Sec3 lower bound with t0,t1 both in P(N): eq:lem-ratio
-* `subsec3.3#orbit-identities` [PROPOSED] — Orbit identities at t0 and t1 and their product thm2final
-* `subsec3.3#select-points` [PROPOSED] — Reverse-Fatou choice of t0,t1=F(t0),m and infinite N_{t0}
-* `thm:32` [PROPOSED] — Theorem 3.1: symmetric (3,2) configuration is linearly independent
-* `thm:32#case-split` [PROPOSED] — Case split of the parameters (a,b>0) into the four regimes
+* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
+* `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
+* `prop2.1#reduce-mod-one` [PROPOSED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
+* `sec4#case1#lattice` [PROPOSED] — Lambda^_n lies in the full-rank lattice Z x (a/q)Z when b=p/q
+* `thm:32#case-a-rational` [PROPOSED] — Residual regime R0 (a rational, any b>0, a>0) of Theorem 3.1
 
 ### Dependency leaves in root closure
 
-* `Sec3#circle-measure-Ca` [PROPOSED] — Preimage measure bound |{t in [0,1]: {sigma(s-at)} in A}| <= C_a|A|, C_a=ceil(a)/a
-* `Sec6#factor` [PROPOSED] — Degenerate d=0 case and factorization of P_n in omega=e^{2 pi i a t}
-* `dz:prop2.1#eq9` [PROPOSED] — (9): 1/2 <= abs(e(z)-1)/(2 pi abs(z)) < 2 for real abs(z)<1/10
-* `dz:prop2.1#log-elem` [PROPOSED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
-* `dz:prop2.1#residue-harmonic` [PROPOSED] — sup_P abs(sum_{M_l^{3/2}<abs(j)<=P, j=r mod M_l} 1/j) = O(M_l^{-3/2})
-* `dz:prop2.1#small-j-bound` [PROPOSED] — (1/M) sum_{0<abs(j)<R} 1/abs(j) = O(1) for R<=M^5
-* `eq:lambdan` [PROPOSED] — Symmetric family Lambda_n
-* `ext:besicovitch1952` [PROPOSED] — Besicovitch subset theorem (compact sets of infinite H^t measure contain compact subsets of positive finite H^t measure)
-* `ext:demeter2010` [PROPOSED] — conjugate trick (demeter2010linear)
-* `ext:demeter2012` [PROPOSED] — Theorem 1.4 (demeter2012proof)
-* `ext:groc2001.metaplectic` [PROPOSED] — Section 9.4 (Groc2001)
-* `ext:heil1996` [PROPOSED] — collinear and three-point cases (heil1996linear)
-* `ext:linnell1999` [PROPOSED] — main theorem (linnell1999neumann)
-* `ext:marstrand1954` [PROPOSED] — Marstrand slicing theorem (existence form)
-* `ext:mean-ergodic` [PROPOSED] — von Neumann mean ergodic theorem (-)
-* `ext:niven1966` [PROPOSED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
-* `ext:okoudjou2019.cor2` [PROPOSED] — Corollary 2 (okoudjou2019extension)
-* `ext:okoudjou2019.cor4` [PROPOSED] — Corollary 4 (okoudjou2019extension)
-* `ext:okoudjou2019.thm6` [PROPOSED] — Theorem 6 (okoudjou2019extension)
-* `review:extensions.ae-independent#repeated-null` [PROPOSED] — Triples in R^6 with repeated entries form a Lebesgue-null set
-* `sec1#counterexample-configs#image` [PROPOSED] — D(Lambda_{alpha,beta}-(alpha,beta/2))={(0,0),(0,1),(1/2,0),(-alpha/2,-beta)} and Corollary B hypotheses (s=1/2, a=-alpha/2, b=-beta, abs≠0, four distinct points)
-* `sec1#tfshift` [PROPOSED] — Time shift, modulation and time-frequency shift pi(a,b)=M_b T_a
-* `sec2#normalization` [PROPOSED] — Dilation to the normalized configuration Lambda (a,b>0, v=ab)
-* `sec4#case-split` [PROPOSED] — Four cases exhaust a,b>0
+* `Sec3#circle-measure-Ca` [REVIEWED] — Preimage measure bound |{t in [0,1]: {sigma(s-at)} in A}| <= C_a|A|, C_a=ceil(a)/a
+* `Sec6#factor` [REVIEWED] — Degenerate d=0 case and factorization of P_n in omega=e^{2 pi i a t}
+* `dz:prop2.1#Cl-def` [PROPOSED] — Definition of C_l (with its constant K)
+* `dz:prop2.1#eq9` [REVIEWED] — (9): 1/2 <= abs(e(z)-1)/(2 pi abs(z)) < 2 for real abs(z)<1/10
+* `dz:prop2.1#log-elem` [REVIEWED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
+* `dz:prop2.1#residue-harmonic` [REVIEWED] — sup_P abs(sum_{M_l^{3/2}<abs(j)<=P, j=r mod M_l} 1/j) = O(M_l^{-3/2})
+* `dz:prop2.1#small-j-bound` [REVIEWED] — (1/M) sum_{0<abs(j)<R} 1/abs(j) = O(1) for R<=M^5
+* `eq:lambdan` [REVIEWED] — Symmetric family Lambda_n
+* `ext:besicovitch1952` [REVIEWED] — Besicovitch subset theorem (compact sets of infinite H^t measure contain compact subsets of positive finite H^t measure)
+* `ext:demeter2012` [REVIEWED] — Theorem 1.4 (demeter2012proof)
+* `ext:groc2001.metaplectic` [REVIEWED] — Section 9.4 (Groc2001)
+* `ext:heil1996` [REVIEWED] — collinear and three-point cases (heil1996linear)
+* `ext:linnell1999` [REVIEWED] — main theorem (linnell1999neumann)
+* `ext:marstrand1954` [REVIEWED] — Marstrand slicing theorem (existence form)
+* `ext:mean-ergodic` [REVIEWED] — von Neumann mean ergodic theorem (-)
+* `ext:niven1966` [REVIEWED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
+* `ext:okoudjou2019.cor2` [REVIEWED] — Corollary 2 (okoudjou2019extension)
+* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
+* `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
+* `prop2.1#reduce-mod-one` [PROPOSED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
+* `rem:parity#conjugation` [REVIEWED] — Conjugation identity: product for (alpha,x) equals product for (beta,y), y={-x}
+* `rem:parity#grid` [REVIEWED] — Separation hypothesis is preserved under x->y={-x}, alpha->beta
+* `review:extensions.ae-independent#repeated-null` [REVIEWED] — Triples in R^6 with repeated entries form a Lebesgue-null set
+* `review:extensions.dimH#choose-t` [REVIEWED] — If dimH E>1 choose 1<t<dimH E, so H^t(E)=infinity (t<=2)
+* `sec1#counterexample-configs#image` [REVIEWED] — D(Lambda_{alpha,beta}-(alpha,beta/2))={(0,0),(0,1),(1/2,0),(-alpha/2,-beta)} and Corollary B hypotheses (s=1/2, a=-alpha/2, b=-beta, abs≠0, four distinct points)
+* `sec1#tfshift` [REVIEWED] — Time shift, modulation and time-frequency shift pi(a,b)=M_b T_a
+* `sec2#normalization` [REVIEWED] — Dilation to the normalized configuration Lambda (a,b>0, v=ab)
+* `sec4#case-split` [REVIEWED] — Four cases exhaust a,b>0
 
 ### Assumption boundary leaves
 
@@ -5192,18 +5186,17 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### External boundary leaves
 
-* `ext:besicovitch1952` [PROPOSED] — Besicovitch subset theorem (compact sets of infinite H^t measure contain compact subsets of positive finite H^t measure)
-* `ext:demeter2010` [PROPOSED] — conjugate trick (demeter2010linear)
-* `ext:demeter2012` [PROPOSED] — Theorem 1.4 (demeter2012proof)
-* `ext:groc2001.metaplectic` [PROPOSED] — Section 9.4 (Groc2001)
-* `ext:heil1996` [PROPOSED] — collinear and three-point cases (heil1996linear)
-* `ext:linnell1999` [PROPOSED] — main theorem (linnell1999neumann)
-* `ext:marstrand1954` [PROPOSED] — Marstrand slicing theorem (existence form)
-* `ext:mean-ergodic` [PROPOSED] — von Neumann mean ergodic theorem (-)
-* `ext:niven1966` [PROPOSED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
-* `ext:okoudjou2019.cor2` [PROPOSED] — Corollary 2 (okoudjou2019extension)
-* `ext:okoudjou2019.cor4` [PROPOSED] — Corollary 4 (okoudjou2019extension)
-* `ext:okoudjou2019.thm6` [PROPOSED] — Theorem 6 (okoudjou2019extension)
+* `ext:besicovitch1952` [REVIEWED] — Besicovitch subset theorem (compact sets of infinite H^t measure contain compact subsets of positive finite H^t measure)
+* `ext:demeter2012` [REVIEWED] — Theorem 1.4 (demeter2012proof)
+* `ext:groc2001.metaplectic` [REVIEWED] — Section 9.4 (Groc2001)
+* `ext:heil1996` [REVIEWED] — collinear and three-point cases (heil1996linear)
+* `ext:linnell1999` [REVIEWED] — main theorem (linnell1999neumann)
+* `ext:marstrand1954` [REVIEWED] — Marstrand slicing theorem (existence form)
+* `ext:mean-ergodic` [REVIEWED] — von Neumann mean ergodic theorem (-)
+* `ext:niven1966` [REVIEWED] — Niven-Zuckerman: basic continued-fraction facts (DZ ref [7])
+* `ext:okoudjou2019.cor2` [REVIEWED] — Corollary 2 (okoudjou2019extension)
+* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
+* `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
 
 ### Uncovered graph nodes
 
@@ -5215,21 +5208,35 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Explicit source gaps
 
-* `def:E#fourth-points` [PROPOSED] — Points of E beyond Lambda_3 are exactly the dependent fourth points
-* `dz:eq3` [PROPOSED] — Existence of infinite E and constant D with (3)
-* `dz:prop2.1#ai-bound` [PROPOSED] — a_i <~ D M for all i<=k+1
-* `dz:prop2.1#assembly` [PROPOSED] — Assembly of (5): prod_{n<=N} abs(e(x)-e(alpha n)) ~_delta 1
-* `dz:prop2.1#coprime-perm` [PROPOSED] — gcd(p,N)=1: n -> np mod N permutes residues mod N
-* `dz:prop2.1#est7` [PROPOSED] — (7): the 200 near factors have product ratio between delta^3 and delta^-1 up to constants
-* `dz:prop2.1#exp-sum-bounded` [PROPOSED] — abs(exp(sum_{n in A} z_n)) ~ 1
-* `dz:prop2.1#far-part` [PROPOSED] — Far part of the sum in (11) is <~_delta 1
-* `dz:prop2.1#log-elem` [PROPOSED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
-* `dz:prop2.1#root-product-size` [PROPOSED] — abs(e(Nx)-1) ~_delta 1
-* `prop:Ebasic.iii#cocycle` [PROPOSED] — pi(lambda+nu) is a unimodular multiple of pi(nu)pi(lambda)
-* `sec1#counterexample-configs#dilation-covariance` [PROPOSED] — Unitary dilation U with U pi(a,b) U^-1 proportional to pi(a/2,2b)
-* `sec1#counterexample-configs#image` [PROPOSED] — D(Lambda_{alpha,beta}-(alpha,beta/2))={(0,0),(0,1),(1/2,0),(-alpha/2,-beta)} and Corollary B hypotheses (s=1/2, a=-alpha/2, b=-beta, abs≠0, four distinct points)
-* `sec2#relation-coeffs-nonzero` [PROPOSED] — All five coefficients c1,c2,c3,d1,d2 are nonzero
-* `sec2#relation-derive` [PROPOSED] — Linear dependence of G(g,Lambda) yields the two-term recurrence
-* `sec5#tfshift-continuous` [PROPOSED] — lambda -> pi(lambda)g is continuous R^2 -> L2(R)
-* `thm:32#case-split` [PROPOSED] — Case split of the parameters (a,b>0) into the four regimes
+* `def:E#fourth-points` [REVIEWED] — Points of E beyond Lambda_3 are exactly the dependent fourth points
+* `dz:eq3` [REVIEWED] — Existence of infinite E and constant D with (3)
+* `dz:prop2.1#ai-bound` [REVIEWED] — a_i <~ D M for all i<=k+1
+* `dz:prop2.1#assembly` [REVIEWED] — Assembly of (5): prod_{n<=N} abs(e(x)-e(alpha n)) ~_delta 1
+* `dz:prop2.1#coprime-perm` [REVIEWED] — gcd(p,N)=1: n -> np mod N permutes residues mod N
+* `dz:prop2.1#eq11` [REVIEWED] — (11): (1/M) abs(sum_{n in [1,N], delta>=abs(x-n/N)>=100/N} (n*/N)/(Nx-n)) = O(1)
+* `dz:prop2.1#est7` [REVIEWED] — (7): the 200 near factors have product ratio between delta^3 and delta^-1 up to constants
+* `dz:prop2.1#exp-sum-bounded` [REVIEWED] — abs(exp(sum_{n in A} z_n)) ~ 1
+* `dz:prop2.1#far-part` [REVIEWED] — Far part of the sum in (11) is <~_delta 1
+* `dz:prop2.1#log-elem` [REVIEWED] — Elementary: for complex abs(z)<1/10, e^{-O(abs(z)^2)} <= abs((1+z)/e^z) <= e^{O(abs(z)^2)}
+* `dz:prop2.1#root-product-size` [REVIEWED] — abs(e(Nx)-1) ~_delta 1
+* `eq:ch6_relation` [PROPOSED] — Dependence relation g(t)P_n(t)=g(t-1)Q(t)
+* `ext:heil1996` [REVIEWED] — collinear and three-point cases (heil1996linear)
+* `ext:okoudjou2019.cor4` [DISPUTED] — Corollary 4 (okoudjou2019extension)
+* `ext:okoudjou2019.thm6` [DISPUTED] — Theorem 6 (okoudjou2019extension)
+* `prop2.1` [REVIEWED] — P Proposition 2.1 (product estimate; cited from DZ, all indices k in E)
+* `prop2.1#reduce-mod-one` [PROPOSED] — Reduction of the irrational alpha>0 of P to theta={alpha} in (0,1) (convergents, products, separation set)
+* `prop:Ebasic.iii#cocycle` [REVIEWED] — pi(lambda+nu) is a unimodular multiple of pi(nu)pi(lambda)
+* `rem:parity#index-shift` [REVIEWED] — Transfer of the E-condition (3) to beta after index shift and larger D
+* `review:extensions.ae-independent#fibre-identity` [REVIEWED] — For non-repeated mu', the fibre (D_g)_{mu'} equals E(g,{mu_1,mu_2,mu_3})
+* `review:real#coefficient-normalization` [REVIEWED] — Dependence relation among four points has coefficient of T_s g nonzero (restriction principle)
+* `sec1#counterexample-configs#dilation-covariance` [REVIEWED] — Unitary dilation U with U pi(a,b) U^-1 proportional to pi(a/2,2b)
+* `sec1#counterexample-configs#image` [REVIEWED] — D(Lambda_{alpha,beta}-(alpha,beta/2))={(0,0),(0,1),(1/2,0),(-alpha/2,-beta)} and Corollary B hypotheses (s=1/2, a=-alpha/2, b=-beta, abs≠0, four distinct points)
+* `sec1#counterexample-configs#translation` [REVIEWED] — Translating a configuration preserves independence with the same window
+* `sec2#cf-setup` [REVIEWED] — Continued-fraction setup: convergents, E, D, M_k, N(alpha)
+* `sec2#relation-coeffs-nonzero` [REVIEWED] — All five coefficients c1,c2,c3,d1,d2 are nonzero
+* `sec2#relation-derive` [REVIEWED] — Linear dependence of G(g,Lambda) yields the two-term recurrence
+* `sec5#tfshift-continuous` [REVIEWED] — lambda -> pi(lambda)g is continuous R^2 -> L2(R)
+* `thm:32` [REVIEWED] — Theorem 3.1: symmetric (3,2) configuration is linearly independent
+* `thm:32#case-a-rational` [PROPOSED] — Residual regime R0 (a rational, any b>0, a>0) of Theorem 3.1
+* `thm:32#case-split` [REVIEWED] — Case split of the parameters (a,b>0) into the four regimes
 <!-- END PROOF DEPGRAPH GENERATED -->
