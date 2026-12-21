@@ -37,3 +37,6 @@ replay: 85/85 modules pass (lake env leanchecker, 3 in parallel)
 
 ## Graph
 Route nodes for R-2..R-7 (R-1 = existing thm:32#route-thmA), printed-proof routes for each owner, AMEND records by graph-writer-5, independently reviewed by graph-review-6 (two rounds, graph-review-6.md). LEAN_* fields filled for all nodes. Gate --require-complete-coverage --require-all-reachable --check rc=0. --require-reviewed fails only on ext:okoudjou2019.thm6 (DISPUTED since the original review), reached only through the unused Section 3 alternative route thm:32#route-sec3.
+
+## Rerun after cleanup (c67f6f7)
+ABI 20/20; trust-base walk OK (66,598 constants, standard axioms only); leanchecker replay 85/85 modules pass; graph gate rc=0; all 118 graph LEAN_REF names exist.

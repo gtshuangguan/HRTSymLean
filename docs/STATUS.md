@@ -14,6 +14,6 @@ C.3 is conditional, by its frozen statement, on Besicovitch's subset theorem and
 | HRTSym.thmC_measure_zero | Theorem C.2 | R-4 | PROVED (sealed, independent seal audit PASS_WITH_NOTES: docs/audits/2026-12-21-seal-ThmC-parts2-4) |
 | HRTSym.thmC_dimH_le_one_of_marstrand | Theorem C.3 (conditional) | R-4 | PROVED (sealed, independent seal audit PASS_WITH_NOTES: docs/audits/2026-12-21-seal-ThmC-parts2-4) |
 | HRTSym.thmC_totallyDisconnected | Theorem C.4 | R-4 | PROVED (sealed, independent seal audit PASS_WITH_NOTES: docs/audits/2026-12-21-seal-ThmC-parts2-4) |
-| HRTSym.thmC_ae_linearIndependent | Theorem C.5 | R-5 | PROVED (sealed, independent seal audit PASS: docs/audits/2026-12-21-seal-ThmC-part5) |
+| HRTSym.thmC_ae_linearIndependent | Theorem C.5 (proof needs only vertical-line independence) | R-5 | PROVED (sealed, independent seal audit PASS: docs/audits/2026-12-21-seal-ThmC-part5) |
 | HRTSym.dz_prop21 | DZ Proposition 2.1 | printed-proof gaps repaired | PROVED (sealed, independent seal audit PASS: docs/audits/2026-12-21-seal-DZProp21) |
 | HRTSym.lemma41 | Lemma 4.1 | via dz_prop21 | PROVED (sealed, independent seal audit PASS_WITH_NOTES: docs/audits/2026-12-21-seal-Lemma41) |
