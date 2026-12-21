@@ -7,6 +7,8 @@ public import HRTSym.Infra.StftDecayR
 public import HRTSym.Infra.LineSets
 public import HRTSym.Infra.Orbit
 public import HRTSym.Infra.Selection
+public import HRTSym.Infra.Covariance
+public import HRTSym.Infra.FourierCov
 public import HRTSym.Frozen.ThmCIsCompact
 public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
 public import HRTSym.Frozen.Defs.DistInt
