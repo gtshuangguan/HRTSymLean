@@ -13,6 +13,10 @@ public import HRTSym.Infra.ExpPoly
 public import HRTSym.Infra.ContFrac
 public import HRTSym.Infra.CounterexampleRed
 public import HRTSym.Infra.BadSet
+public import HRTSym.Infra.Reductions
+public import HRTSym.Infra.EConstraints
+public import HRTSym.Infra.AeIndep
+public import HRTSym.Infra.RiemannSum
 public import HRTSym.Frozen.ThmCIsCompact
 public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
 public import HRTSym.Frozen.Defs.DistInt
