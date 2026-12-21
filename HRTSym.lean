@@ -11,6 +11,8 @@ public import HRTSym.Infra.Covariance
 public import HRTSym.Infra.FourierCov
 public import HRTSym.Infra.ExpPoly
 public import HRTSym.Infra.ContFrac
+public import HRTSym.Infra.CounterexampleRed
+public import HRTSym.Infra.BadSet
 public import HRTSym.Frozen.ThmCIsCompact
 public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
 public import HRTSym.Frozen.Defs.DistInt
