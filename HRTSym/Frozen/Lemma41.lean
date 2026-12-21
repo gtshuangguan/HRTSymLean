@@ -43,7 +43,7 @@ theorem lemma41 (a : ℝ) (ha : 0 < a) (hirr : Irrational a) (n : ℕ) (hn : 1 �
                   (∏ m ∈ Finset.Icc (1 : ℤ) (a.convergent k).den,
                     ‖∑ j ∈ Finset.Icc (-(n : ℤ)) n, c j * e (j * a * (t₀ + m))‖) ≤ C₁ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.lemma41 a ha hirr n hn c hP E D hE ε hε0 hε1
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

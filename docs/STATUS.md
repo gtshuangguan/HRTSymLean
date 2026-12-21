@@ -11,7 +11,7 @@
 | HRTSym.thmC_dimH_le_one_of_marstrand | Theorem C.3 (conditional, S-3) | DRAFT_SORRY |
 | HRTSym.thmC_totallyDisconnected | Theorem C.4 | DRAFT_SORRY |
 | HRTSym.thmC_ae_linearIndependent | Theorem C.5 | DRAFT_SORRY |
-| HRTSym.dz_prop21 | DZ Proposition 2.1 | DRAFT_SORRY |
-| HRTSym.lemma41 | Lemma 4.1 | DRAFT_SORRY |
+| HRTSym.dz_prop21 | DZ Proposition 2.1 (printed-proof gaps repaired) | SEALED, seal audit pending |
+| HRTSym.lemma41 | Lemma 4.1 (via dz_prop21) | SEALED, seal audit pending |
 
 Proved conditional infrastructure: HRTSym.dzAll_of_dz (DZ Prop 2.1 for all k, any irrational a>0, from the frozen DZ statement).

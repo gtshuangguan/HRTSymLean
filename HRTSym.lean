@@ -17,6 +17,11 @@ public import HRTSym.Infra.Reductions
 public import HRTSym.Infra.EConstraints
 public import HRTSym.Infra.AeIndep
 public import HRTSym.Infra.RiemannSum
+public import HRTSym.Infra.DecaySet
+public import HRTSym.Infra.ThmANormalize
+public import HRTSym.Infra.Lemma41
+public import HRTSym.Frozen.DZProp21
+public import HRTSym.Frozen.Lemma41
 public import HRTSym.Frozen.ThmCIsCompact
 public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
 public import HRTSym.Frozen.Defs.DistInt

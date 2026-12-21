@@ -41,7 +41,7 @@ theorem dz_prop21 (α : ℝ) (hα : Irrational α) (hα0 : 0 < α) (hα1 : α < 
           c₂ ≤ ∏ n ∈ Finset.Icc 1 (α.convergent k).den, ‖e x - e (α * (n : ℝ))‖ ∧
           ∏ n ∈ Finset.Icc 1 (α.convergent k).den, ‖e x - e (α * (n : ℝ))‖ ≤ c₁ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact HRTSym.Provider.dz_prop21 α hα hα0 hα1 E D hE δ hδ0 hδ1
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
