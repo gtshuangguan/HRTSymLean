@@ -1,1 +1,12 @@
 module
+
+public import HRTSym.Infra.EBasic
+public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
+public import HRTSym.Frozen.Defs.DistInt
+public import HRTSym.Frozen.Defs.E
+public import HRTSym.Frozen.Defs.ExtensionFailureSet
+public import HRTSym.Frozen.Defs.L2R
+public import HRTSym.Frozen.Defs.MarstrandSlicing
+public import HRTSym.Frozen.Defs.Modulation
+public import HRTSym.Frozen.Defs.TfShift
+public import HRTSym.Frozen.Defs.Translation
