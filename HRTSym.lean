@@ -1,6 +1,7 @@
 module
 
 public import HRTSym.Infra.EBasic
+public import HRTSym.Infra.DZAll
 public import HRTSym.Frozen.Defs.BesicovitchCompactSubsets
 public import HRTSym.Frozen.Defs.DistInt
 public import HRTSym.Frozen.Defs.E
